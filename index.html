@@ -16,6 +16,18 @@
   <link rel="stylesheet" href="style.css">
   <script src="data-kbli.js"></script>
   <script src="data-tsc.js"></script>
+  <style>
+    .input-wajib-error {
+      border: 2px solid #dc2626 !important;
+      background-color: #fef2f2 !important;
+      box-shadow: 0 0 0 0.2rem rgba(220, 38, 38, 0.18) !important;
+    }
+    .box-wajib-error {
+      border: 2px solid #dc2626 !important;
+      background-color: #fef2f2 !important;
+      box-shadow: 0 0 0 0.2rem rgba(220, 38, 38, 0.15) !important;
+    }
+  </style>
 </head>
 <body>
 
@@ -283,8 +295,8 @@
         <div class="guidance-box">
           <strong>📖 Petunjuk Pengisian Data Emisi Scope 1 & 2:</strong>
           <ul class="mb-0 ps-3 mt-1">
-            <li><strong>Pilih yang Termudah (Bensin, Solar, Listrik PLN):</strong> Cukup isi salah satu satuan yang tersedia (Volume/Energi ATAU Nilai Rupiah pertahun). Khusus <strong>Energi Terbarukan (EBT)</strong>, perhitungan pengurangan emisi hanya menggunakan konsumsi <strong>kWh</strong> (biaya investasi dicatat terpisah dan tidak dikonversi ke kWh).</li>
-            <li><strong>Kosongkan Jika Tidak Ada:</strong> Apabila perusahaan <u>tidak menggunakan bensin, solar, atau belum memiliki EBT</u>, <strong>cukup biarkan kolom kosong (tidak perlu diisi)</strong>. Sistem otomatis mencatat nilai angka <strong>0</strong> di database spreadsheet.</li>
+            <li><strong>Wajib Diisi (Ketik Angka 0 Jika Tidak Ada):</strong> Seluruh kotak pada bagian Scope 1 dan Scope 2 (baik kolom <strong>Liter/kWh</strong> maupun kolom <strong>Biaya Rupiah</strong> pada Bensin, Solar, Listrik PLN, dan Energi Terbarukan/EV) <strong>wajib diisi</strong>. Apabila perusahaan <u>belum ada data atau belum mempunyai</u> salah satu komponen tersebut, <strong>wajib ketik angka 0 saja</strong> pada kedua kotaknya (tidak boleh dibiarkan kosong).</li>
+            <li><strong>Konversi Otomatis dari Rupiah (Bensin, Solar, Listrik PLN):</strong> Jika hanya memiliki data biaya pembelian/tagihan dalam Rupiah dan tidak mencatat Liter/kWh-nya, ketik <strong>0</strong> pada kotak Liter/kWh lalu isi nominal Rupiahnya—sistem akan otomatis mengonversi ke Liter/kWh menggunakan harga acuan. Khusus <strong>Energi Terbarukan (EBT/EV)</strong>, pengurangan emisi hanya dihitung dari kolom <strong>kWh</strong> (jika belum ada, ketik <strong>0</strong> pada kWh dan <strong>0</strong> pada Rp).</li>
             <li><strong>Gunakan Estimasi:</strong> Jika data pasti satu tahun penuh tidak tersedia, gunakan rata-rata bulanan dikali 12.</li>
             <li><strong>Sumber Data:</strong> Laporan pembelian BBM kendaraan/genset dan tagihan listrik PLN bulanan.</li>
           </ul>
@@ -299,13 +311,13 @@
               <div class="mb-2">
                 <label class="small text-secondary fw-semibold">Konsumsi per Tahun (Liter):</label>
                 <div class="input-group-unit">
-                  <input type="text" class="form-control" id="inputBensinLiter" placeholder="0" oninput="filterHanyaAngka(this)">
+                  <input type="text" class="form-control" id="inputBensinLiter" placeholder="Isi angka (ketik 0 jika tidak ada)" oninput="filterHanyaAngka(this)">
                   <span class="input-unit-badge">Liter</span>
                 </div>
               </div>
               <div>
                 <label class="small text-secondary fw-semibold">Biaya Pembelian per Tahun (Rp):</label>
-                <input type="text" class="form-control" id="inputBensinRp" placeholder="0" oninput="handleFormatInteger(this, 'prevBensinRp')">
+                <input type="text" class="form-control" id="inputBensinRp" placeholder="Isi angka (ketik 0 jika tidak ada)" oninput="handleFormatInteger(this, 'prevBensinRp')">
                 <div class="shortcut-multiplier-bar">
                   <button type="button" class="btn-multiplier" onclick="setShortcutNominal('inputBensinRp', 1000000, 'prevBensinRp')">Juta</button>
                   <button type="button" class="btn-multiplier" onclick="setShortcutNominal('inputBensinRp', 1000000000, 'prevBensinRp')">Miliar</button>
@@ -324,13 +336,13 @@
               <div class="mb-2">
                 <label class="small text-secondary fw-semibold">Konsumsi per Tahun (Liter):</label>
                 <div class="input-group-unit">
-                  <input type="text" class="form-control" id="inputSolarLiter" placeholder="0" oninput="filterHanyaAngka(this)">
+                  <input type="text" class="form-control" id="inputSolarLiter" placeholder="Isi angka (ketik 0 jika tidak ada)" oninput="filterHanyaAngka(this)">
                   <span class="input-unit-badge">Liter</span>
                 </div>
               </div>
               <div>
                 <label class="small text-secondary fw-semibold">Biaya Pembelian per Tahun (Rp):</label>
-                <input type="text" class="form-control" id="inputSolarRp" placeholder="0" oninput="handleFormatInteger(this, 'prevSolarRp')">
+                <input type="text" class="form-control" id="inputSolarRp" placeholder="Isi angka (ketik 0 jika tidak ada)" oninput="handleFormatInteger(this, 'prevSolarRp')">
                 <div class="shortcut-multiplier-bar">
                   <button type="button" class="btn-multiplier" onclick="setShortcutNominal('inputSolarRp', 1000000, 'prevSolarRp')">Juta</button>
                   <button type="button" class="btn-multiplier" onclick="setShortcutNominal('inputSolarRp', 1000000000, 'prevSolarRp')">Miliar</button>
@@ -369,13 +381,13 @@
               <div class="mb-2">
                 <label class="small text-secondary fw-semibold">Konsumsi per Tahun (kWh):</label>
                 <div class="input-group-unit">
-                  <input type="text" class="form-control" id="inputListrikKwh" placeholder="0" oninput="filterHanyaAngka(this)">
+                  <input type="text" class="form-control" id="inputListrikKwh" placeholder="Isi angka (ketik 0 jika tidak ada)" oninput="filterHanyaAngka(this)">
                   <span class="input-unit-badge">kWh</span>
                 </div>
               </div>
               <div>
                 <label class="small text-secondary fw-semibold">Biaya Tagihan Listrik per Tahun (Rp):</label>
-                <input type="text" class="form-control" id="inputListrikRp" placeholder="0" oninput="handleFormatInteger(this, 'prevListrikRp')">
+                <input type="text" class="form-control" id="inputListrikRp" placeholder="Isi angka (ketik 0 jika tidak ada)" oninput="handleFormatInteger(this, 'prevListrikRp')">
                 <div class="shortcut-multiplier-bar">
                   <button type="button" class="btn-multiplier" onclick="setShortcutNominal('inputListrikRp', 1000000, 'prevListrikRp')">Juta</button>
                   <button type="button" class="btn-multiplier" onclick="setShortcutNominal('inputListrikRp', 1000000000, 'prevListrikRp')">Miliar</button>
@@ -394,13 +406,13 @@
               <div class="mb-2">
                 <label class="small text-secondary fw-semibold">Konsumsi per Tahun (kWh):</label>
                 <div class="input-group-unit">
-                  <input type="text" class="form-control" id="inputEbtKwh" placeholder="0" oninput="filterHanyaAngka(this)">
+                  <input type="text" class="form-control" id="inputEbtKwh" placeholder="Isi angka (ketik 0 jika tidak ada)" oninput="filterHanyaAngka(this)">
                   <span class="input-unit-badge">kWh</span>
                 </div>
               </div>
               <div>
                 <label class="small text-secondary fw-semibold">Biaya Investasi/Operasional EBT (Rp):</label>
-                <input type="text" class="form-control" id="inputEbtRp" placeholder="0" oninput="handleFormatInteger(this, 'prevEbtRp')">
+                <input type="text" class="form-control" id="inputEbtRp" placeholder="Isi angka (ketik 0 jika tidak ada)" oninput="handleFormatInteger(this, 'prevEbtRp')">
                 <div class="shortcut-multiplier-bar">
                   <button type="button" class="btn-multiplier" onclick="setShortcutNominal('inputEbtRp', 1000000, 'prevEbtRp')">Juta</button>
                   <button type="button" class="btn-multiplier" onclick="setShortcutNominal('inputEbtRp', 1000000000, 'prevEbtRp')">Miliar</button>
@@ -427,7 +439,7 @@
         </div>
 
         <!-- Opsi jika belum ada / tidak ada perjalanan bisnis -->
-        <div class="form-check p-3 bg-light border rounded mb-3">
+        <div id="boxTidakAdaScope3" class="form-check p-3 bg-light border rounded mb-3">
           <input class="form-check-input ms-0 me-2" type="checkbox" id="chkTidakAdaScope3" onchange="toggleTidakAdaScope3()">
           <label class="form-check-label fw-bold text-dark" for="chkTidakAdaScope3">
             Centang jika perusahaan <u>BELUM ADA / TIDAK MEMILIKI</u> aktivitas perjalanan bisnis dinas dalam 1 tahun terakhir (Nilai Scope 3 = 0)
@@ -1011,8 +1023,25 @@
     // =========================================================================
     // HELPER KHUSUS: INPUT ANGKA & SHORTCUT JUTA/M/T
     // =========================================================================
+    function beriHighlightMerah(el) {
+      if (el) el.classList.add('input-wajib-error');
+    }
+
+    function hapusHighlightMerah(el) {
+      if (el) {
+        el.classList.remove('input-wajib-error');
+        el.classList.remove('box-wajib-error');
+      }
+    }
+
     function filterHanyaAngka(el) {
       el.value = el.value.replace(/\D/g, '');
+      if (el.value.trim() !== '') {
+        hapusHighlightMerah(el);
+        if (el.classList.contains('scope3-trip')) {
+          hapusHighlightMerah(document.getElementById('boxTidakAdaScope3'));
+        }
+      }
     }
 
     function formatRupiahDisplay(angka) {
@@ -1022,11 +1051,16 @@
 
     function handleFormatInteger(el, previewId) {
       el.value = el.value.replace(/\D/g, '');
+      if (el.value.trim() !== '') {
+        hapusHighlightMerah(el);
+      }
       let val = parseInt(el.value, 10);
       let prevEl = document.getElementById(previewId);
       if (prevEl) {
         if (!isNaN(val) && val > 0) {
           prevEl.innerText = "Terbaca: " + formatRupiahDisplay(val);
+        } else if (el.value.trim() === "0") {
+          prevEl.innerText = "Terbaca: Rp 0";
         } else {
           prevEl.innerText = "";
         }
@@ -1044,6 +1078,7 @@
 
       let finalVal = base * multiplier;
       el.value = finalVal;
+      hapusHighlightMerah(el);
       let prevEl = document.getElementById(previewId);
       if (prevEl) {
         prevEl.innerText = "Terbaca: " + formatRupiahDisplay(finalVal);
@@ -1130,7 +1165,10 @@ function toggleRencanaTransisiRadio(val) {
 
     function toggleTidakAdaScope3() {
       let chk = document.getElementById('chkTidakAdaScope3');
+      let boxChk = document.getElementById('boxTidakAdaScope3');
       let area = document.getElementById('areaInputScope3Dinamis');
+      hapusHighlightMerah(boxChk);
+      document.querySelectorAll('.scope3-trip').forEach(inp => hapusHighlightMerah(inp));
       if (chk && chk.checked) {
         if (area) area.style.display = 'none';
       } else {
@@ -1325,7 +1363,7 @@ function toggleRencanaTransisiRadio(val) {
           </div>
           <div class="col-md-1">
             <label class="small text-secondary fw-semibold">Trip:</label>
-            <input type="number" min="1" step="1" class="form-control form-control-sm scope3-trip" placeholder="0">
+            <input type="number" min="1" step="1" class="form-control form-control-sm scope3-trip" placeholder="0" oninput="filterHanyaAngka(this)">
           </div>
           <div class="col-md-1 text-end pt-3">
             <button type="button" class="btn-remove-row" title="Hapus Rute" onclick="hapusBarisScope3('${rowId}')">
@@ -1775,6 +1813,78 @@ function toggleRencanaTransisiRadio(val) {
     }
 
     function selesaikanKuesionerEmisi() {
+      // --- VALIDASI KETAT SCOPE 1, 2, DAN 3 SEBELUM LANJUT KE HALAMAN BERIKUTNYA ---
+      const daftarInputWajibScope12 = [
+        { id: 'inputBensinLiter', label: '1. Bensin RON 90 - Konsumsi per Tahun (Liter)' },
+        { id: 'inputBensinRp', label: '1. Bensin RON 90 - Biaya Pembelian per Tahun (Rp)' },
+        { id: 'inputSolarLiter', label: '2. Solar CN 48 - Konsumsi per Tahun (Liter)' },
+        { id: 'inputSolarRp', label: '2. Solar CN 48 - Biaya Pembelian per Tahun (Rp)' },
+        { id: 'inputListrikKwh', label: '3. Listrik PLN - Konsumsi per Tahun (kWh)' },
+        { id: 'inputListrikRp', label: '3. Listrik PLN - Biaya Tagihan Listrik per Tahun (Rp)' },
+        { id: 'inputEbtKwh', label: '4. Energi Terbarukan (Solar Panel/EV) - Konsumsi per Tahun (kWh)' },
+        { id: 'inputEbtRp', label: '4. Energi Terbarukan (Solar Panel/EV) - Biaya Investasi/Operasional (Rp)' }
+      ];
+
+      let pesanErrorValidasi = [];
+      let elemenErrorPertama = null;
+
+      daftarInputWajibScope12.forEach(item => {
+        let el = document.getElementById(item.id);
+        if (el) {
+          hapusHighlightMerah(el);
+          if (el.value.trim() === "") {
+            beriHighlightMerah(el);
+            pesanErrorValidasi.push("• " + item.label);
+            if (!elemenErrorPertama) elemenErrorPertama = el;
+          }
+        }
+      });
+
+      // Validasi Scope 3: Jika tidak dicentang "Belum Ada / Tidak Memiliki", wajib ada rute dengan Trip >= 1
+      let chkTidakAdaS3 = document.getElementById('chkTidakAdaScope3');
+      let boxTidakAdaS3 = document.getElementById('boxTidakAdaScope3');
+      hapusHighlightMerah(boxTidakAdaS3);
+      document.querySelectorAll('.scope3-trip').forEach(inp => hapusHighlightMerah(inp));
+
+      if (!chkTidakAdaS3 || !chkTidakAdaS3.checked) {
+        let rowCards = document.querySelectorAll('.scope3-row-card');
+        if (rowCards.length === 0) {
+          if (boxTidakAdaS3) boxTidakAdaS3.classList.add('box-wajib-error');
+          pesanErrorValidasi.push("• Bagian D (Scope 3): Isi minimal 1 rute perjalanan dinas, ATAU centang kotak 'BELUM ADA / TIDAK MEMILIKI' jika tidak ada perjalanan bisnis.");
+          if (!elemenErrorPertama) elemenErrorPertama = boxTidakAdaS3;
+        } else {
+          let adaBarisKosong = false;
+          rowCards.forEach(card => {
+            let inpTrip = card.querySelector('.scope3-trip');
+            let valTrip = inpTrip ? parseInt(inpTrip.value.trim(), 10) : 0;
+            if (!inpTrip || inpTrip.value.trim() === "" || isNaN(valTrip) || valTrip < 1) {
+              if (inpTrip) beriHighlightMerah(inpTrip);
+              adaBarisKosong = true;
+              if (!elemenErrorPertama) elemenErrorPertama = inpTrip;
+            }
+          });
+          if (adaBarisKosong) {
+            if (boxTidakAdaS3) boxTidakAdaS3.classList.add('box-wajib-error');
+            pesanErrorValidasi.push("• Bagian D (Scope 3): Isi jumlah Trip (minimal 1) pada rute yang tersedia, ATAU centang kotak 'BELUM ADA / TIDAK MEMILIKI' jika tidak ada perjalanan bisnis.");
+          }
+        }
+      }
+
+      if (pesanErrorValidasi.length > 0) {
+        if (elemenErrorPertama) {
+          elemenErrorPertama.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          if (typeof elemenErrorPertama.focus === 'function') elemenErrorPertama.focus();
+        }
+        alert(
+          "Mohon lengkapi data emisi berikut sebelum melanjutkan:\n\n" +
+          pesanErrorValidasi.join("\n") +
+          "\n\nCatatan:\n" +
+          "- Pada Scope 1 & 2, kedua kotak pada masing-masing komponen wajib diisi (ketik angka 0 jika belum ada data / tidak menggunakan).\n" +
+          "- Pada Scope 3, wajib mencentang kotak pernyataan jika belum ada perjalanan dinas."
+        );
+        return;
+      }
+
       state.kebijakanGRK = document.querySelector('input[name="radioKebijakanGRK"]:checked')?.value || "Tidak";
       state.rencanaTransisi = document.querySelector('input[name="radioRencanaTransisi"]:checked')?.value || "Tidak";
       state.strategiTransisi = document.getElementById('inputStrategiTransisi').value.trim();
