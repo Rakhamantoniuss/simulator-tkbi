@@ -222,65 +222,7 @@
     }
   };
 
-  function dapatkanHierarkiDanDeskripsiKBLI(sektorName, kbliTeks) {
-    let clean = (kbliTeks || "").toString().trim();
-    let mCode = clean.match(/\b\d{5}\b/) || clean.match(/\b112\b/);
-    let codeKey = mCode ? mCode[0] : "";
-
-    if (!codeKey) {
-      let sLow = clean.toLowerCase();
-      if (sLow.indexOf("gedung baru") !== -1 || sLow.indexOf("existing/renovasi") !== -1) codeKey = "41015";
-      else if (sLow.indexOf("stasiun pengisian") !== -1 || sLow.indexOf("instalasi listrik") !== -1) codeKey = "43211";
-      else if (sLow.indexOf("menunjang angkutan darat") !== -1 || sLow.indexOf("mobilitas pribadi") !== -1 || sLow.indexOf("terminal darat") !== -1) codeKey = "52211";
-      else if (sLow.indexOf("kawasan pemukiman") !== -1 || sLow.indexOf("mbr") !== -1) codeKey = "68110";
-      else if (sLow.indexOf("angkutan laut") !== -1 || sLow.indexOf("retrofit") !== -1) codeKey = "50131";
-      else if (sLow.indexOf("peralatan efisiensi energi") !== -1 || sLow.indexOf("peralatan listrik") !== -1) codeKey = "27510";
-    }
-
-    if (codeKey && KAMUS_HIERARKI_KBLI_RESMI[codeKey]) {
-      let ref = Object.assign({}, KAMUS_HIERARKI_KBLI_RESMI[codeKey]);
-      if (!mCode && clean.length > 0) ref.sub = clean;
-      return ref;
-    }
-
-    // Telusuri otomatis dari pohon parseRawKBLI di DataKBLI.html untuk 700+ KBLI lainnya
-    if (typeof parseRawKBLI === 'function' && sektorName) {
-      let list = parseRawKBLI(sektorName);
-      let idxFound = -1;
-      for (let i = 0; i < list.length; i++) {
-        if (list[i].text === clean || (codeKey && list[i].text.indexOf(codeKey) !== -1)) {
-          idxFound = i;
-          break;
-        }
-      }
-      if (idxFound !== -1) {
-        let ancestors = {};
-        let curLvl = list[idxFound].level;
-        ancestors[curLvl] = list[idxFound].text;
-        for (let j = idxFound - 1; j >= 0; j--) {
-          let l = list[j].level;
-          if (l < curLvl && !ancestors[l]) {
-            ancestors[l] = list[j].text;
-            curLvl = l;
-          }
-        }
-        let l1 = ancestors[0] || "C - Industri Pengolahan";
-        let l2 = ancestors[1] || (codeKey ? `${codeKey.substring(0,2)} - Golongan Pokok` : "-");
-        let l3 = ancestors[2] || (codeKey ? `${codeKey.substring(0,3)} - Golongan` : "-");
-        let l4 = ancestors[3] || (codeKey ? `${codeKey.substring(0,4)} - Subgolongan` : "-");
-        let l5 = ancestors[4] || list[idxFound].text;
-        let subName = ancestors[5] || l5.replace(/^\d{5}\s*[-–]\s*/, '').trim();
-
-        return {
-          lvl1: l1.replace(/^([A-Z])\s*[-–]\s*/, '$1 - '),
-          lvl2: l2.replace(/^(\d{2})\s*[-–]\s*/, '$1 - '),
-          lvl3: l3.replace(/^(\d{3})\s*[-–]\s*/, '$1 - '),
-          lvl4: l4.replace(/^(\d{4})\s*[-–]\s*/, '$1 - '),
-          lvl5: l5.replace(/^(\d{5})\s*[-–]\s*/, '$1 - '),
-          sub: subName,
-          deskripsi: `Kelompok ini mencakup aktivitas usaha dan operasional yang sesuai dengan klasifikasi resmi ${l5} berdasarkan Taksonomi untuk Keuangan Berkelanjutan Indonesia (TKBI).`
-        };
-      }
+  
     }
 
     let c5 = codeKey || "41011";
