@@ -1,4 +1,4 @@
-  /**
+/**
    * BASIS DATA RESMI 100% PERSIS WEB TKBI OJK (VERBATIM DARI XML & EXCEL OJK)
    * Mencakup:
    * 1. Kamus Hierarki Spesifik KBLI Level 1 s.d. Level 5 & Deskripsi Resmi (Revisi 6)
@@ -20,7 +20,7 @@
       lvl4: "7020 - Aktivitas Konsultasi Manajemen",
       lvl5: "70209 - Aktivitas Konsultasi Manajemen Lainnya",
       sub: "Aktivitas Konsultasi Manajemen Lainnya",
-      deskripsi: "Kelompok ini mencakup ketentuan bantuan nasihat, bimbingan dan operasional usaha dan permasalahan organisasi dan manajemen lainnya, seperti perencanaan strategi dan organisasi; keputusan berkaitan dengan keuangan; tujuan dan kebijakan pemasaran; perencanaan, praktik dan kebijakan sumber daya manusia; perencanaan penjadwalan dan pengontrolan produksi."
+      deskripsi: "Kelompok ini mencakup ketentuan bantuan nasihat, bimbingan dan operasional usaha dan permasalahan organisasi dan manajemen lainnya, seperti perencanaan strategi dan organisasi; keputusan berkaitan dengan keuangan; tujuan dan kebijakan pemasaran; perencanaan, praktik dan kebijakan sumber daya manusia; perencanaan penjadwalan dan pengontrolan produksi.\n\nPenyediaan jasa usaha ini dapat mencakup bantuan nasihat, bimbingan dan operasional berbagai fungsi manajemen, konsultasi manajemen olah agronomist dan agricultural economis pada bidang pertanian dan sejenisnya, rancangan dari metode dan prosedur akuntansi, program akuntansi biaya, prosedur pengawasan anggaran belanja, pemberian nasihat dan bantuan untuk usaha dan pelayanan masyarakat dalam perencanaan, pengorganisasian, efisiensi dan pengawasan, informasi manajemen dan lain-lain."
     },
     "62019": {
       lvl1: "J - Informasi dan Komunikasi",
@@ -29,7 +29,7 @@
       lvl4: "6201 - Aktivitas Pemrograman Komputer",
       lvl5: "62019 - Aktivitas Pemrograman Komputer Lainnya",
       sub: "Aktivitas Pemrograman Komputer Lainnya",
-      deskripsi: "Kelompok ini mencakup kegiatan pemrograman komputer lainnya yang belum diklasifikasikan di tempat lain, seperti penulisan, modifikasi, pengujian, dan dukungan perangkat lunak untuk memenuhi kebutuhan klien tertentu."
+      deskripsi: "Kelompok ini mencakup konsultasi yang berkaitan dengan analisis, desain dan pemrograman dari sistem yang siap pakai lainnya (selain yang sudah dicakup di kelompok 62011 dan 62012). Kegiatan ini biasanya menyangkut analisis kebutuhan pengguna komputer dan permasalahannya, pemecahan permasalahan, dan membuat perangkat lunak berkaitan dengan pemecahan masalah tersebut.\n\nTermasuk pula penulisan program sederhana sesuai kebutuhan pengguna komputer. Perancangan struktur dan isi dari, dan/atau penulisan kode komputer yang diperlukan untuk membuat dan mengimplementasikan, seperti piranti lunak sistem (pemutakhiran dan perbaikan), piranti lunak aplikasi (pemutakhiran dan perbaikan), basis data dan laman web. Termasuk penyesuaian perangkat lunak, misalnya modifikasi dan penyesuaian konfigurasi aplikasi yang sudah ada sehingga berfungsi dalam lingkungan sistem informasi klien. Kegiatan sejenis yang dilaksanakan sebagai bagian yang tak terpisahkan dari penjualan perangkat lunak dimasukkan dalam subgolongan 47413."
     },
     "62029": {
       lvl1: "J - Informasi dan Komunikasi",
@@ -38,7 +38,7 @@
       lvl4: "6202 - Aktivitas Konsultasi Komputer dan Manajemen Fasilitas Komputer Lainnya",
       lvl5: "62029 - Aktivitas Konsultasi Komputer dan Manajemen Fasilitas Komputer Lainnya",
       sub: "Aktivitas Konsultasi Komputer dan Manajemen Fasilitas Komputer Lainnya",
-      deskripsi: "Kelompok ini mencakup usaha konsultasi tentang tipe dan konfigurasi dari perangkat keras komputer dengan atau tanpa dikaitkan dengan aplikasi piranti lunak, serta pengelolaan dan pengoperasian sistem komputer klien dan/atau fasilitas pengolahan data."
+      deskripsi: "Kelompok ini mencakup usaha konsultasi tentang tipe dan konfigurasi dari perangkat keras komputer dengan atau tanpa dikaitkan dengan aplikasi piranti lunak. Perencanaan dan perancangan sistem komputer yang mengintegrasikan perangkat keras, piranti lunak dan teknologi komunikasi komputer. Konsultasi biasanya menyangkut analisis kebutuhan pengguna komputer dan permasalahannya, serta memberikan jalan keluar yang terbaik. Unit yang diklasifikasikan dalam subgolongan ini dapat menyediakan komponen sistem perangkat keras dan piranti lunak sebagai bagian dari jasa yang terintegrasi atau komponen ini dapat disediakan oleh pihak ketiga atau vendor. Unit yang diklasifikasikan dalam subgolongan ini pada umumnya menginstal sistem dan melatih serta mendukung pengguna sistem. Termasuk penyediaan manajemen dan pengoperasian sistem komputer klien dan/atau fasilitas pengolahan data di tempat klien, demikian juga jasa pendukung terkait. Kegiatan sejenis yang dilakukan oleh unit penjualan perusahaan komputer dimasukkan didalam kelompok 47411."
     },
     "49431": {
       lvl1: "H - Pengangkutan dan Pergudangan",
@@ -65,7 +65,7 @@
       lvl4: "2011 - Industri Kimia Dasar",
       lvl5: "20111 - Industri Kimia Dasar Anorganik Khlor dan Alkali",
       sub: "Industri Kimia Dasar Anorganik Khlor dan Alkali",
-      deskripsi: "Kelompok ini mencakup usaha industri kimia dasar yang menghasilkan bahan kimia khlor dan alkali, seperti soda kostik, soda abu, natrium khlorida, kalium hidroksida dan senyawa khlor lainnya. Termasuk juga usaha industri yang menghasilkan logam alkali, seperti lithium, natrium dan kalium, serta senyawa alkali lainnya."
+      deskripsi: "Kelompok ini mencakup usaha industri kimia dasar yang menghasilkan bahan kimia khlor dan alkali, seperti soda kostik, soda abu, natrium khlorida, kalium hidroksida dan senyawa khlor lainnya. Termasuk juga usaha industri yang menghasilkan logam alkali, seperti lithium, natrium dan kalium, serta senyawa alkali lainnya. Industri pembuatan garam dapur dimasukkan dalam kelompok 10774."
     },
     "25999": {
       lvl1: "C - Industri Pengolahan",
@@ -74,7 +74,7 @@
       lvl4: "2599 - Industri Barang Logam Lainnya YTDL",
       lvl5: "25999 - Industri Barang Logam Lainnya YTDL",
       sub: "Industri Barang Logam Lainnya YTDL",
-      deskripsi: "Kelompok ini mencakup usaha pembuatan macam-macam barang dari logam, yang belum tercakup di subgolongan manapun seperti jepitan rambut, peniti, staples, paper clips, jarum, kepala gesper, rantai logam, bel, bingkai gambar, papan nama logam dan berbagai barang logam lainnya."
+      deskripsi: "Kelompok ini mencakup usaha pembuatan macam-macam barang dari logam, yang belum tercakup di subgolongan manapun seperti jepitan rambut, peniti, stapless, paper clips, jarum, jarum jahit, jarum bordir dan jarum sejenisnya, kepala gesper, rantai logam, bel, bingkai (lis) gambar, papan nama logam dan berbagai barang logam yang kecil. Termasuk baling-baling, rantai kapal, jangkar kapal, lonceng, perlengkapan tetap (fixture) rel kereta api yang terpasang, kabel logam yang dijalin pembalut sejenisnya, kabel logam yang tidak terisolasi atau kabel logam terisolasi yang tidak dapat digunakan sebagai konduktor listrik, paku dan paku payung, paku sumbat/keling, cincing penutup dan barang-barang tidak berulir sejenis, screw machine product, kantong timah, magnet logam permanen, botol atau kendi logam hampa udara, tanda logam (bukan listrik), lencana logam dan lencana militer logam dan pengeriting rambut dan sisir logam, kerangka dan pegangan payung."
     },
     "16211": {
       lvl1: "C - Industri Pengolahan",
@@ -92,7 +92,7 @@
       lvl4: "2930 - Industri Suku Cadang dan Aksesori Kendaraan Bermotor Roda Empat atau Lebih",
       lvl5: "29300 - Industri Suku Cadang dan Aksesori Kendaraan Bermotor Roda Empat atau Lebih",
       sub: "Industri Suku Cadang dan Aksesori Kendaraan Bermotor Roda Empat atau Lebih",
-      deskripsi: "Kelompok ini mencakup usaha pembuatan komponen dan suku cadang kendaraan bermotor roda empat atau lebih, seperti leaf spring, radiator, fuel tank, muffler, rem, gearboxes/persneling, as roda, road wheel, suspension shock absorber, silencer, pipa pembuangan, kataliser pengubah, kopling, roda kemudi, dan sistem kolom kemudi."
+      deskripsi: "Kelompok ini mencakup usaha pembuatan komponen dan suku cadang kendaraan bermotor roda empat atau lebih, seperti leaf sporing, radiator, fuel tank, muffle, rem, gearboxes/persnelling, AS roda, road wheel, suspension shock absorber, silencer, pipa pembuangan, kataliser pengubah, kopling, roda kemudi, sistem kolom kemudi dan kotak kemudi; suku cadang dan aksesori untuk bodi karoseri kendaraan bermotor, seperti sabuk pengaman, pintu, bamper, airbag; tempat duduk mobil; peralatan listrik kendaraan bermotor, seperti generator, alternator, busi, ignition wiring harnesses/starter, sistem buka tutup pintu dan jendela otomatis, pemasangan argometer ke dalam panel instrumen, pengatur voltase; dan lain-lain."
     },
     "26490": {
       lvl1: "C - Industri Pengolahan",
@@ -110,7 +110,7 @@
       lvl4: "2651 - Industri Alat Ukur, Alat Uji, Peralatan Navigasi dan Kontrol",
       lvl5: "26511 - Industri Alat Ukur dan Alat Uji Manual",
       sub: "Industri Alat Ukur dan Alat Uji Manual",
-      deskripsi: "Kelompok ini mencakup usaha pembuatan alat-alat pengukur, pemeriksa dan pengujian manual, baik yang ada maupun yang tidak ada hubungannya dengan penyelidikan ilmu pengetahuan dan bersifat mekanis, seperti pesawat ukur, thermometer, barometer, kompas, timbangan presisi, pesawat terapi mekanis, meteran air ledeng dan gas, serta instrumen ukur tanah."
+      deskripsi: "Kelompok ini mencakup usaha pembuatan alat-alat pengukur, pemeriksa dan pengujian manual, baik yang ada maupun yang tidak ada hubungannya dengan penyelidikan ilmu pengetahuan dan bersifat mekanis, seperti pesawat ukur, thermometer, barometer, kompas, timbangan presisi, pesawat terapi mekanis, meteran air ledeng dan gas, serta instrumen ukur tanah. Termasuk juga perlengkapan dari peralatan-peralatan tersebut."
     },
     "10611": {
       lvl1: "C - Industri Pengolahan",
@@ -155,7 +155,7 @@
       lvl4: "2751 - Industri Peralatan Listrik Rumah Tangga",
       lvl5: "27510 - Industri Peralatan Listrik Rumah Tangga",
       sub: "Industri Peralatan Listrik dan Elektronik",
-      deskripsi: "Kelompok ini mencakup pembuatan selimut listrik, penghisap debu (vacuum cleaners), pengkilat lantai (floor polishers), tempat sampah listrik, peralatan untuk mengolah dan mempersiapkan makanan (grinders, blenders, pembuka kaleng, juicers, dan sebagainya) dan peralatan listrik lainnya."
+      deskripsi: "Kelompok ini mencakup pembuatan selimut listrik, penghisap debu (vacuum cleaners), pengkilat lantai (floor polishers), tempat sampah listrik, peralatan untuk mengolah dan mempersiapkan makanan (grinders, blenders, pembuka kaleng, juicers, dan sebagainya) dan peralatan listrik lainnya seperti sikat gigi listrik, alat-alat cukur listrik dan alat-alat perawatan tubuh listrik lainnya, pengasah pisau listrik dan sebagainya. Termasuk kulkas (refrigerator), mesin pencuci piring, mesin pencuci dan pengering pakaian, unit pembuangan/tempat sampah dan kap ventilasi. Pembuatan mesin cuci, mesin pengering dan sejenisnya dalam bentuk yang besar atau untuk kepentingan niaga dimasukkan dalam kelompok 28262. Pembuatan mesin jahit baik untuk keperluan rumah tangga maupun tidak dimasukkan dalam kelompok 28262."
     },
     "13923": {
       lvl1: "C - Industri Pengolahan",
@@ -164,7 +164,7 @@
       lvl4: "1392 - Industri Barang Jadi Tekstil, Bukan Pakaian Jadi",
       lvl5: "13923 - Industri Bantal dan Sejenisnya",
       sub: "Industri Bantal dan Sejenisnya",
-      deskripsi: "Kelompok ini mencakup usaha pembuatan bantal dan sejenisnya, seperti bantal dan guling, selimut kapas, bantal kursi, kantong tidur dan lain-lain dari kapuk, dakron dan sejenisnya."
+      deskripsi: "Kelompok ini mencakup usaha pembuatan bantal dan sejenisnya, seperti bantal dan guling, selimut kapas, bantal kursi, kantong tidur dan lain-lain dari kapok, dakron dan sejenisnya."
     },
     "42214": {
       lvl1: "F - Konstruksi",
@@ -191,7 +191,7 @@
       lvl4: "4321 - Instalasi Sistem Kelistrikan",
       lvl5: "43211 - Instalasi Listrik",
       sub: "Instalasi Listrik",
-      deskripsi: "Kelompok ini mencakup kegiatan pembangunan, pemasangan, pemeliharaan, pembangunan kembali instalasi listrik pada pembangkit, transmisi, gardu induk, distribusi tenaga listrik, sistem catu daya, dan instalasi listrik pada bangunan gedung baik untuk hunian maupun non hunian."
+      deskripsi: "Kelompok ini mencakup kegiatan pembangunan, pemasangan, pemeliharaan, pembangunan kembali instalasi listrik pada pembangkit, transmisi, gardu induk, distribusi tenaga listrik, sistem catu daya, dan instalasi listrik pada bangunan gedung baik untuk hunian maupun non hunian, seperti pemasangan instalasi jaringan listrik tegangan rendah. Termasuk kegiatan pemasangan dan pemeliharaan instalasi listrik pada bangunan sipil, seperti jalan raya, jalan kereta api dan lapangan udara."
     },
     "52211": {
       lvl1: "H - Pengangkutan dan Pergudangan",
@@ -209,7 +209,7 @@
       lvl4: "6811 - Real Estat Yang Dimiliki Sendiri Atau Disewa",
       lvl5: "68110 - Real Estat Yang Dimiliki Sendiri Atau Disewa",
       sub: "Real Estate atau Kawasan Pemukiman",
-      deskripsi: "Kelompok ini mencakup usaha pembelian, penjualan, persewaan dan pengoperasian real estate baik yang dimiliki sendiri maupun disewa, seperti bangunan apartemen, bangunan tempat tinggal dan bangunan bukan tempat tinggal."
+      deskripsi: "Kelompok ini mencakup usaha pembelian, penjualan, persewaan dan pengoperasian real estate baik yang dimiliki sendiri maupun disewa, seperti bangunan apartemen, bangunan tempat tinggal dan bangunan bukan tempat tinggal (seperti tempat pameran, fasilitas penyimpanan pribadi, mall, pusat perbelanjaan dan lainnya) serta penyediaan rumah dan flat atau apartemen dengan atau tanpa perabotan untuk digunakan secara permanen, baik dalam bulanan atau tahunan. Termasuk kegiatan penjualan tanah, pengembangan gedung untuk dioperasikan sendiri (untuk penyewaan ruang-ruang di gedung tersebut), pembagian real estate menjadi tanah kaveling tanpa pengembangan lahan dan pengoperasian kawasan tempat tinggal untuk rumah yang bisa dipindah-pindah. Termasuk menyewakan tempat dan fasilitas untuk penyelenggaraan kegiatan pertemuan, perjalanan insentif, konvensi, dan pameran atau untuk penyelenggaraan event khusus. Penyewaan dilakukan dalam periode tertentu untuk masa persiapan, penyelenggaraan acara, dan masa pembongkaran. Tempat yang dimaksud mencakup convention center, exhibition center, special venue/multi purpose venue."
     },
     "112": {
       lvl1: "L - Real Estat / Pemilikan Perumahan",
@@ -218,24 +218,9 @@
       lvl4: "6811 - Rumah Tangga Untuk Pemilikan Perumahan",
       lvl5: "112 - Rumah Tangga Untuk Pemilikan Rumah Tinggal Tipe Diatas 21 s.d. 70",
       sub: "Rumah Tangga Untuk Pemilikan Rumah Tinggal Tipe Diatas 21 s.d. 70",
-      deskripsi: "Kelompok ini mencakup kredit/pembiayaan konsumtif kepada rumah tangga untuk pemilikan rumah tinggal (KPR) tipe di atas 21 s.d. 70 pada bangunan gedung atau kawasan hunian."
+      deskripsi: "Kelompok ini mencakup kredit/pembiayaan konsumtif kepada rumah tangga untuk pemilikan rumah tinggal (KPR) tipe di atas 21 s.d. 70 pada bangunan gedung atau kawasan hunian. (Sumber: Mapping TKBI v.3 & Lampiran 8 Buku Panduan TKBI v.3; belum tersedia di Web Simulator OJK v.2.)"
     }
   };
-
-  
-    }
-
-    let c5 = codeKey || "41011";
-    return {
-      lvl1: "F - Konstruksi",
-      lvl2: `${c5.substring(0, 2)} - Konstruksi Gedung`,
-      lvl3: `${c5.substring(0, 3)} - Konstruksi Gedung`,
-      lvl4: `${c5.substring(0, 4)} - Konstruksi Gedung`,
-      lvl5: clean,
-      sub: clean.replace(/^\d{5}\s*[-–]\s*/, '').trim(),
-      deskripsi: `Kelompok ini mencakup aktivitas usaha dan operasional yang sesuai dengan klasifikasi resmi ${clean} berdasarkan Taksonomi untuk Keuangan Berkelanjutan Indonesia (TKBI).`
-    };
-  }
 
   // =============================================================================
   // 2. KAMUS REFERENSI REGULASI RESMI OJK (REVISI 3 & REVISI 7)
@@ -2081,11 +2066,13 @@
   // =============================================================================
   // 8. RESOLVER CERDAS TSC NON-UMKM
   // =============================================================================
-  function dapatkanTSCNonUMKM(sektor, kbliTeks, dataSheet, eoPilihan) {
+  function dapatkanTSCNonUMKM(sektor, kbliTeks, dataSheet, eoPilihan, kodeIndukOpsional) {
     let strKBLI = (kbliTeks || "").toString();
     let strLower = strKBLI.toLowerCase();
     let mCode = strKBLI.match(/\b\d{5}\b/) || strKBLI.match(/\b112\b/);
-    let codeKey = mCode ? mCode[0] : "";
+    let parentKey = (kodeIndukOpsional || (typeof state !== 'undefined' ? state.kodeKBLIInduk : '') || "").toString().trim();
+    let codeKey = mCode ? mCode[0] : parentKey;
+    if (codeKey === "00112") codeKey = "112";
 
     let eoKey = "EO1";
     let eoTarget = (eoPilihan || (typeof state !== 'undefined' ? state.tujuanLingkungan : '') || "").toUpperCase();
@@ -2093,7 +2080,7 @@
     else if (eoTarget.indexOf("EO3") !== -1 || eoTarget.indexOf("EKOSISTEM") !== -1) eoKey = "EO3";
     else if (eoTarget.indexOf("EO4") !== -1 || eoTarget.indexOf("SIRKULAR") !== -1) eoKey = "EO4";
 
-    if (!codeKey) {
+    if (!codeKey || (!TSC_PRIORITAS_KBLI[codeKey] && !/^\d{5}$/.test(codeKey))) {
       if (strLower.indexOf("gedung baru") !== -1 || strLower.indexOf("existing/renovasi") !== -1) codeKey = "41015";
       else if (strLower.indexOf("stasiun pengisian") !== -1 || strLower.indexOf("instalasi listrik") !== -1) codeKey = "43211";
       else if (strLower.indexOf("menunjang angkutan darat") !== -1 || strLower.indexOf("mobilitas pribadi") !== -1 || strLower.indexOf("terminal darat") !== -1) codeKey = "52211";
@@ -2103,6 +2090,8 @@
     }
 
     let selectedRes = null;
+
+    if (codeKey === "00112") codeKey = "112";
 
     if (codeKey && TSC_PRIORITAS_KBLI[codeKey]) {
       let pObj = TSC_PRIORITAS_KBLI[codeKey];
