@@ -251,7 +251,14 @@
     "40": "SNI ISO 14064 / Standar Internasional Pelaporan dan Verifikasi Gas Rumah Kaca",
     "45": "Surat Edaran Direktur Jenderal Cipta Karya Nomor 03/SE/DC/2023 tentang Petunjuk Teknis Penilaian Kinerja Bangunan Gedung Hijau untuk Klas Bangunan 1a",
     "76": "Peraturan Menteri Lingkungan Hidup dan Kehutanan Republik Indonesia Nomor 8 Tahun 2021 tentang Tata Hutan dan Penyusunan Rencana Pengelolaan Hutan, Serta Pemanfaatan Hutan di Hutan Lindung dan Hutan Produksi (SVLK)",
-    "84": "Peraturan Pemerintah Republik Indonesia Nomor 33 Tahun 2023 tentang Konservasi Energi (dan perubahannya)"
+    "84": "Peraturan Pemerintah Republik Indonesia Nomor 33 Tahun 2023 tentang Konservasi Energi (dan perubahannya)",
+    "101": "Kebijakan Nasional berdasarkan Kementerian Perindustrian",
+    "102": "Keputusan Menteri Perhubungan Republik Indonesia Nomor 123 Tahun 2022 tentang Standar Pelayanan Pada Balai Pengujian Laik Jalan dan Sertifikasi Kendaraan Bermotor",
+    "103": "Peraturan Menteri Perhubungan Republik Indonesia Nomor PM 44 Tahun 2020 Tentang Pengujian Tipe Fisik Kendaraan Bermotor Dengan Motor Penggerak Menggunakan Motor Listrik",
+    "104": "Peraturan Menteri Keuangan No 138 Tahun 2021 tentang Jenis dan Tarif Atas Jenis Penerimaan Negara Bukan Pajak yang Bersifat Volatil dan Kebutuhan Mendesak yang Berlaku pada Kementerian Perhubungan",
+    "105": "Peraturan Presiden Republik Indonesia Nomor 22 Tahun 2017 tentang Rencana Umum Energi Nasional (Lampiran II)",
+    "106": "Keputusan Menteri Perhubungan Nomor KM 8 Tahun 2023 Tentang Penetapan Aksi Mitigasi Perubahan Iklim Sektor Transportasi Untuk Pencapaian Target Kontribusi yang Ditetapkan Secara Nasional",
+    "107": "Undang-Undang Republik Indonesia Nomor 11 Tahun 2019 tentang Sistem Nasional Ilmu Pengetahuan dan Teknologi"
   };
 
   function formatReferensiOJK(refRaw) {
@@ -638,7 +645,7 @@
     {
       id: "sos_card_5",
       judul: "Ketenagakerjaan mencakup pekerjaan layak, pencegahan kerja paksa, perlindungan terhadap pekerja perempuan dan anak, serta pengembangan sumber daya manusia",
-      subJudul: "Entitas mencegah dan menghapuskan segala bentuk eksploitasi dan kekerasan di tempat kerja.",
+      subJudul: "Entitas memiliki kebijakan yang jelas dan transparan yang memuat langkah-langkah yang diambil untuk mencegah dan menghapuskan segala bentuk eksploitasi, perdagangan manusia, kekerasan dan pelecehan di seluruh aktivitas rantai pasokannya.",
       prompt: "Apakah memenuhi kriteria di bawah ini",
       items: ["1. Setiap pekerja/buruh berhak terbebas dari eksploitasi, perdagangan manusia, kekerasan dan pelecehan di tempat kerja."],
       divider: "",
@@ -692,7 +699,7 @@
     {
       id: "sos_card_10",
       judul: "Dampak terhadap masyarakat yang tinggal dekat dengan investasi, mencakup penciptaan lapangan kerja, upaya dalam mengurangi kemiskinan (poverty alleviation), dan pertumbuhan ekonomi",
-      subJudul: "Entitas membuka peluang penyerapan tenaga kerja lokal sekitar.",
+      subJudul: "Entitas memberikan kesempatan lapangan kerja kepada masyarakat sekitar.",
       prompt: "Apakah memenuhi kriteria di bawah ini",
       items: ["1. Pembukaan lapangan kerja untuk masyarakat sekitar."],
       divider: "",
@@ -1014,7 +1021,7 @@
       EO1: {
         judul: "Aktivitas Konsultasi Manajemen Lainnya",
         subJudul: "Mitigasi Perubahan Iklim",
-        referensi: "33,40,39,38,37",
+        referensi: "33,107,39,38,37",
         keterangan: "-",
         pertanyaanHijau: [
           {
@@ -1040,7 +1047,7 @@
       EO2: {
         judul: "Aktivitas Konsultasi Manajemen Lainnya",
         subJudul: "Adaptasi Perubahan Iklim",
-        referensi: "33,40",
+        referensi: "33,107",
         keterangan: "-",
         pertanyaanHijau: [
           {
@@ -1058,7 +1065,7 @@
       EO3: {
         judul: "Aktivitas Konsultasi Manajemen Lainnya",
         subJudul: "Perlindungan Ekosistem dan Keanekaragaman Hayati",
-        referensi: "33,40,36",
+        referensi: "33,107,36",
         keterangan: "-",
         pertanyaanHijau: [
           {
@@ -1084,7 +1091,7 @@
       EO4: {
         judul: "Aktivitas Konsultasi Manajemen Lainnya",
         subJudul: "Ketahanan Sumber Daya dan Transisi menuju Ekonomi Sirkular",
-        referensi: "33,40,35",
+        referensi: "33,107,35",
         keterangan: "-",
         pertanyaanHijau: [
           {
@@ -1118,7 +1125,7 @@
       EO1: {
         judul: "Angkutan Bermotor Untuk Barang Umum",
         subJudul: "Mitigasi Perubahan Iklim",
-        referensi: "7,20,16,21,19",
+        referensi: "7,19,102,103,104",
         keterangan: "Keterangan:\nN1: kendaraan bermotor yang digunakan untuk angkutan barang dan mempunyai jumlah berat yang diperbolehkan (Gross Vehicle Weight/GVW) tidak lebih dari 3,5 (tiga koma lima) ton.\nN2: kendaraan bermotor yang digunakan untuk angkutan barang dan mempunyai jumlah berat yang diperbolehkan (GVW) lebih dari 3,5 (tiga koma lima) ton tetapi tidak lebih dari 12 (dua belas) ton.\nN3: kendaraan bermotor yang digunakan untuk angkutan barang dan mempunyai jumlah berat yang diperbolehkan (GVW) lebih dari 12 (dua belas) ton.",
         pertanyaanHijau: [
           {
@@ -1339,7 +1346,7 @@
       EO1: {
         judul: "Industri Kayu Lapis",
         subJudul: "Mitigasi Perubahan Iklim",
-        referensi: "33,76,84",
+        referensi: "33,101,84",
         keterangan: "Catatan Aktivitas:\n“GHG-neutral” atau “GHG-negative”, dalam konteks kayu sebagai bahan baku (feedstock), merujuk pada proses ketika karbon yang secara alami diserap dan disimpan oleh pohon selama masa pertumbuhan kira-kira sama dengan (GHG-neutral) atau lebih besar daripada (GHG-negative) total emisi gas rumah kaca yang dilepaskan sepanjang siklus hidup produk.",
         pertanyaanHijau: [
           {
@@ -1483,7 +1490,24 @@
         ],
         pertanyaanTransisi: []
       },
-      EO4: SHARED_ELEKTRONIK_26490_26511.EO4
+      EO4: {
+        judul: "Industri Peralatan Listrik dan Elektronik",
+        subJudul: "Ketahanan Sumber Daya dan Transisi menuju Ekonomi Sirkular",
+        referensi: "33",
+        keterangan: SHARED_ELEKTRONIK_26490_26511.EO4.keterangan,
+        pertanyaanHijau: [
+          {
+            text: "Untuk mendapatkan klasifikasi ini, Aktivitas harus memenuhi kriteria (1) ATAU (2) ATAU (3).",
+            logic: "",
+            kriteria: [
+              { no: "1", text: "Bahan plastik, logam, dan bahan baku kritis yang digunakan dalam proses produksi setidaknya >=70% berasal dari bahan daur ulang, limbah produksi yang dimanfaatkan kembali (recovered), atau sumber terbarukan.", logic: "", subs: [] },
+              { no: "2", text: "Desain produk dan kemasan memungkinkan untuk digunakan kembali atau didaur ulang secara praktis, yang dibuktikan dengan kepatuhan terhadap sistem nasional atau internasional yang sesuai dengan skema dan/atau kerangka kerja yang diakui secara global, misalnya ISO EN 13432 atau program Extended Producer Responsibility (EPR).", logic: "OR", subs: [] },
+              { no: "3", text: "Proses produksi peralatan listrik dan elektronik menunjukkan pengurangan limbah yang tidak perlu/avoidable waste (misalnya: potongan sisa, komponen yang salah rakit, bahan yang tidak sesuai spesifikasi) setidaknya >=90% dan limbah tersebut dialihkan dari tempat pembuangan akhir (landfill).", logic: "OR", subs: [] }
+            ]
+          }
+        ],
+        pertanyaanTransisi: SHARED_ELEKTRONIK_26490_26511.EO4.pertanyaanTransisi
+      }
     },
 
     // REVISI 7: KBLI 42214 (Teks PP 14 Tahun 2021 pada TSC Transisi 100% Lengkap Tanpa Disingkat)
@@ -1676,8 +1700,8 @@
           }
         ]
       },
-      EO2: {
-        judul: "Konstruksi Gedung Kesehatan",
+      EO2_BARU: {
+        judul: "Konstruksi Gedung Baru",
         subJudul: "Adaptasi Perubahan Iklim",
         referensi: "7",
         keterangan: "-",
@@ -1710,6 +1734,35 @@
                   { no: "5", text: "Jika solusi yang diterapkan bersifat fisik dan terdiri dari aktivitas yang telah ditentukan TSC, maka solusi tersebut memenuhi TSC yang tidak menimbulkan bahaya signifikan terhadap aktivitas tersebut.", logic: "OR" }
                 ]
               }
+            ]
+          }
+        ],
+        pertanyaanTransisi: []
+      },
+      EO2_RENOVASI: {
+        judul: "Konstruksi Gedung Existing/Renovasi:",
+        subJudul: "Adaptasi Perubahan Iklim",
+        referensi: "7",
+        keterangan: "-",
+        pertanyaanHijau: [
+          {
+            text: "Aktivitas tersebut memenuhi salah satu atau semua kriteria berikut:",
+            logic: "",
+            kriteria: [
+              { no: "1", text: "Aktivitas ekonomi telah menerapkan solusi fisik dan non-fisik ('solusi adaptasi') yang secara substansial mengurangi risiko iklim fisik yang material bagi aktivitas tersebut, sebagaimana dapat dibuktikan melalui program GBC yang kredibel dan diakui yang mencapai “sertifikasi tingkat lanjutan (advanced level of certification)” untuk tujuan adaptasi perubahan iklim;", logic: "", subs: [] },
+              { no: "2", text: "Risiko iklim fisik yang penting bagi aktivitas tersebut telah diidentifikasi dengan melakukan Penilaian Climate Risk and Vulnerability Assessment (CRVA);", logic: "OR", subs: [] },
+              { no: "3", text: "Proyek iklim dan penilaian dampak didasarkan pada praktik terbaik dan panduan yang tersedia serta mempertimbangkan ilmu pengetahuan untuk analisis kerentanan dan risiko serta metodologi sesuai dengan laporan Intergovernmental Panel on Climate Change (IPCC) tentang perubahan Iklim, publikasi ilmiah yang telah ditelaah dan dilakukan oleh peer-reviewed, open source atau paying models;", logic: "OR", subs: [] }
+            ]
+          },
+          {
+            text: "Solusi adaptasi yang diterapkan:",
+            logic: "AND",
+            kriteria: [
+              { no: "1", text: "Tidak berdampak buruk pada upaya adaptasi atau tingkat ketahanan terhadap risiko iklim fisik terhadap manusia, alam, warisan budaya, aset, dan aktivitas ekonomi lainnya;", logic: "", subs: [] },
+              { no: "2", text: "Mengutamakan solusi berbasis alam atau mengandalkan infrastruktur berkelanjutan;", logic: "OR", subs: [] },
+              { no: "3", text: "Konsisten dengan rencana dan strategi adaptasi perubahan iklim di tingkat lokal, sektoral, regional atau nasional;", logic: "OR", subs: [] },
+              { no: "4", text: "Dipantau dan diukur berdasarkan indikator yang telah ditetapkan sebelumnya dan tindakan perbaikan dipertimbangkan jika indikator tersebut tidak terpenuhi;", logic: "OR", subs: [] },
+              { no: "5", text: "Jika solusi yang diterapkan bersifat fisik dan terdiri dari aktivitas yang telah ditentukan TSC, maka solusi tersebut memenuhi TSC yang tidak menimbulkan bahaya signifikan terhadap aktivitas tersebut.", logic: "OR", subs: [] }
             ]
           }
         ],
@@ -1829,7 +1882,7 @@
       EO1_DARAT: {
         judul: "Menunjang angkutan darat",
         subJudul: "Mitigasi Perubahan Iklim",
-        referensi: "7,23,24",
+        referensi: "7,105,106",
         keterangan: "-",
         pertanyaanHijau: [
           {
@@ -1857,7 +1910,7 @@
       EO1_SEPEDA: {
         judul: "Penunjang mobilitas pribadi dan sepeda",
         subJudul: "Mitigasi Perubahan Iklim",
-        referensi: "7,23,24",
+        referensi: "7,105,106",
         keterangan: "-",
         pertanyaanHijau: [
           {
@@ -2117,7 +2170,9 @@
     let strKBLI = (kbliTeks || "").toString();
     let strLower = strKBLI.toLowerCase();
     let mCode = strKBLI.match(/\b\d{5}\b/) || strKBLI.match(/\b112\b/);
-    let parentKey = (kodeIndukOpsional || (typeof state !== 'undefined' ? state.kodeKBLIInduk : '') || "").toString().trim();
+    let parentRaw = (kodeIndukOpsional || (typeof state !== 'undefined' ? state.kodeKBLIInduk : '') || "").toString().trim();
+    let mParent = parentRaw.match(/\b\d{5}\b/) || parentRaw.match(/\b112\b/);
+    let parentKey = mParent ? mParent[0] : "";
     let codeKey = mCode ? mCode[0] : parentKey;
     if (codeKey === "00112") codeKey = "112";
 
@@ -2129,7 +2184,8 @@
 
     if (!codeKey || (!TSC_PRIORITAS_KBLI[codeKey] && !/^\d{5}$/.test(codeKey))) {
       if (strLower.indexOf("gedung baru") !== -1 || strLower.indexOf("existing/renovasi") !== -1) codeKey = "41015";
-      else if (strLower.indexOf("stasiun pengisian") !== -1 || strLower.indexOf("instalasi listrik") !== -1) codeKey = "43211";
+      else if (strLower.indexOf("stasiun pengisian") !== -1 || strLower.indexOf("instalasi listrik") !== -1 || strLower.indexOf("pemeliharaan dan perbaikan") !== -1) codeKey = "43211";
+      else if (strLower.indexOf("kimia dasar organik") !== -1 || strLower.indexOf("gas rendah karbon") !== -1) codeKey = "20111";
       else if (strLower.indexOf("menunjang angkutan darat") !== -1 || strLower.indexOf("mobilitas pribadi") !== -1 || strLower.indexOf("terminal darat") !== -1) codeKey = "52211";
       else if (strLower.indexOf("kawasan pemukiman") !== -1 || strLower.indexOf("mbr") !== -1) codeKey = "68110";
       else if (strLower.indexOf("angkutan laut") !== -1 || strLower.indexOf("retrofit") !== -1) codeKey = "50131";
@@ -2145,6 +2201,8 @@
 
       if (codeKey === "41015" && eoKey === "EO1") {
         selectedRes = (strLower.indexOf("renovasi") !== -1 || strLower.indexOf("existing") !== -1) ? pObj.EO1_RENOVASI : pObj.EO1_BARU;
+      } else if (codeKey === "41015" && eoKey === "EO2") {
+        selectedRes = (strLower.indexOf("renovasi") !== -1 || strLower.indexOf("existing") !== -1) ? pObj.EO2_RENOVASI : pObj.EO2_BARU;
       } else if (codeKey === "43211" && eoKey === "EO1") {
         selectedRes = (strLower.indexOf("stasiun pengisian") !== -1 || strLower.indexOf("kendaraan listrik") !== -1) ? pObj.EO1_SPKLU : pObj.EO1_INSTALASI;
       } else if (codeKey === "52211" && eoKey === "EO1") {
