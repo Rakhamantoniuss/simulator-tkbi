@@ -181,32 +181,7 @@ L-Real estate
 6811-Real estate Yang Dimiliki Sendiri atau Disewa
 68110-Real estate yang Dimiliki Sendiri atau Disewa
 Real Estate atau Kawasan Pemukiman
-Real Estate atau Kawasan Pemukiman yang didalamnya terdapat rumah untuk Masyarakat Berpenghasilan Rendah (MBR)
-RT-Rumah Tangga (Use of Proceeds Konsumtif)
-00-Rumah Tangga / Konsumtif (Kode SLIK OJK)
-001-Pemilikan Properti Rumah Tangga
-0011-Pemilikan Rumah Tinggal
-00111-Rumah Tangga Untuk Pemilikan Rumah Tinggal s.d. Tipe 21
-00112-Rumah Tangga Untuk Pemilikan Rumah Tinggal Tipe Diatas 21 s.d. 70
-00113-Rumah Tangga Untuk Pemilikan Rumah Tinggal Tipe Diatas 70
-0012-Pemilikan Flat atau Apartemen
-00121-Rumah Tangga Untuk Pemilikan Flat Atau Apartemen s.d. Tipe 21
-00122-Rumah Tangga Untuk Pemilikan Flat Atau Apartemen Tipe Diatas 21 s.d. 70
-00123-Rumah Tangga Untuk Pemilikan Flat Atau Apartemen Tipe Diatas 70
-0013-Pemilikan Ruko atau Rukan
-00130-Rumah Tangga Untuk Pemilikan Rumah Toko (Ruko) Atau Rumah Kantor (Rukan)
-002-Pemilikan Kendaraan Bermotor Rumah Tangga
-0021-Pemilikan Mobil
-00210-Rumah Tangga Untuk Pemilikan Mobil Roda Empat
-0022-Pemilikan Sepeda Motor
-00220-Rumah Tangga Untuk Pemilikan Sepeda Bermotor
-0023-Pemilikan Truk
-00230-Rumah Tangga Untuk Pemilikan Truk Dan Kendaraan Bermotor Roda Enam Atau Lebih
-0029-Pemilikan Kendaraan Lainnya
-00290-Rumah Tangga Untuk Pemilikan Kendaraan Bermotor Lainnya
-003-Pemilikan Peralatan Lainnya
-0039-Pemilikan Peralatan Lainnya
-00390-Rumah Tangga Untuk Pemilikan Peralatan Lainnya`,
+Real Estate atau Kawasan Pemukiman yang didalamnya terdapat rumah untuk Masyarakat Berpenghasilan Rendah (MBR)`,
 
   "Pengangkutan dan Pergudangan (T&S)": `H-Pengangkutan dan Pergudangan
 49-Angkutan Darat dan Angkutan Melalui Saluran Pipa
@@ -226,6 +201,7 @@ RT-Rumah Tangga (Use of Proceeds Konsumtif)
 4941-Angkutan Darat Bukan Bus Untuk Penumpang, Dalam Trayek
 49411 -Angkutan Perbatasan Bukan Bus, Bertrayek
 49412-Angkutan Antarkota Dalam Provinsi (AKDP) Bukan Bus, Bertrayek
+49413-Angkutan Perkotaan Bukan Bus, Bertrayek
 49414 -Angkutan Perdesaan Bukan Bus, Bertrayek
 49415-Angkutan Darat Khusus Bukan Bus
 49419 -Angkutan Darat Bukan Bus Untuk Penumpang Lainnya, Dalam Trayek
@@ -396,7 +372,25 @@ Retrofit (perbaikan/penguatan) angkutan sungai, danau dan penyeberangan untuk ba
 Angkutan sungai, danau dan penyeberangan untuk barang
 50229 -Angkutan Penyeberangan Lainnya Untuk Barang Termasuk Penyeberangan Antarnegara
 Retrofit (perbaikan/penguatan) angkutan sungai, danau dan penyeberangan untuk barang
-Angkutan sungai, danau dan penyeberangan untuk barang`,
+Angkutan sungai, danau dan penyeberangan untuk barang
+51-Angkutan Udara
+511-Angkutan Udara untuk Penumpang
+5110-Angkutan Udara untuk Penumpang
+51101-Angkutan Udara Berjadwal Dalam Negeri Umum Untuk Penumpang
+51102-Angkutan Udara Berjadwal Dalam Negeri Perintis Untuk Penumpang
+51103-Angkutan Udara Berjadwal Luar Negeri Untuk Penumpang
+51104-Angkutan Udara Tidak Berjadwal Dalam Negeri Umum Untuk Penumpang
+51105-Angkutan Udara Tidak Berjadwal Dalam Negeri Perintis Untuk Penumpang
+51106-Angkutan Udara Untuk Olahraga
+51107-Angkutan Udara Untuk Wisata
+51109-Angkutan Udara Untuk Penumpang Lainnya
+512-Angkutan Udara untuk Barang
+5120-Angkutan Udara untuk Barang
+51201-Angkutan Udara Berjadwal Dalam Negeri Umum Untuk Barang
+51202-Angkutan Udara Berjadwal Dalam Negeri Perintis Untuk Barang
+51203-Angkutan Udara Berjadwal Luar Negeri Untuk Barang
+51204-Angkutan Udara Tidak Berjadwal Dalam Negeri Umum Untuk Barang
+51205-Angkutan Udara Tidak Berjadwal Dalam Negeri Perintis Untuk Barang`,
 
   "Pertanian, Kehutanan, dan Perikanan (AFF)": `A-Pertanian, Kehutanan dan Perikanan
 02-Kehutanan dan Pemanenan Kayu dan Hasil Hutan Selain Kayu
@@ -1482,7 +1476,33 @@ Remediasi Lahan Terkontaminasi
 Remediasi Tempat Pemrosesan Akhir (TPA) yang Tidak Sesuai Ketentuan Hukum dan Tempat Pembuangan Sampah Terbengkalai atau Ilegal
 Aktivitas pengangkutan CO2
 Penyimpanan CO2 geologis permanen bawah tanah
-Pemanfaatan CO2 yang ditangkap`
+Pemanfaatan CO2 yang ditangkap`,
+
+  "Rumah Tangga": `RT-Rumah Tangga (Use of Proceeds Konsumtif)
+00-Rumah Tangga / Konsumtif (Kode SLIK OJK)
+001-Pemilikan Properti Rumah Tangga
+0011-Pemilikan Rumah Tinggal
+00111-Rumah Tangga Untuk Pemilikan Rumah Tinggal s.d. Tipe 21
+00112-Rumah Tangga Untuk Pemilikan Rumah Tinggal Tipe Diatas 21 s.d. 70
+00113-Rumah Tangga Untuk Pemilikan Rumah Tinggal Tipe Diatas 70
+0012-Pemilikan Flat atau Apartemen
+00121-Rumah Tangga Untuk Pemilikan Flat Atau Apartemen s.d. Tipe 21
+00122-Rumah Tangga Untuk Pemilikan Flat Atau Apartemen Tipe Diatas 21 s.d. 70
+00123-Rumah Tangga Untuk Pemilikan Flat Atau Apartemen Tipe Diatas 70
+0013-Pemilikan Ruko atau Rukan
+00130-Rumah Tangga Untuk Pemilikan Rumah Toko (Ruko) Atau Rumah Kantor (Rukan)
+002-Pemilikan Kendaraan Bermotor Rumah Tangga
+0021-Pemilikan Mobil
+00210-Rumah Tangga Untuk Pemilikan Mobil Roda Empat
+0022-Pemilikan Sepeda Motor
+00220-Rumah Tangga Untuk Pemilikan Sepeda Bermotor
+0023-Pemilikan Truk
+00230-Rumah Tangga Untuk Pemilikan Truk Dan Kendaraan Bermotor Roda Enam Atau Lebih
+0029-Pemilikan Kendaraan Lainnya
+00290-Rumah Tangga Untuk Pemilikan Kendaraan Bermotor Lainnya
+003-Pemilikan Peralatan Lainnya
+0039-Pemilikan Peralatan Lainnya
+00390-Rumah Tangga Untuk Pemilikan Peralatan Lainnya`
 };
 
 /**
@@ -1512,7 +1532,7 @@ function parseRawKBLI(sektor) {
 
 
 /**
- * KAMUS DESKRIPSI RESMI KBLI 5-DIGIT TKBI OJK VERSI 3 (LENGKAP: 689 KODE: 677 KBLI + 12 KODE RUMAH TANGGA/SLIK)
+ * KAMUS DESKRIPSI RESMI KBLI 5-DIGIT TKBI OJK VERSI 3 (LENGKAP: 703 KODE: 696 MAPPING TKBI V.3 + 7 KODE OJK WEB MANUFAKTUR)
  * Gabungan ekstraksi resmi Lampiran 3 Buku TKBI OJK Versi 3, Taxonomy Navigator Web OJK,
  * dan pemetaan kode Rumah Tangga (00111-00390) dari sheet "Mapping TKBI v.3" (termasuk KPR Konsumtif 00112).
  */
@@ -2090,6 +2110,7 @@ const KAMUS_DESKRIPSI_KBLI = {
   "49229": "Kelompok ini mencakup angkutan darat bus tidak dalam trayek, selain angkutan bus pariwisata, seperti angkutan bus carter, ekskursi, dan angkutan bus berkala lainnya.",
   "49411": "Kelompok ini mencakup usaha pengangkutan orang pada kabupaten/kota yang berbatasan langsung menggunakan kendaraan bermotor bukan bus dan belum terlayani dalam trayek AKAP/AKDP.",
   "49412": "Kelompok ini mencakup usaha pengangkutan orang dengan menggunakan kendaraan bermotor bukan bus dengan jadwal dan dalam trayek AKDP yang ditetapkan.",
+  "49413": "Kelompok ini mencakup usaha pengangkutan orang dalam kawasan perkotaan menggunakan kendaraan bermotor bukan bus dalam trayek tetap (merujuk pada penamaan Mapping TKBI v.3 / KBLI 2017–2020).",
   "49414": "Kelompok ini mencakup usaha pengangkutan orang dari satu tempat ke tempat lain dalam kawasan perkotaan dengan menggunakan kendaraan bermotor bukan bus yang terikat dalam trayek.",
   "49415": "Kelompok ini mencakup usaha pengangkutan penumpang yang mempunyai asal dan/atau tujuan tetap, meliputi angkutan permukiman dan angkutan pemadu moda menggunakan kendaraan bermotor bukan bus.",
   "49419": "Kelompok ini mencakup pengangkutan darat untuk penumpang lainnya melalui sistem angkutan perkotaan atau perdesaan. Angkutan tersebut dalam trayek melalui rute normal dan menaikkan dan menurunkan penumpang pada tempat dan waktu yang tepat.",
@@ -2139,6 +2160,19 @@ const KAMUS_DESKRIPSI_KBLI = {
   "50227": "Kelompok ini mencakup usaha pengangkutan penyeberangan di laut, danau, selat dan teluk, antarpelabuhan penyeberangan antarkabupaten/kota untuk barang sebagai jembatan bergerak yang menghubungkan dua tempat tertentu dan merupakan kelanjutan dari jaringan jalan raya dan/atau kereta api, yang melayani daerah-daerah terpencil serta daerah potensial namun belum berkembang serta belum menguntungkan untuk dilayari secara komersial ke daerah-daerah yang telah berkembang. Termasuk usaha persewaan angkutan penyeberangan berikut operatornya.",
   "50228": "Kelompok ini mencakup usaha pengangkutan penyeberangan di laut, danau, selat dan teluk, antarpelabuhan penyeberangan dalam kabupaten/kota sebagai jembatan bergerak yang menghubungkan dua tempat tertentu, yang merupakan kelanjutan dari jaringan jalan raya dan atau kereta api. Termasuk usaha persewaan angkutan penyeberangan berikut operatornya.",
   "50229": "Kelompok ini mencakup usaha pengangkutan penyeberangan di laut, selat, dan teluk, antara pelabuhan penyeberangan di Indonesia dengan pelabuhan di luar negeri sebagai jembatan bergerak yang menghubungkan dua tempat tertentu, yang merupakan kelanjutan dari jaringan jalan raya dan atau kereta api. Termasuk angkutan perairan pelabuhan untuk penumpang selain angkutan laut, serta usaha persewaan angkutan penyeberangan berikut operatornya.",
+  "51101": "Kelompok ini mencakup usaha angkutan udara berjadwal dalam negeri umum untuk penumpang (merujuk pada penamaan Mapping TKBI v.3 / KBLI 2017–2020).",
+  "51102": "Kelompok ini mencakup usaha angkutan udara berjadwal dalam negeri perintis untuk penumpang (merujuk pada penamaan Mapping TKBI v.3 / KBLI 2017–2020).",
+  "51103": "Kelompok ini mencakup usaha angkutan udara berjadwal luar negeri untuk penumpang (mengikuti definisi Mapping TKBI v.3 / KBLI 2017–2020 sebagai patokan survei).",
+  "51104": "Kelompok ini mencakup usaha angkutan udara tidak berjadwal dalam negeri umum untuk penumpang (merujuk pada penamaan Mapping TKBI v.3 / KBLI 2017–2020).",
+  "51105": "Kelompok ini mencakup usaha angkutan udara tidak berjadwal dalam negeri perintis untuk penumpang (merujuk pada penamaan Mapping TKBI v.3 / KBLI 2017–2020).",
+  "51106": "Kelompok ini mencakup usaha angkutan udara untuk olahraga (merujuk pada penamaan Mapping TKBI v.3 / KBLI 2017–2020).",
+  "51107": "Kelompok ini mencakup usaha angkutan udara untuk wisata (merujuk pada penamaan Mapping TKBI v.3 / KBLI 2017–2020).",
+  "51109": "Kelompok ini mencakup usaha angkutan udara untuk penumpang lainnya (merujuk pada penamaan Mapping TKBI v.3 / KBLI 2017–2020).",
+  "51201": "Kelompok ini mencakup usaha angkutan udara berjadwal dalam negeri umum untuk barang (merujuk pada penamaan Mapping TKBI v.3 / KBLI 2017–2020).",
+  "51202": "Kelompok ini mencakup usaha angkutan udara berjadwal dalam negeri perintis untuk barang (merujuk pada penamaan Mapping TKBI v.3 / KBLI 2017–2020).",
+  "51203": "Kelompok ini mencakup usaha angkutan udara berjadwal luar negeri untuk barang (mengikuti definisi Mapping TKBI v.3 / KBLI 2017–2020 sebagai patokan survei).",
+  "51204": "Kelompok ini mencakup usaha angkutan udara tidak berjadwal dalam negeri umum untuk barang (merujuk pada penamaan Mapping TKBI v.3 / KBLI 2017–2020).",
+  "51205": "Kelompok ini mencakup usaha angkutan udara tidak berjadwal dalam negeri perintis untuk barang (merujuk pada penamaan Mapping TKBI v.3 / KBLI 2017–2020).",
   "52211": "Kelompok ini mencakup kegiatan usaha terminal darat, seperti pelayanan parkir, penjadwalan keberangkatan kendaraan (angkutan umum) dan pelayanan naik turun penumpang.",
   "52212": "Kelompok ini mencakup kegiatan usaha stasiun kereta api, seperti pelayanan parkir, penjadwalan keberangkatan kereta api dan pelayanan naik turun penumpang.",
   "52213": "Kelompok ini mencakup kegiatan usaha pelayanan lalu lintas kendaraan melalui jalan atau jembatan tol.",
