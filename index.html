@@ -14,9 +14,9 @@
   
   <!-- Pemanggilan File Statis Vercel -->
   <link rel="stylesheet" href="style.css">
-  <script src="data-kbli.js?v=20261218-6"></script>
-  <script src="data-master-kbli2025.js?v=20261218-6"></script>
-  <script src="data-tsc.js?v=20261218-6"></script>
+  <script src="data-kbli.js?v=20261218-7"></script>
+  <script src="data-master-kbli2025.js?v=20261218-7"></script>
+  <script src="data-tsc.js?v=20261218-7"></script>
   <style>
     .input-wajib-error {
       border: 2px solid #dc2626 !important;
@@ -103,6 +103,16 @@
       margin-top: 6px;
       font-size: 0.83rem;
       gap: 8px;
+    }
+    .info-block-desc, .sdt-option-text {
+      white-space: pre-line;
+    }
+    .sdt-blok-heading {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #0f172a;
+      margin-top: 10px;
+      margin-bottom: 8px;
     }
     .emisi-only-badge {
       display: inline-flex;
@@ -1060,16 +1070,16 @@
         keterangan: "Prinsip pemenuhan berbasis ATAU (cukup salah satu kriteria terpenuhi untuk lolos ke tahap evaluasi berikutnya)."
       },
       EO2: {
-        judul: "Aktivitas tersebut menerapkan langkah-langkah untuk meningkatkan ketahanan entitas usaha terhadap perubahan iklim atau mendorong pemangku kepentingan dan/atau Aktivitas lain untuk meningkatkan ketahanan terhadap perubahan iklim",
+        judul: "Adaptasi Perubahan Iklim",
         petunjuk: "Apakah Aktivitas tersebut menerapkan langkah-langkah untuk meningkatkan ketahanan entitas usaha terhadap perubahan iklim atau mendorong pemangku kepentingan dan/atau Aktivitas lain untuk meningkatkan ketahanan terhadap perubahan iklim?",
         pertanyaan: [
           { id: "sdt_eo2_1", teks: "1. Apakah kebijakan dan strategi bisnis entitas usaha secara umum tidak bertentangan atau menghambat keselarasan dengan prinsip-prinsip EO2?" },
-          { id: "sdt_eo2_2", teks: "2. Bagaimana Aktivitas berkontribusi pada ketahanan entitas usaha terhadap dampak fisik yang merugikan dari perubahan iklim saat ini dan di masa depan? (contoh: perbaikan infrastruktur anti-banjir, proteksi air)" },
-          { id: "sdt_eo2_3", teks: "3. Apakah Aktivitas membantu pemangku kepentingan lainnya (masyarakat sekitar) untuk mengurangi atau mengelola risiko fisik bencana iklim?" }
+          { id: "sdt_eo2_2", teks: "2. Bagaimana Aktivitas tersebut berkontribusi pada ketahanan entitas usaha terhadap dampak fisik yang merugikan dari perubahan iklim saat ini dan di masa depan? (contoh: perbaikan infrastruktur untuk ketahanan terhadap dampak kenaikan permukaan laut dan perlindungan banjir)." },
+          { id: "sdt_eo2_3", teks: "3. Apakah Aktivitas tersebut membantu pemangku kepentingan lainnya (termasuk masyarakat) dan/atau Aktivitas lainnya untuk mengurangi/mengelola risiko fisik*? (contoh: penyediaan fasilitas pembuangan sampah di sekitar lokasi usaha untuk mendukung adaptasi perubahan iklim, pemasangan sistem irigasi dan tindakan drainase lahan)." }
         ],
         pemisah: "atau",
         referensi: "-",
-        keterangan: "Fokus pada pengurangan kerentanan fisik terhadap bahaya iklim kronis maupun akut."
+        keterangan: "-"
       },
       EO3: {
         judul: "Apakah Aktivitas berkontribusi dalam melindungi, memulihkan, meminimalkan efek negatif terhadap ekosistem dan keanekaragaman hayati, atau mendorong pemangku kepentingan dan/atau Aktivitas lain untuk melindungi ekosistem dan keanekaragaman hayati?",
@@ -1083,16 +1093,51 @@
         keterangan: "Kepatuhan terhadap batas zonasi kawasan lindung dan konservasi flora/fauna."
       },
       EO4: {
-        judul: "Aktivitas tersebut menerapkan prinsip ekonomi sirkular atau hierarki pengelolaan limbah",
-        petunjuk: "Apakah Aktivitas tersebut menerapkan prinsip ekonomi sirkular atau hierarki pengelolaan limbah?",
+        judul: "Ketahanan Sumber Daya dan Transisi menuju Ekonomi Sirkular",
+        petunjuk: "",
+        blok: [
+          {
+            text: "Aktivitas yang menerapkan prinsip ekonomi sirkuler dalam penggunaan sumber daya",
+            logic: "",
+            kriteria: [
+              { id: "sdt_eo4_1", no: "1", teks: "1. Apakah suatu Aktivitas memperpanjang penggunaan produk melalui penggunaan kembali (reuse and repurposing), perbaikan (refurbishing), produksi ulang (remanufacturing), pembongkaran (disassembly), peningkatan dan perbaikan (upgrades and repair), dan/atau berbagi produk (sharing of products)?", logic: "" },
+              { id: "sdt_eo4_2", no: "2", teks: "2. Apakah Aktivitas tersebut meningkatkan efisiensi sumber daya a.l. dengan mendaur ulang bahan baku?", logic: "atau" },
+              { id: "sdt_eo4_3", no: "3", teks: "3. Apakah Aktivitas tersebut tersedia sebagai product-as-a-service untuk mengurangi permintaan akan produk baru dan bahan bakunya? (contoh: penyewaan (leasing), pay-per-use, skema langganan (subscription) atau pengembalian deposit (deposit return schemes)", logic: "atau" },
+              { id: "sdt_eo4_4", no: "4", teks: "4. Apakah Aktivitas tersebut melibatkan penggunaan produk, aset, atau teknologi yang dirancang dan diproduksi berdasarkan prinsip-prinsip ekonomi sirkular? (contoh: rancangan produk yang berumur panjang, efisiensi sumber daya, daya tahan, fungsionalitas, upgradability, kemudahan untuk perbaikan, penggunaan bahan yang dapat didaur ulang atau dapat terurai secara alami).", logic: "atau" }
+            ]
+          },
+          {
+            text: "Aktivitas menggunakan proses pengelolaan limbah yang efektif",
+            logic: "atau",
+            kriteria: [
+              { id: "sdt_eo4_5", no: "1", teks: "1. Apakah Aktivitas tersebut menggunakan proses pengelolaan limbah yang efektif?", logic: "" },
+              { id: "sdt_eo4_6", no: "2", teks: "2. Apakah Aktivitas tersebut menerapkan hierarki urutan prioritas limbah dalam pencegahan dan pengelolaan bahan limbah?\n• Pencegahan (prevention)\n• Mempersiapkan penggunaan kembali (reuse)\n• Daur ulang (recycling)\n• Bentuk pemulihan lainnya, contoh: pemulihan energi\n• Pembuangan (disposal)", logic: "atau" },
+              { id: "sdt_eo4_7", no: "3", teks: "3. Apakah Aktivitas mencegah peningkatan yang signifikan dalam produksi pembakaran atau pembuangan limbah?", logic: "atau" }
+            ]
+          },
+          {
+            text: "Aktivitas mendorong pemangku kepentingan dan/atau Aktivitas lain mencapai ketahanan sumber daya dan transisi ke ekonomi sirkular",
+            logic: "atau",
+            kriteria: [
+              { id: "sdt_eo4_8", no: "1", teks: "1. Apakah Aktivitas tersebut mendorong pemangku kepentingan lain (termasuk masyarakat) dan/atau Aktivitas lain untuk membangun ketahanan sumber daya dan transisi ke ekonomi sirkular?", logic: "" },
+              { id: "sdt_eo4_9", no: "2", teks: "2. Apakah Aktivitas tersebut mendorong kolaborasi lintas sektor untuk ketahanan sumber daya dan transisi ekonomi sirkular tanpa berdampak negatif pada sektor lain?", logic: "atau" }
+            ]
+          }
+        ],
         pertanyaan: [
-          { id: "sdt_eo4_1", teks: "1. Efisiensi Sumber Daya: Apakah memperpanjang masa pakai produk (reuse, refurbish, remanufacture) atau meningkatkan efisiensi dengan mendaur ulang bahan baku?" },
-          { id: "sdt_eo4_2", teks: "2. Pengelolaan Limbah: Apakah Aktivitas menerapkan hierarki urutan prioritas pengelolaan limbah (pencegahan, pemanfaatan ulang, daur ulang) dan mencegah pembakaran/pembuangan liar?" },
-          { id: "sdt_eo4_3", teks: "3. Apakah Aktivitas mendorong pemangku kepentingan lain untuk membangun ketahanan sumber daya dan transisi menuju ekonomi sirkular?" }
+          { id: "sdt_eo4_1", teks: "1. Apakah suatu Aktivitas memperpanjang penggunaan produk melalui penggunaan kembali (reuse and repurposing), perbaikan (refurbishing), produksi ulang (remanufacturing), pembongkaran (disassembly), peningkatan dan perbaikan (upgrades and repair), dan/atau berbagi produk (sharing of products)?" },
+          { id: "sdt_eo4_2", teks: "2. Apakah Aktivitas tersebut meningkatkan efisiensi sumber daya a.l. dengan mendaur ulang bahan baku?" },
+          { id: "sdt_eo4_3", teks: "3. Apakah Aktivitas tersebut tersedia sebagai product-as-a-service untuk mengurangi permintaan akan produk baru dan bahan bakunya? (contoh: penyewaan (leasing), pay-per-use, skema langganan (subscription) atau pengembalian deposit (deposit return schemes)" },
+          { id: "sdt_eo4_4", teks: "4. Apakah Aktivitas tersebut melibatkan penggunaan produk, aset, atau teknologi yang dirancang dan diproduksi berdasarkan prinsip-prinsip ekonomi sirkular? (contoh: rancangan produk yang berumur panjang, efisiensi sumber daya, daya tahan, fungsionalitas, upgradability, kemudahan untuk perbaikan, penggunaan bahan yang dapat didaur ulang atau dapat terurai secara alami)." },
+          { id: "sdt_eo4_5", teks: "1. Apakah Aktivitas tersebut menggunakan proses pengelolaan limbah yang efektif?" },
+          { id: "sdt_eo4_6", teks: "2. Apakah Aktivitas tersebut menerapkan hierarki urutan prioritas limbah dalam pencegahan dan pengelolaan bahan limbah?\n• Pencegahan (prevention)\n• Mempersiapkan penggunaan kembali (reuse)\n• Daur ulang (recycling)\n• Bentuk pemulihan lainnya, contoh: pemulihan energi\n• Pembuangan (disposal)" },
+          { id: "sdt_eo4_7", teks: "3. Apakah Aktivitas mencegah peningkatan yang signifikan dalam produksi pembakaran atau pembuangan limbah?" },
+          { id: "sdt_eo4_8", teks: "1. Apakah Aktivitas tersebut mendorong pemangku kepentingan lain (termasuk masyarakat) dan/atau Aktivitas lain untuk membangun ketahanan sumber daya dan transisi ke ekonomi sirkular?" },
+          { id: "sdt_eo4_9", teks: "2. Apakah Aktivitas tersebut mendorong kolaborasi lintas sektor untuk ketahanan sumber daya dan transisi ekonomi sirkular tanpa berdampak negatif pada sektor lain?" }
         ],
         pemisah: "atau",
         referensi: "-",
-        keterangan: "Pencegahan timbulan sampah ke TPA dan pemanfaatan kembali material."
+        keterangan: "-"
       }
     };
 
@@ -2860,22 +2905,47 @@ function toggleRencanaTransisiRadio(val) {
       box.className = "sdt-form-container";
 
       let optionsHTML = "";
-      data.pertanyaan.forEach((p, idx) => {
-        optionsHTML += `
-          <div class="sdt-option">
-            <label class="sdt-option-text" for="${p.id}" style="white-space: pre-line;">${p.teks}</label>
-            <input type="checkbox" class="sdt-checkbox ${chkClass}" id="${p.id}" onchange="simpanStateJawaban()">
-          </div>
-        `;
-        if (idx < data.pertanyaan.length - 1 && pemisah) {
-          optionsHTML += `<div class="sdt-divider">${pemisah}</div>`;
-        }
-      });
+      if (data.blok && Array.isArray(data.blok) && data.blok.length > 0) {
+        data.blok.forEach((b, bIdx) => {
+          if (bIdx > 0 && b.logic) {
+            optionsHTML += `<div class="sdt-divider my-3">${b.logic}</div>`;
+          }
+          optionsHTML += `<div class="p-3 mb-2 rounded border bg-white">`;
+          optionsHTML += `<div class="sdt-blok-heading mt-0 mb-2">${b.text}</div>`;
+          (b.kriteria || []).forEach((k, kIdx) => {
+            if (kIdx > 0 && k.logic) {
+              optionsHTML += `<div class="sdt-divider">${k.logic}</div>`;
+            }
+            optionsHTML += `
+              <div class="sdt-option">
+                <label class="sdt-option-text" for="${k.id}" style="white-space: pre-line;">${k.teks}</label>
+                <input type="checkbox" class="sdt-checkbox ${chkClass}" id="${k.id}" onchange="simpanStateJawaban()">
+              </div>
+            `;
+          });
+          optionsHTML += `</div>`;
+        });
+      } else {
+        data.pertanyaan.forEach((p, idx) => {
+          optionsHTML += `
+            <div class="sdt-option">
+              <label class="sdt-option-text" for="${p.id}" style="white-space: pre-line;">${p.teks}</label>
+              <input type="checkbox" class="sdt-checkbox ${chkClass}" id="${p.id}" onchange="simpanStateJawaban()">
+            </div>
+          `;
+          if (idx < data.pertanyaan.length - 1 && pemisah) {
+            optionsHTML += `<div class="sdt-divider">${pemisah}</div>`;
+          }
+        });
+      }
+
+      let petunjukTeks = data.subJudul || data.petunjuk || "";
+      let petunjukHTML = petunjukTeks ? `<div class="fw-bold small text-dark mb-3">${petunjukTeks}</div>` : "";
 
       box.innerHTML = `
         <div class="sdt-card-title">${data.judul}</div>
         <hr class="my-3" style="border-color:#e2e8f0;">
-        <div class="fw-bold small text-dark mb-3">${data.subJudul || data.petunjuk || ""}</div>
+        ${petunjukHTML}
         <div class="mb-3">${optionsHTML}</div>
         <div class="info-block-box">
           <div class="info-block-label">Referensi</div>
@@ -3303,7 +3373,13 @@ function toggleRencanaTransisiRadio(val) {
       if (state.skala === "UMKM" && !isKPRKonsumtif()) {
         let sdt = BANK_SDT_UMKM[state.tujuanLingkungan] || BANK_SDT_UMKM.EO1;
         let cat = (state.catatan['cat_sdt'] || "").trim();
-        extractFromStandardCard(sdt.pertanyaan, "sdt_chk", "SDT", sdt.judul || "Kriteria SDT", cat);
+        if (sdt.blok && Array.isArray(sdt.blok) && sdt.blok.length > 0) {
+          sdt.blok.forEach(b => {
+            extractFromStandardCard(b.kriteria, "sdt_chk", "SDT", `${sdt.judul} - ${b.text}`, cat);
+          });
+        } else {
+          extractFromStandardCard(sdt.pertanyaan, "sdt_chk", "SDT", sdt.judul || "Kriteria SDT", cat);
+        }
       } else {
         let dataTSC = dapatkanTSCNonUMKM(state.sektor, state.kodeKBLI, state.nonUmkmDataSheet, state.tujuanLingkungan, state.kodeKBLIInduk);
         let catH = (state.catatan['cat_tsc_h'] || "").trim();
@@ -3442,7 +3518,10 @@ function toggleRencanaTransisiRadio(val) {
       let listHtml = "";
 
       if (state.skala === "UMKM" && !isKPRKonsumtif()) {
-        let sdtOk = ["sdt_eo1_1", "sdt_eo1_2", "sdt_eo2_1", "sdt_eo2_2", "sdt_eo2_3", "sdt_eo3_1", "sdt_eo3_2", "sdt_eo4_1", "sdt_eo4_2", "sdt_eo4_3"].some(id => state.jawaban[id]);
+        let sdtAktif = BANK_SDT_UMKM[state.tujuanLingkungan] || BANK_SDT_UMKM.EO1;
+        let sdtOk = (sdtAktif.blok && Array.isArray(sdtAktif.blok) && sdtAktif.blok.length > 0)
+          ? sdtAktif.blok.some(b => (b.kriteria || []).some(k => !!state.jawaban[k.id]))
+          : (sdtAktif.pertanyaan || []).some(p => !!state.jawaban[p.id]);
         let badgeSdt = sdtOk ? '<span class="fw-bold text-success">Terpenuhi</span>' : '<span class="fw-bold text-danger">Tidak Terpenuhi</span>';
 
         listHtml += `
@@ -3774,23 +3853,48 @@ function toggleRencanaTransisiRadio(val) {
 
       if (state.skala === "UMKM" && !isKPRKonsumtif()) {
         let sdtData = BANK_SDT_UMKM[state.tujuanLingkungan] || BANK_SDT_UMKM.EO1;
+        let subHeaderDetailSDT = sdtData.petunjuk
+          ? '<div class="sdt-card-subtitle">' + sdtData.petunjuk + '</div>'
+          : '<hr class="my-3" style="border-color:#e2e8f0;">';
         html += `
           <div class="sdt-form-container">
             <div class="sdt-card-title">${sdtData.judul}</div>
-            <div class="sdt-card-subtitle">${sdtData.petunjuk || ""}</div>
+            ${subHeaderDetailSDT}
         `;
-        sdtData.pertanyaan.forEach((p, idx) => {
-          let ans = state.jawaban[p.id] ? '<span class="fw-bold text-success">Ya</span>' : '<span class="fw-bold text-danger">Tidak</span>';
-          html += `
-            <div class="sdt-option">
-              <span class="sdt-option-text">${p.teks}</span>
-              ${ans}
-            </div>
-          `;
-          if (idx < sdtData.pertanyaan.length - 1 && sdtData.pemisah) {
-            html += `<div class="sdt-divider">${sdtData.pemisah}</div>`;
-          }
-        });
+        if (sdtData.blok && Array.isArray(sdtData.blok) && sdtData.blok.length > 0) {
+          sdtData.blok.forEach((b, bIdx) => {
+            if (bIdx > 0 && b.logic) {
+              html += `<div class="sdt-divider my-3">${b.logic}</div>`;
+            }
+            html += `<div class="p-3 mb-2 rounded border bg-white"><div class="sdt-blok-heading mt-0 mb-2">${b.text}</div>`;
+            (b.kriteria || []).forEach((k, kIdx) => {
+              if (kIdx > 0 && k.logic) {
+                html += `<div class="sdt-divider">${k.logic}</div>`;
+              }
+              let ans = state.jawaban[k.id] ? '<span class="fw-bold text-success">Ya</span>' : '<span class="fw-bold text-danger">Tidak</span>';
+              html += `
+                <div class="sdt-option">
+                  <span class="sdt-option-text" style="white-space: pre-line;">${k.teks}</span>
+                  ${ans}
+                </div>
+              `;
+            });
+            html += `</div>`;
+          });
+        } else {
+          sdtData.pertanyaan.forEach((p, idx) => {
+            let ans = state.jawaban[p.id] ? '<span class="fw-bold text-success">Ya</span>' : '<span class="fw-bold text-danger">Tidak</span>';
+            html += `
+              <div class="sdt-option">
+                <span class="sdt-option-text" style="white-space: pre-line;">${p.teks}</span>
+                ${ans}
+              </div>
+            `;
+            if (idx < sdtData.pertanyaan.length - 1 && sdtData.pemisah) {
+              html += `<div class="sdt-divider">${sdtData.pemisah}</div>`;
+            }
+          });
+        }
         html += `
             <div class="info-block-box">
               <div class="info-block-label">Referensi</div>
