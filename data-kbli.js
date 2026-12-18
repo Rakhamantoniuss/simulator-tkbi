@@ -2162,7 +2162,7 @@ const KAMUS_DESKRIPSI_KBLI = {
   "50229": "Kelompok ini mencakup usaha pengangkutan penyeberangan di laut, selat, dan teluk, antara pelabuhan penyeberangan di Indonesia dengan pelabuhan di luar negeri sebagai jembatan bergerak yang menghubungkan dua tempat tertentu, yang merupakan kelanjutan dari jaringan jalan raya dan atau kereta api. Termasuk angkutan perairan pelabuhan untuk penumpang selain angkutan laut, serta usaha persewaan angkutan penyeberangan berikut operatornya.",
   "51101": "Kelompok ini mencakup usaha angkutan udara berjadwal dalam negeri umum untuk penumpang (merujuk pada penamaan Mapping TKBI v.3 / KBLI 2017–2020).",
   "51102": "Kelompok ini mencakup usaha angkutan udara berjadwal dalam negeri perintis untuk penumpang (merujuk pada penamaan Mapping TKBI v.3 / KBLI 2017–2020).",
-  "51103": "Kelompok ini mencakup usaha angkutan udara berjadwal luar negeri untuk penumpang (mengikuti definisi Mapping TKBI v.3 / KBLI 2017–2020 sebagai patokan survei).",
+  "51103": "Kelompok ini mencakup usaha pengangkutan penumpang dengan pesawat udara berdasarkan pada rute dan jadwal tertentu dengan tujuan kota-kota di luar negeri. Termasuk usaha persewaan angkutan udara dengan operatornya.",
   "51104": "Kelompok ini mencakup usaha angkutan udara tidak berjadwal dalam negeri umum untuk penumpang (merujuk pada penamaan Mapping TKBI v.3 / KBLI 2017–2020).",
   "51105": "Kelompok ini mencakup usaha angkutan udara tidak berjadwal dalam negeri perintis untuk penumpang (merujuk pada penamaan Mapping TKBI v.3 / KBLI 2017–2020).",
   "51106": "Kelompok ini mencakup usaha angkutan udara untuk olahraga (merujuk pada penamaan Mapping TKBI v.3 / KBLI 2017–2020).",
@@ -2170,7 +2170,7 @@ const KAMUS_DESKRIPSI_KBLI = {
   "51109": "Kelompok ini mencakup usaha angkutan udara untuk penumpang lainnya (merujuk pada penamaan Mapping TKBI v.3 / KBLI 2017–2020).",
   "51201": "Kelompok ini mencakup usaha angkutan udara berjadwal dalam negeri umum untuk barang (merujuk pada penamaan Mapping TKBI v.3 / KBLI 2017–2020).",
   "51202": "Kelompok ini mencakup usaha angkutan udara berjadwal dalam negeri perintis untuk barang (merujuk pada penamaan Mapping TKBI v.3 / KBLI 2017–2020).",
-  "51203": "Kelompok ini mencakup usaha angkutan udara berjadwal luar negeri untuk barang (mengikuti definisi Mapping TKBI v.3 / KBLI 2017–2020 sebagai patokan survei).",
+  "51203": "Kelompok ini mencakup usaha pengangkutan barang, kargo dan pos dengan pesawat udara berdasarkan pada rute dan jadwal tertentu dengan tujuan kota-kota di luar negeri.",
   "51204": "Kelompok ini mencakup usaha angkutan udara tidak berjadwal dalam negeri umum untuk barang (merujuk pada penamaan Mapping TKBI v.3 / KBLI 2017–2020).",
   "51205": "Kelompok ini mencakup usaha angkutan udara tidak berjadwal dalam negeri perintis untuk barang (merujuk pada penamaan Mapping TKBI v.3 / KBLI 2017–2020).",
   "52211": "Kelompok ini mencakup kegiatan usaha terminal darat, seperti pelayanan parkir, penjadwalan keberangkatan kendaraan (angkutan umum) dan pelayanan naik turun penumpang.",
@@ -2250,6 +2250,9 @@ const KAMUS_DESKRIPSI_KBLI = {
 function dapatkanHierarkiDanDeskripsiKBLI(sektor, teksKBLI, kodeIndukOpsional) {
   const cleanStr = (s) => (s || "").toString().replace(/\s+/g, " ").trim();
   const target = cleanStr(teksKBLI);
+  const targetLow = target.toLowerCase();
+  const mInduk5 = (kodeIndukOpsional || "").toString().match(/\b(\d{5})\b/);
+  const parent5 = mInduk5 ? mInduk5[1] : "";
   const sektorList = (sektor && KBLI_DATA_SEKTOR[sektor]) ? [sektor] : Object.keys(KBLI_DATA_SEKTOR);
 
   let foundHier = null;
@@ -2269,10 +2272,13 @@ function dapatkanHierarkiDanDeskripsiKBLI(sektor, teksKBLI, kodeIndukOpsional) {
       else if (it.level === 3) { cur3 = txt; cur4 = "-"; }
       else if (it.level === 4) { cur4 = txt; }
 
-      if (txt === target) {
-        if (kodeIndukOpsional && it.level === 5) {
+      const isMatch = (txt === target) || (txt.toLowerCase() === targetLow) ||
+        (it.level === 5 && targetLow.replace(/[:;]+$/, "") === txt.toLowerCase().replace(/[:;]+$/, ""));
+
+      if (isMatch) {
+        if (parent5 && it.level === 5) {
           const mCur4 = cur4.match(/^(\d{5})/);
-          if (mCur4 && mCur4[1] !== kodeIndukOpsional) continue;
+          if (mCur4 && mCur4[1] !== parent5) continue;
         }
 
         if (it.level === 4) {
@@ -2295,7 +2301,7 @@ function dapatkanHierarkiDanDeskripsiKBLI(sektor, teksKBLI, kodeIndukOpsional) {
             lvl4: cur3,
             lvl5: (cur4 !== "-") ? cur4 : txt,
             sub: txt,
-            kode5: m5Parent ? m5Parent[1] : (kodeIndukOpsional || "")
+            kode5: m5Parent ? m5Parent[1] : parent5
           };
         } else {
           foundHier = {
@@ -2314,6 +2320,31 @@ function dapatkanHierarkiDanDeskripsiKBLI(sektor, teksKBLI, kodeIndukOpsional) {
     if (foundHier) break;
   }
 
+  // Fallback jika parent5 diketahui tetapi teks sub-aktivitas tidak cocok persis
+  if (!foundHier && parent5) {
+    for (let sIdx = 0; sIdx < sektorList.length; sIdx++) {
+      const items = parseRawKBLI(sektorList[sIdx]);
+      let cur0 = "-", cur1 = "-", cur2 = "-", cur3 = "-", cur4 = "-";
+      for (let i = 0; i < items.length; i++) {
+        const it = items[i];
+        const txt = cleanStr(it.text);
+        if (it.level === 0) { cur0 = txt; cur1 = "-"; cur2 = "-"; cur3 = "-"; cur4 = "-"; }
+        else if (it.level === 1) { cur1 = txt; cur2 = "-"; cur3 = "-"; cur4 = "-"; }
+        else if (it.level === 2) { cur2 = txt; cur3 = "-"; cur4 = "-"; }
+        else if (it.level === 3) { cur3 = txt; cur4 = "-"; }
+        else if (it.level === 4) {
+          cur4 = txt;
+          const m4 = txt.match(/^(\d{5})/);
+          if (m4 && m4[1] === parent5) {
+            foundHier = { lvl1: cur0, lvl2: cur1, lvl3: cur2, lvl4: cur3, lvl5: cur4, sub: target, kode5: parent5 };
+            break;
+          }
+        }
+      }
+      if (foundHier) break;
+    }
+  }
+
   if (!foundHier) {
     const mDirect = target.match(/^(\d{5})\s*[-–:]\s*(.+)$/);
     foundHier = {
@@ -2323,7 +2354,7 @@ function dapatkanHierarkiDanDeskripsiKBLI(sektor, teksKBLI, kodeIndukOpsional) {
       lvl4: "-",
       lvl5: target,
       sub: mDirect ? mDirect[2].trim() : target,
-      kode5: mDirect ? mDirect[1] : (kodeIndukOpsional || "")
+      kode5: mDirect ? mDirect[1] : parent5
     };
   }
 
