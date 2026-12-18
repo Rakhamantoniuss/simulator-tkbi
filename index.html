@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TKBI & Emisi Debitur Simulator - PT Bank Jago Tbk</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23FEAE27'/%3E%3C/svg%3E">
   
   <!-- Bootstrap & Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -14,9 +15,9 @@
   
   <!-- Pemanggilan File Statis Vercel -->
   <link rel="stylesheet" href="style.css">
-  <script src="data-kbli.js?v=20261218-7"></script>
-  <script src="data-master-kbli2025.js?v=20261218-7"></script>
-  <script src="data-tsc.js?v=20261218-7"></script>
+  <script src="data-kbli.js?v=20261218-8"></script>
+  <script src="data-master-kbli2025.js?v=20261218-8"></script>
+  <script src="data-tsc.js?v=20261218-8"></script>
   <style>
     .input-wajib-error {
       border: 2px solid #dc2626 !important;
@@ -1520,7 +1521,7 @@ function toggleRencanaTransisiRadio(val) {
       let isBisnis = (kelas && kelas.toLowerCase().includes("bisnis"));
 
       if (moda.includes("Pesawat")) {
-        let isLuarNegeri = DAFTAR_NEGARA_ASEAN.includes(tujuan) || (tujuan.includes("(") && !tujuan.includes("Domestik") && !tujuan.includes("Bali") && !tujuan.includes("Lombok"));
+        let isLuarNegeri = DAFTAR_NEGARA_ASEAN.includes(tujuan);
         if (isLuarNegeri) {
           // DEFRA 2025 Internasional
           faktorEmisiKg = isBisnis ? 0.18701 : 0.06449;
@@ -1732,6 +1733,58 @@ function toggleRencanaTransisiRadio(val) {
       let inpDesk = document.getElementById('inputDeskripsiKBLI'); if (inpDesk) inpDesk.value = "";
       
       perbaruiOpsiTujuanLingkungan();
+
+      // Reset seluruh state & input Emisi Step 3 (Bagian B - E)
+      state.kebijakanGRK = "Tidak";
+      state.rencanaTransisi = "Tidak";
+      state.strategiTransisi = "";
+      state.waktuInvestasi = "1–3 tahun";
+      state.nilaiInvestasi = 0;
+      state.bensinLiter = 0; state.bensinRp = 0;
+      state.solarLiter = 0; state.solarRp = 0;
+      state.wilayahListrik = "Indonesia (Nasional Default)";
+      state.feListrik = 0.79;
+      state.listrikKwh = 0; state.listrikRp = 0;
+      state.ebtKwh = 0; state.ebtRp = 0;
+      state.scope3Trips = [];
+      state.totalTripScope3 = 0;
+      state.rutePesawat = "0"; state.ruteKereta = "0"; state.ruteKapal = "0"; state.ruteBus = "0";
+      state.emisiBensinTon = 0; state.emisiSolarTon = 0;
+      state.emisiListrikTon = 0; state.penguranganEbtTon = 0;
+      state.emisiPesawatTon = 0; state.emisiKeretaTon = 0; state.emisiKapalTon = 0; state.emisiBusTon = 0;
+      state.summaryScope1 = 0; state.summaryScope2 = 0; state.summaryScope3 = 0;
+      state.totalEmisiOperasional = 0;
+      state.verifikasiPihakKetiga = "Tidak";
+      state.lembagaVerifikator = "-";
+
+      [
+        'inputBensinLiter', 'inputBensinRp', 'inputSolarLiter', 'inputSolarRp',
+        'inputListrikKwh', 'inputListrikRp', 'inputEbtKwh', 'inputEbtRp',
+        'inputStrategiTransisi', 'inputNilaiInvestasi', 'inputLembagaVerifikasi'
+      ].forEach(id => {
+        let el = document.getElementById(id);
+        if (el) { el.value = ""; hapusHighlightMerah(el); }
+      });
+      ['previewInvestasi', 'prevBensinRp', 'prevSolarRp', 'prevListrikRp', 'prevEbtRp'].forEach(id => {
+        let el = document.getElementById(id);
+        if (el) el.innerText = "";
+      });
+      let selWaktu = document.getElementById('selectWaktuInvestasi'); if (selWaktu) selWaktu.value = "1–3 tahun";
+      let selGrid = document.getElementById('selectWilayahListrik'); if (selGrid) selGrid.value = "0.79";
+      let rKeb = document.getElementById('kebijakan_tidak'); if (rKeb) rKeb.checked = true;
+      let rTra = document.getElementById('transisi_tidak'); if (rTra) rTra.checked = true;
+      let rVer = document.getElementById('verifikasi_tidak'); if (rVer) rVer.checked = true;
+      toggleRencanaTransisiRadio('Tidak');
+      toggleLembagaVerifikasiRadio('Tidak');
+
+      let chkS3 = document.getElementById('chkTidakAdaScope3'); if (chkS3) chkS3.checked = false;
+      hapusHighlightMerah(document.getElementById('boxTidakAdaScope3'));
+      let areaS3 = document.getElementById('areaInputScope3Dinamis'); if (areaS3) areaS3.style.display = 'block';
+      let wadahS3 = document.getElementById('wadahBarisScope3');
+      if (wadahS3) {
+        wadahS3.innerHTML = "";
+        tambahBarisScope3();
+      }
 
       let chkDisc = document.getElementById('chkDisclaimer'); if (chkDisc) chkDisc.checked = false;
       let btnDisc = document.getElementById('btnNextDisclaimer'); if (btnDisc) btnDisc.disabled = true;
@@ -4510,12 +4563,19 @@ function toggleRencanaTransisiRadio(val) {
       if (btn) btn.disabled = true;
       if (statusEl) statusEl.innerHTML = `<span class="text-primary"><i class="bi bi-hourglass-split me-1"></i>Membuat &amp; mengirim PDF laporan ke Google Drive...</span>`;
 
+      let overlayPDF = document.getElementById('pdfOverlayContainer');
+      let prevDisplay = overlayPDF ? overlayPDF.style.display : "";
+      let prevVisibility = overlayPDF ? overlayPDF.style.visibility : "";
       try {
         let targetPDF = document.getElementById('pdfExportArea');
         if (mode === "EMISI_ONLY") {
           targetPDF.innerHTML = bangunHtmlPdfEmisiOnly();
         } else {
           targetPDF.innerHTML = unduhLaporanPDF_buildHtmlOnly();
+        }
+        if (overlayPDF) {
+          overlayPDF.style.visibility = 'hidden';
+          overlayPDF.style.display = 'block';
         }
         let now = new Date();
         let pad = (n) => (n < 10 ? '0' + n : n);
@@ -4545,6 +4605,10 @@ function toggleRencanaTransisiRadio(val) {
         console.error("Gagal kirim PDF otomatis:", err);
         if (statusEl) statusEl.innerHTML = `<span class="text-danger fw-semibold">Gagal mengirim PDF otomatis (${err.message || err}). Gunakan Unduh PDF lalu unggah manual.</span>`;
       } finally {
+        if (overlayPDF) {
+          overlayPDF.style.display = prevDisplay || 'none';
+          overlayPDF.style.visibility = prevVisibility || '';
+        }
         if (btn) btn.disabled = false;
       }
     }
