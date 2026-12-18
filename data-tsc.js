@@ -1597,21 +1597,27 @@
         keterangan: "-",
         pertanyaanHijau: [
           {
-            text: "Apabila aktivitas Konstruksi Gedung Existing/Renovasi:",
+            text: "Apabila aktivitas Konstruksi Gedung Existing/Renovasi (wajib memenuhi PBG DAN SLF):",
             logic: "",
             kriteria: [
               { no: "1", text: "Persetujuan Bangunan Gedung (PBG) yang telah disesuaikan dengan kondisi pasca renovasi sesuai ketentuan perundangan yang berlaku", logic: "", subs: [] },
-              { no: "2", text: "Sertifikat Laik Fungsi (SLF) yang telah disesuaikan dengan kondisi pasca renovasi sesuai ketentuan perundangan yang berlaku", logic: "AND", subs: [] },
+              { no: "2", text: "Sertifikat Laik Fungsi (SLF) yang telah disesuaikan dengan kondisi pasca renovasi sesuai ketentuan perundangan yang berlaku", logic: "AND", subs: [] }
+            ]
+          },
+          {
+            text: "Serta memenuhi kriteria (3) ATAU (4):",
+            logic: "AND",
+            kriteria: [
               {
                 no: "3",
                 text: "Aktivitas memenuhi persyaratan:",
-                logic: "AND",
+                logic: "",
                 subs: [
                   { no: "1", text: "Aktivitas mengarah pada pengurangan Energy Usage Intensity (EUI) minimal 30%, yang mana EUI awal dan estimasi peningkatan didasarkan pada audit energi yang dilakukan oleh auditor energi yang telah memiliki sertifikat kompetensi dan/atau metode lain yang dilakukan melalui pengukuran dan verifikasi (measurement and verification) kinerja energi yang dilakukan oleh verifikator yang telah memiliki sertifikat kompetensi", logic: "" },
                   { no: "2", text: "Untuk Gedung Tempat Tinggal, Gedung Industri, Gedung Kesehatan, Gedung Pendidikan, Gedung Tempat Hiburan dan Gedung Lainnya: peningkatan 30% merupakan hasil dari pengurangan EUI yang sebenarnya (di mana pengurangan permintaan EUI bersih melalui sumber energi terbarukan tidak diperhitungkan) dan dapat dicapai melalui serangkaian tindakan dalam waktu maksimal tiga tahun", logic: "OR" },
                   { no: "3", text: "Untuk Gedung Perkantoran: Aktivitas bangunan gedung telah memenuhi EUI lebih rendah dari 98 kWh/m2 per tahun untuk bangunan yang memiliki luas bangunan 1.000-5.000 m2 atau EUI lebih rendah dari 129 kWh/m2 per tahun untuk bangunan yang memiliki luas bangunan di atas 5.000 m2", logic: "OR" },
                   { no: "4", text: "Untuk Gedung Perbelanjaan: Aktivitas bangunan gedung telah memenuhi EUI lebih rendah dari 213 kWh/m2 per tahun;", logic: "OR" },
-                  { no: "5", text: "4) Untuk Gedung Penginapan: Aktivitas bangunan gedung telah memenuhi EUI dengan klasifikasi:\ni. Hotel Budget lebih rendah dari 97 kWh/m2 per tahun.\nii. Hotel Bintang 3 lebih rendah dari 145 kWh/m2 per tahun.\niii. Hotel Bintang 4 lebih rendah dari 152 kWh/m2 per tahun.\niv. Hotel Bintang 5 lebih rendah dari 168 kWh/m2 per tahun.", logic: "OR" }
+                  { no: "5", text: "Untuk Gedung Penginapan: Aktivitas bangunan gedung telah memenuhi EUI dengan klasifikasi:\ni. Hotel Budget lebih rendah dari 97 kWh/m2 per tahun.\nii. Hotel Bintang 3 lebih rendah dari 145 kWh/m2 per tahun.\niii. Hotel Bintang 4 lebih rendah dari 152 kWh/m2 per tahun.\niv. Hotel Bintang 5 lebih rendah dari 168 kWh/m2 per tahun.", logic: "OR" }
                 ]
               },
               {
@@ -1622,22 +1628,34 @@
                   { no: "1", text: "Sertifikasi BGH dengan peringkat “Utama”", logic: "" },
                   { no: "2", text: "Sertifikasi internasional lainnya yang mencapai “sertifikasi tingkat lanjutan (advanced level of certification)” untuk tujuan mitigasi perubahan iklim termasuk dalam kategori energi.", logic: "OR" }
                 ]
-              },
-              { no: "5", text: "Jika aktivitas menggunakan sumber energi dan/atau energi >=500 Ton of Oil Equivalent (TOE) per tahun, maka harus memiliki bukti pelaksanaan manajemen energi sesuai Peraturan Pemerintah Republik Indonesia Nomor 33 Tahun 2023 tentang Konservasi Energi.", logic: "AND", subs: [] }
+              }
+            ]
+          },
+          {
+            text: "Dan memenuhi kriteria manajemen energi berikut:",
+            logic: "AND",
+            kriteria: [
+              { no: "5", text: "Jika aktivitas menggunakan sumber energi dan/atau energi >=500 Ton of Oil Equivalent (TOE) per tahun, maka harus memiliki bukti pelaksanaan manajemen energi sesuai Peraturan Pemerintah Republik Indonesia Nomor 33 Tahun 2023 tentang Konservasi Energi.", logic: "", subs: [] }
             ]
           }
         ],
         pertanyaanTransisi: [
           {
-            text: "Apabila aktivitas Konstruksi Gedung Existing/Renovasi:",
+            text: "Apabila aktivitas Konstruksi Gedung Existing/Renovasi (wajib memenuhi PBG DAN SLF):",
             logic: "",
             kriteria: [
               { no: "1", text: "Persetujuan Bangunan Gedung (PBG) yang telah disesuaikan dengan kondisi pasca-renovasi sesuai ketentuan perundangan yang berlaku;", logic: "", subs: [] },
-              { no: "2", text: "Sertifikat Laik Fungsi (SLF) yang telah disesuaikan dengan kondisi pasca-renovasi sesuai ketentuan perundangan yang berlaku", logic: "AND", subs: [] },
+              { no: "2", text: "Sertifikat Laik Fungsi (SLF) yang telah disesuaikan dengan kondisi pasca-renovasi sesuai ketentuan perundangan yang berlaku", logic: "AND", subs: [] }
+            ]
+          },
+          {
+            text: "Serta memenuhi kriteria (3) ATAU (4):",
+            logic: "AND",
+            kriteria: [
               {
                 no: "3",
                 text: "Aktivitas memenuhi persyaratan:",
-                logic: "AND",
+                logic: "",
                 subs: [
                   { no: "1", text: "Aktivitas mengarah pada pengurangan Energy Usage Intensity (EUI) minimal 15%, yang mana EUI awal dan estimasi peningkatan didasarkan pada audit energi yang dilakukan oleh auditor energi yang telah memiliki sertifikat kompetensi dan/atau metode lain yang dilakukan melalui pengukuran dan verifikasi (measurement and verification) kinerja energi yang dilakukan oleh verifikator yang telah memiliki sertifikat kompetensi", logic: "" },
                   { no: "2", text: "Untuk Gedung Tempat Tinggal, Gedung Industri, Gedung Kesehatan, Gedung Pendidikan, Gedung Tempat Hiburan dan Gedung Lainnya: peningkatan 15% merupakan hasil dari pengurangan EUI yang sebenarnya (di mana pengurangan permintaan EUI bersih melalui sumber energi terbarukan tidak diperhitungkan) dan dapat dicapai melalui serangkaian tindakan dalam waktu maksimal tiga tahun", logic: "OR" },
@@ -1646,8 +1664,14 @@
                   { no: "5", text: "Untuk Gedung Penginapan: Aktivitas bangunan gedung telah memenuhi EUI dengan klasifikasi:\ni. Hotel Budget sebesar 97-145 kWh/m2 per tahun.\nii. Hotel Bintang 3 sebesar 145-179 kWh/m2 per tahun.\niii. Hotel Bintang 4 sebesar 152-187 kWh/m2 per tahun.\niv. Hotel Bintang 5 sebesar 168-192 kWh/m2 per tahun.", logic: "OR" }
                 ]
               },
-              { no: "4", text: "Bangunan gedung telah disertifikasi ulang berdasarkan program GBC yang kredibel dan diakui nasional atau internasional sebagaimana Tabel 5.", logic: "OR", subs: [] },
-              { no: "5", text: "Jika aktivitas menggunakan sumber energi dan/atau energi >=500 Ton of Oil Equivalent (TOE) per tahun, maka harus memiliki bukti pelaksanaan manajemen energi sesuai Peraturan Pemerintah Republik Indonesia Nomor 33 Tahun 2023 tentang Konservasi Energi.", logic: "AND", subs: [] }
+              { no: "4", text: "Bangunan gedung telah disertifikasi ulang berdasarkan program GBC yang kredibel dan diakui nasional atau internasional sebagaimana Tabel 5.", logic: "OR", subs: [] }
+            ]
+          },
+          {
+            text: "Dan memenuhi kriteria manajemen energi berikut:",
+            logic: "AND",
+            kriteria: [
+              { no: "5", text: "Jika aktivitas menggunakan sumber energi dan/atau energi >=500 Ton of Oil Equivalent (TOE) per tahun, maka harus memiliki bukti pelaksanaan manajemen energi sesuai Peraturan Pemerintah Republik Indonesia Nomor 33 Tahun 2023 tentang Konservasi Energi.", logic: "", subs: [] }
             ]
           }
         ]
@@ -1992,9 +2016,9 @@
       }
     },
 
-    // KODE 112 (Rumah Tangga Untuk Pemilikan Rumah Tinggal Tipe Diatas 21 s.d. 70)
+    // KODE 112 / 00112 (Rumah Tangga Untuk Pemilikan Rumah Tinggal Tipe Diatas 21 s.d. 70)
     "112": {
-      sektor: "Konstruksi dan Real Estate (C&RE)",
+      sektor: "Rumah Tangga",
       nama: "Rumah Tangga Untuk Pemilikan Rumah Tinggal Tipe Diatas 21 s.d. 70",
       eoSupport: ["EO1", "EO2"],
       EO1: {
@@ -2062,6 +2086,29 @@
       }
     }
   };
+
+  // Template properti hunian/ruko Rumah Tangga (00111, 00113, 00121, 00122, 00123, 00130) mengikuti template KPR 00112/112
+  (function() {
+    const templateRT = TSC_PRIORITAS_KBLI["112"];
+    const daftarPropertiRT = {
+      "00111": "Rumah Tangga Untuk Pemilikan Rumah Tinggal s.d. Tipe 21",
+      "00113": "Rumah Tangga Untuk Pemilikan Rumah Tinggal Tipe Diatas 70",
+      "00121": "Rumah Tangga Untuk Pemilikan Flat Atau Apartemen s.d. Tipe 21",
+      "00122": "Rumah Tangga Untuk Pemilikan Flat Atau Apartemen Tipe Diatas 21 s.d. 70",
+      "00123": "Rumah Tangga Untuk Pemilikan Flat Atau Apartemen Tipe Diatas 70",
+      "00130": "Rumah Tangga Untuk Pemilikan Rumah Toko (Ruko) Atau Rumah Kantor (Rukan)"
+    };
+    Object.keys(daftarPropertiRT).forEach(function(kode) {
+      const nama = daftarPropertiRT[kode];
+      TSC_PRIORITAS_KBLI[kode] = {
+        sektor: "Rumah Tangga",
+        nama: nama,
+        eoSupport: ["EO1", "EO2"],
+        EO1: Object.assign({}, templateRT.EO1, { judul: nama }),
+        EO2: Object.assign({}, templateRT.EO2, { judul: nama })
+      };
+    });
+  })();
 
   // =============================================================================
   // 8. RESOLVER CERDAS TSC NON-UMKM
