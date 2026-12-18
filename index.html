@@ -14,9 +14,9 @@
   
   <!-- Pemanggilan File Statis Vercel -->
   <link rel="stylesheet" href="style.css">
-  <script src="data-kbli.js?v=20261217-4"></script>
-  <script src="data-master-kbli2025.js?v=20261217-4"></script>
-  <script src="data-tsc.js?v=20261217-4"></script>
+  <script src="data-kbli.js?v=20261218-5"></script>
+  <script src="data-master-kbli2025.js?v=20261218-5"></script>
+  <script src="data-tsc.js?v=20261218-5"></script>
   <style>
     .input-wajib-error {
       border: 2px solid #dc2626 !important;
@@ -27,30 +27,6 @@
       border: 2px solid #dc2626 !important;
       background-color: #fef2f2 !important;
       box-shadow: 0 0 0 0.2rem rgba(220, 38, 38, 0.15) !important;
-    }
-    .kbli-tab-bar {
-      display: flex;
-      gap: 6px;
-      padding: 8px 10px 4px;
-      background: #f8fafc;
-      border-bottom: 1px solid #e2e8f0;
-    }
-    .kbli-tab-btn {
-      flex: 1;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 6px 8px;
-      border-radius: 6px;
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-      color: #475569;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .kbli-tab-btn.active {
-      background: #dc2626;
-      border-color: #dc2626;
-      color: #ffffff;
     }
     .kbli-master-item {
       padding: 8px 12px;
@@ -270,15 +246,7 @@
                 <i class="bi bi-chevron-down text-secondary"></i>
               </div>
               <div class="kbli-tree-dropdown" id="dropdownPohonKBLI">
-                <div class="kbli-tree-title">Pilih Kode KBLI (Master 2025 / Pohon TKBI v.3)</div>
-                <div class="kbli-tab-bar">
-                  <button type="button" class="kbli-tab-btn active" id="tabKbliMaster" onclick="gantiTabSumberKBLI('MASTER_2025')">
-                    Master List KBLI 2025 (1.559)
-                  </button>
-                  <button type="button" class="kbli-tab-btn" id="tabKbliV3" onclick="gantiTabSumberKBLI('POHON_V3')">
-                    Pohon TKBI v.3 (689)
-                  </button>
-                </div>
+                <div class="kbli-tree-title">Pilih Aktivitas KBLI (TKBI v.3 / Rumah Tangga / Others)</div>
                 <div class="kbli-tree-search">
                   <input type="text" class="form-control form-control-sm" id="cariInputKBLI" placeholder="🔍 Cari kode 5-digit atau nama aktivitas..." onkeyup="filterPohonKBLI()">
                 </div>
@@ -316,7 +284,7 @@
           <div class="col-12" id="infoSkipEO" style="display:none;">
             <div class="p-2 px-3 bg-light border rounded text-secondary small">
               <i class="bi bi-skip-forward-fill text-warning me-1"></i>
-              <strong>Tujuan Lingkungan Utama (TKBI) tidak diperlukan</strong> karena kode KBLI pilihan berada di luar Mapping TKBI v.3 (alur hanya mengisi Data Emisi).
+              <strong>Tujuan Lingkungan Utama (TKBI) tidak diperlukan</strong> karena kode KBLI pilihan masuk sektor <strong>Others</strong> (di luar Mapping TKBI v.3 — hanya mengisi Data Emisi).
             </div>
           </div>
         </div>
@@ -663,15 +631,15 @@
       <div class="card-ojk" id="panelStep4EmisiOnly" style="display:none;">
         <div class="text-center mb-4">
           <div class="transition-icon-circle mb-2"><i class="bi bi-check-lg"></i></div>
-          <div><span class="emisi-only-badge"><i class="bi bi-info-circle-fill"></i> Jalur Non-TKBI &bull; Hanya Data Emisi</span></div>
+          <div><span class="emisi-only-badge"><i class="bi bi-info-circle-fill"></i> Sektor: Others &bull; Hanya Data Emisi</span></div>
           <h3 class="fw-bold text-dark mb-2">Pengisian Data Emisi Selesai!</h3>
           <p class="text-secondary mb-0 mx-auto" style="max-width:680px;">
-            Kode KBLI yang Anda pilih tidak termasuk dalam <strong>Mapping TKBI v.3</strong>, sehingga proses berhenti pada tahap ini dan <strong>tidak perlu melanjutkan ke Survei TKBI</strong>. Data emisi telah dikirim ke Google Sheets. Anda dapat mengunduh laporan PDF Data Emisi dan mengunggah dokumen pendukung di bawah ini.
+            Kode KBLI yang Anda pilih masuk ke sektor <strong>Others</strong> (tidak termasuk dalam <strong>Mapping TKBI v.3</strong>), sehingga proses berhenti pada tahap ini dan <strong>tidak perlu melanjutkan ke Survei TKBI</strong>. Data emisi telah dikirim ke Google Sheets. Anda dapat mengunduh laporan PDF Data Emisi dan mengunggah dokumen pendukung di bawah ini.
           </p>
         </div>
 
         <div class="summary-section-box">
-          <div class="summary-section-title">Ringkasan Profil Entitas & Data Emisi (Non-TKBI)</div>
+          <div class="summary-section-title">Ringkasan Profil Entitas & Data Emisi (Sektor: Others)</div>
           <table class="summary-data-table">
             <tr><td class="label-col">ID Sesi</td><td class="colon-col">:</td><td class="val-col" id="emisiEndSession">-</td></tr>
             <tr><td class="label-col">Nama Perusahaan</td><td class="colon-col">:</td><td class="val-col" id="emisiEndNama">-</td></tr>
@@ -1031,8 +999,8 @@
       subStep: "SDT",
       skala: "UMKM",
       idSesi: "",
-      // Filter KBLI 2025 vs Mapping TKBI v.3 (Opsi A ketat)
-      sumberPilihanKBLI: "MASTER_2025",
+      // Filter KBLI unified: 9 sektor TKBI (8 + Rumah Tangga) & Others (KBLI 2025 non-TKBI)
+      sumberPilihanKBLI: "UNIFIED",
       masukMappingTKBI: true,
       jalurPengisian: "EMISI_DAN_TKBI",
       pdfMode: "FULL_TKBI",
@@ -1221,23 +1189,26 @@
       toggleLembagaVerifikasiRadio('Tidak');
     });
 
+    const DAFTAR_9_SEKTOR_TKBI = [
+      "Energi",
+      "Konstruksi dan Real Estate (C&RE)",
+      "Pengangkutan dan Pergudangan (T&S)",
+      "Pertanian, Kehutanan, dan Perikanan (AFF)",
+      "Informasi dan Komunikasi (IC)",
+      "Manufaktur (IPPU)",
+      "Profesional, Ilmiah, dan Teknis (PST)",
+      "Pengelolaan Air, Pengelolaan Air Limbah, Pengelolaan Sampah, dan Remediasi (WSSWMR)",
+      "Rumah Tangga"
+    ];
+
     function inisialisasiSektorDefault() {
-      const daftar8Sektor = [
-        "Energi",
-        "Konstruksi dan Real Estate (C&RE)",
-        "Pengangkutan dan Pergudangan (T&S)",
-        "Pertanian, Kehutanan, dan Perikanan (AFF)",
-        "Informasi dan Komunikasi (IC)",
-        "Manufaktur (IPPU)",
-        "Profesional, Ilmiah, dan Teknis (PST)",
-        "Pengelolaan Air, Pengelolaan Air Limbah, Pengelolaan Sampah, dan Remediasi (WSSWMR)"
-      ];
       let sel = document.getElementById('selectSektor');
       if (sel) {
-        sel.innerHTML = '<option value="">-- Pilih Sektor KBLI --</option>';
-        daftar8Sektor.forEach(s => {
+        sel.innerHTML = '<option value="">-- Pilih Sektor (atau langsung cari KBLI) --</option>';
+        DAFTAR_9_SEKTOR_TKBI.forEach(s => {
           sel.innerHTML += `<option value="${s}">${s}</option>`;
         });
+        sel.innerHTML += `<option value="Others">Others (KBLI 2025 - Hanya Data Emisi)</option>`;
       }
     }
 
@@ -1644,7 +1615,7 @@ function toggleRencanaTransisiRadio(val) {
     // =========================================================================
     function bersihkanSemuaDataFormulir() {
       state.idSesi = "";
-      state.sumberPilihanKBLI = "MASTER_2025";
+      state.sumberPilihanKBLI = "UNIFIED";
       state.masukMappingTKBI = true;
       state.jalurPengisian = "EMISI_DAN_TKBI";
       state.pdfMode = "FULL_TKBI";
@@ -1670,7 +1641,7 @@ function toggleRencanaTransisiRadio(val) {
       let wrapEO = document.getElementById('wrapTujuanLingkungan'); if (wrapEO) wrapEO.style.display = 'block';
       let skipEO = document.getElementById('infoSkipEO'); if (skipEO) skipEO.style.display = 'none';
       let btnEm = document.getElementById('btnSubmitEmisi'); if (btnEm) btnEm.innerHTML = 'Simpan & Masuk Layar Selesai <i class="bi bi-arrow-right ms-2"></i>';
-      let optNonTkbi = document.querySelector('#selectSektor option[data-nontkbi="1"]'); if (optNonTkbi) optNonTkbi.remove();
+      // 'Others' dan 'Rumah Tangga' kini menjadi pilihan permanen di selectSektor
       state.jalurTSC = "HIJAU";
       state.pernahMasukTSCTransisi = false;
       state.jalurRMT = "LOLOS_DNSH";
@@ -1757,20 +1728,13 @@ function toggleRencanaTransisiRadio(val) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    const DAFTAR_8_SEKTOR_MASTER = [
-      "Energi",
-      "Konstruksi dan Real Estate (C&RE)",
-      "Pengangkutan dan Pergudangan (T&S)",
-      "Pertanian, Kehutanan, dan Perikanan (AFF)",
-      "Informasi dan Komunikasi (IC)",
-      "Manufaktur (IPPU)",
-      "Profesional, Ilmiah, dan Teknis (PST)",
-      "Pengelolaan Air, Pengelolaan Air Limbah, Pengelolaan Sampah, dan Remediasi (WSSWMR)"
-    ];
+    const DAFTAR_8_SEKTOR_MASTER = DAFTAR_9_SEKTOR_TKBI;
+    const NON_TKBI_SEKTOR_LABEL = "Others";
+    const KODE_RT_PROPERTI_LIST = ["112", "00112", "00111", "00113", "00121", "00122", "00123", "00130"];
 
     function cariSektorDariKBLI(teksKBLI) {
       if (typeof parseRawKBLI === 'undefined') return "";
-      for (let s of DAFTAR_8_SEKTOR_MASTER) {
+      for (let s of DAFTAR_9_SEKTOR_TKBI) {
         let list = parseRawKBLI(s);
         if (list && list.some(item => item.text === teksKBLI)) {
           return s;
@@ -1779,138 +1743,133 @@ function toggleRencanaTransisiRadio(val) {
       return "";
     }
 
-    const NON_TKBI_SEKTOR_LABEL = "Non-TKBI (KBLI 2025 - Hanya Emisi)";
-
-    function gantiTabSumberKBLI(sumber) {
-      state.sumberPilihanKBLI = sumber;
-      let tMaster = document.getElementById('tabKbliMaster');
-      let tV3 = document.getElementById('tabKbliV3');
-      if (tMaster) tMaster.className = "kbli-tab-btn" + (sumber === 'MASTER_2025' ? ' active' : '');
-      if (tV3) tV3.className = "kbli-tab-btn" + (sumber === 'POHON_V3' ? ' active' : '');
-      let inp = document.getElementById('cariInputKBLI');
-      if (inp) inp.value = "";
-      if (sumber === 'MASTER_2025') {
-        muatMasterListKBLI2025("");
-      } else {
-        let selVal = document.getElementById('selectSektor').value;
-        if (selVal && selVal !== NON_TKBI_SEKTOR_LABEL) muatPohonKBLIBySektorOnly(selVal);
-        else muatSemuaKBLI();
-      }
+    function escapeAttrJS(str) {
+      return (str || "").toString().replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/"/g, "&quot;");
     }
 
-    function muatMasterListKBLI2025(query) {
-      let area = document.getElementById('kontainerNodeKBLI');
-      if (!area) return;
-      if (typeof MASTER_LIST_KBLI_2025 === 'undefined') {
-        area.innerHTML = "<div class='p-3 text-danger small'>File data-master-kbli2025.js belum dimuat.</div>";
-        return;
+    function bangunHTMLItemsOthers(query, limit) {
+      if (typeof OTHERS_KBLI_2025 === 'undefined') {
+        return "<div class='p-3 text-danger small'>File data-master-kbli2025.js belum dimuat.</div>";
       }
       let q = (query || "").toLowerCase().trim();
-      let list = MASTER_LIST_KBLI_2025;
       let html = "";
       let count = 0;
-      for (let i = 0; i < list.length; i++) {
-        let item = list[i];
-        let fullText = `${item.k}-${item.d}`;
+      let totalMatch = 0;
+      let maxRows = limit || 300;
+      for (let i = 0; i < OTHERS_KBLI_2025.length; i++) {
+        let item = OTHERS_KBLI_2025[i];
+        let fullText = `${item.k} - ${item.d}`;
         if (q && fullText.toLowerCase().indexOf(q) === -1) continue;
-        let isTkbi = (typeof MAPPING_TKBI_V3_MAP !== 'undefined' && !!MAPPING_TKBI_V3_MAP[item.k]);
-        let badge = isTkbi
-          ? '<span class="badge-kbli-tkbi">TKBI v.3</span>'
-          : '<span class="badge-kbli-nontkbi">Hanya Emisi</span>';
-        html += `<div class="kbli-master-item" data-kode2025="${item.k}" onclick="pilihItemMasterKBLI2025('${item.k}')">
-          <span><strong>${item.k}</strong> - ${item.d}</span>${badge}
-        </div>`;
-        count++;
-        if (count >= 400 && !q) {
-          html += `<div class="p-2 text-center text-muted small bg-light border-top">Menampilkan 400 dari ${list.length} kode. Ketik kode/kata kunci di kolom pencarian untuk melihat kode lainnya.</div>`;
-          break;
+        totalMatch++;
+        if (count < maxRows) {
+          html += `<div class="kbli-master-item" data-kode-others="${item.k}" onclick="pilihItemOthers('${item.k}')">
+            <span><strong>${item.k}</strong> - ${item.d}</span><span class="badge-kbli-nontkbi">Others &bull; Emisi</span>
+          </div>`;
+          count++;
         }
       }
-      if (count === 0) {
-        html = "<div class='p-3 text-secondary small'>Kode KBLI 2025 tidak ditemukan. Coba kata kunci lain atau cek tab <strong>Pohon TKBI v.3</strong>.</div>";
+      if (totalMatch === 0) {
+        return q ? "" : "<div class='p-3 text-secondary small'>Tidak ada kode di sektor Others.</div>";
+      }
+      if (totalMatch > count) {
+        html += `<div class="p-2 text-center text-muted small bg-light border-top">Menampilkan ${count} dari ${totalMatch} kode Others. Ketik kode/kata kunci di kolom pencarian untuk mempersempit.</div>`;
+      }
+      return html;
+    }
+
+    function renderDropdownKBLI(query) {
+      let area = document.getElementById('kontainerNodeKBLI');
+      if (!area) return;
+      let q = (query || "").toLowerCase().trim();
+      let selVal = (document.getElementById('selectSektor')?.value || "").trim();
+
+      if (selVal === NON_TKBI_SEKTOR_LABEL) {
+        let hOthers = bangunHTMLItemsOthers(q, 300);
+        area.innerHTML = `<div class="kbli-sector-group-header p-2 bg-light fw-bold text-secondary border-bottom small"><i class="bi bi-folder2-open me-1"></i>Sektor: Others (KBLI 2025 &mdash; Hanya Data Emisi)</div>` +
+          (hOthers || "<div class='p-3 text-secondary small'>Kode KBLI di sektor Others tidak ditemukan.</div>");
+        return;
+      }
+
+      if (typeof parseRawKBLI === 'undefined') {
+        area.innerHTML = "<div class='p-3 text-secondary small'>Data KBLI sedang dimuat...</div>";
+        return;
+      }
+
+      let targetSektors = (selVal && DAFTAR_9_SEKTOR_TKBI.includes(selVal)) ? [selVal] : DAFTAR_9_SEKTOR_TKBI;
+      let html = "";
+      let totalTreeShown = 0;
+
+      targetSektors.forEach(sektorName => {
+        let list = parseRawKBLI(sektorName);
+        if (!list || list.length === 0) return;
+        let sektorHtml = "";
+        let curParent5 = "";
+        let matchCountInSektor = 0;
+        list.forEach(item => {
+          if (item.level === 4) {
+            let m5 = item.text.trim().match(/^(\d{5})/);
+            curParent5 = m5 ? m5[1] : "";
+          } else if (item.level < 4) {
+            curParent5 = "";
+          }
+          if (q && item.text.toLowerCase().indexOf(q) === -1) return;
+          matchCountInSektor++;
+          totalTreeShown++;
+          let pAttr = (item.level === 5 && curParent5) ? ` data-parent-kbli="${curParent5}"` : '';
+          let arrow = (item.level < 5) ? '<span class="tree-node-arrow">▾</span> ' : '';
+          sektorHtml += `<div class="tree-node tree-lvl-${item.level}" data-kbli="${encodeURIComponent(item.text)}" data-sektor="${encodeURIComponent(sektorName)}"${pAttr} onclick="handleKBLIClick(this)">${arrow}${item.text}</div>`;
+        });
+        if (matchCountInSektor > 0) {
+          let badgeSektor = (sektorName === "Rumah Tangga")
+            ? '<span class="badge-kbli-tkbi ms-1">SLIK / KPR</span>'
+            : '<span class="badge-kbli-tkbi ms-1">TKBI v.3</span>';
+          html += `<div class="kbli-sector-group-header p-2 bg-light fw-bold text-danger border-bottom small d-flex justify-content-between align-items-center"><span><i class="bi bi-folder2-open me-1"></i>Sektor: ${sektorName}</span>${badgeSektor}</div>` + sektorHtml;
+        }
+      });
+
+      // Jika belum memilih sektor, tampilkan juga grup Sektor: Others di bawah (150 awal, atau semua hasil cari)
+      if (!selVal) {
+        let othersHtml = bangunHTMLItemsOthers(q, q ? 200 : 120);
+        if (othersHtml) {
+          html += `<div class="kbli-sector-group-header p-2 bg-light fw-bold text-secondary border-bottom border-top small d-flex justify-content-between align-items-center"><span><i class="bi bi-folder2-open me-1"></i>Sektor: Others (KBLI 2025 Non-TKBI)</span><span class="badge-kbli-nontkbi">Hanya Emisi</span></div>` + othersHtml;
+        }
+      }
+
+      if (!html) {
+        html = "<div class='p-3 text-secondary small'>Kode atau nama aktivitas tidak ditemukan. Coba kata kunci lain atau pilih <strong>Semua Sektor</strong>.</div>";
       }
       area.innerHTML = html;
     }
 
-    function pilihItemMasterKBLI2025(kode2025) {
-      if (typeof cekFilterKBLI2025 !== 'function') return;
-      let res = cekFilterKBLI2025(kode2025);
-      let labelTeks = `${res.kode5}-${res.deskripsi2025 || res.namaMapping}`;
+    function pilihItemOthers(kode2025) {
+      let item = (typeof OTHERS_KBLI_2025 !== 'undefined')
+        ? OTHERS_KBLI_2025.find(x => x.k === kode2025)
+        : null;
+      let desk = item ? item.d : `KBLI 2025 kode ${kode2025}`;
+      let labelTeks = `${kode2025}-${desk}`;
 
       state.kodeKBLI = labelTeks;
       state.kodeKBLIInduk = "";
-      state.namaKBLI = res.deskripsi2025 || res.namaMapping || labelTeks;
-      state.masukMappingTKBI = res.termasukTKBI;
-      state.jalurPengisian = res.termasukTKBI ? "EMISI_DAN_TKBI" : "NON_TKBI_EMISI_ONLY";
+      state.namaKBLI = desk;
+      state.sektor = NON_TKBI_SEKTOR_LABEL;
+      state.masukMappingTKBI = false;
+      state.jalurPengisian = "NON_TKBI_EMISI_ONLY";
+      state.tujuanLingkungan = "-";
+      state.deskripsiKBLI = desk;
 
       let sel = document.getElementById('selectSektor');
-      let wrapEO = document.getElementById('wrapTujuanLingkungan');
-      let skipEO = document.getElementById('infoSkipEO');
+      if (sel) sel.value = NON_TKBI_SEKTOR_LABEL;
+
+      let wrapEO = document.getElementById('wrapTujuanLingkungan'); if (wrapEO) wrapEO.style.display = 'none';
+      let skipEO = document.getElementById('infoSkipEO'); if (skipEO) skipEO.style.display = 'block';
       let btnEm = document.getElementById('btnSubmitEmisi');
+      if (btnEm) btnEm.innerHTML = 'Simpan & Lihat Ringkasan Emisi (Selesai) <i class="bi bi-arrow-right ms-2"></i>';
+
       let ban = document.getElementById('bannerStatusFilterKBLI');
-
-      let oldOpt = sel ? sel.querySelector('option[data-nontkbi="1"]') : null;
-      if (oldOpt) oldOpt.remove();
-
-      if (res.termasukTKBI) {
-        state.sektor = res.sektorSimulator || "Manufaktur (IPPU)";
-        if (sel) sel.value = state.sektor;
-
-        let deskResmi = (typeof KAMUS_DESKRIPSI_KBLI !== 'undefined' && KAMUS_DESKRIPSI_KBLI[res.kode5])
-          ? KAMUS_DESKRIPSI_KBLI[res.kode5]
-          : res.deskripsi2025;
-        state.deskripsiKBLI = deskResmi;
-
-        if (wrapEO) wrapEO.style.display = 'block';
-        if (skipEO) skipEO.style.display = 'none';
-        if (btnEm) btnEm.innerHTML = 'Simpan & Masuk Layar Selesai <i class="bi bi-arrow-right ms-2"></i>';
-
-        if (ban) {
-          let extraNote = "";
-          if (isKPRKonsumtif()) {
-            extraNote = `<div class="mt-1 pt-1 border-top border-success-subtle text-primary-emphasis"><strong>Alur Khusus KPR Konsumtif (00112/112):</strong> Penilaian langsung <em>TSC → Hasil Penilaian</em> (tanpa DNSH, RMT, &amp; Aspek Sosial).</div>`;
-          } else if (isEnablingKBLI()) {
-            extraNote = `<div class="mt-1 pt-1 border-top border-success-subtle text-primary-emphasis"><strong>Alur Khusus Sektor Enabling (Terverifikasi Web OJK):</strong> Tetap melewati <strong>DNSH</strong> dan <strong>tanpa RMT/Transisi</strong> (UMKM: <em>1 SDT → 2 DNSH → 6 Aspek Sosial → 7 Hasil</em>; Non-UMKM: <em>1 TSC Hijau → 2 DNSH → 11 Aspek Sosial → 12 Hasil</em>).</div>`;
-          }
-          ban.className = "kbli-filter-banner kbli-filter-banner-tkbi";
-          ban.innerHTML = `<i class="bi bi-check-circle-fill me-1"></i><strong>Termasuk Mapping TKBI v.3 (Kode ${res.kode5}):</strong> Nasabah mengisi <strong>Data Emisi + Survei TKBI</strong>.${extraNote}`;
-          ban.style.display = 'block';
-        }
-
-        perbaruiOpsiTujuanLingkungan();
-        if (state.skala === 'Non UMKM') {
-          ambilKriteriaNonUMKMFrontend();
-        }
-      } else {
-        // STRICT OPSI A: Tidak cocok langsung di Mapping TKBI v.3 -> HANYA DATA EMISI
-        state.sektor = NON_TKBI_SEKTOR_LABEL;
-        if (sel) {
-          let opt = document.createElement('option');
-          opt.value = NON_TKBI_SEKTOR_LABEL;
-          opt.text = NON_TKBI_SEKTOR_LABEL;
-          opt.setAttribute('data-nontkbi', '1');
-          sel.appendChild(opt);
-          sel.value = NON_TKBI_SEKTOR_LABEL;
-        }
-        state.tujuanLingkungan = "-";
-        state.deskripsiKBLI = res.deskripsi2025 || `KBLI 2025 kode ${res.kode5}`;
-
-        if (wrapEO) wrapEO.style.display = 'none';
-        if (skipEO) skipEO.style.display = 'block';
-        if (btnEm) btnEm.innerHTML = 'Simpan & Lihat Ringkasan Emisi (Selesai) <i class="bi bi-arrow-right ms-2"></i>';
-
-        let catatanTransisi = "";
-        if (res.saranKodeV3) {
-          catatanTransisi = `<div class="mt-1 pt-1 border-top border-warning-subtle small">
-            <i class="bi bi-arrow-left-right me-1"></i><strong>Catatan penomoran:</strong> Aktivitas serupa pada KBLI 2017/2020 (Mapping TKBI v.3) tercatat di kode <strong>${res.saranKodeV3.kodeV3}</strong> (${res.saranKodeV3.nama}). Filter tetap mengikuti Opsi A (Hanya Data Emisi); jika Anda ingin melakukan simulasi TKBI memakai kode versi 2017/2020 tersebut, silakan beralih ke tab <em>"Pohon TKBI v.3"</em>.
-          </div>`;
-        }
-
-        if (ban) {
-          ban.className = "kbli-filter-banner kbli-filter-banner-nontkbi";
-          ban.innerHTML = `<i class="bi bi-info-circle-fill me-1"></i><strong>Tidak Termasuk Mapping TKBI v.3 (Kode ${res.kode5}):</strong> Sesuai ketentuan filter, nasabah <strong>HANYA mengisi Data Emisi</strong> (tidak lanjut ke Survei TKBI), lalu dapat langsung mengunduh PDF Data Emisi dan mengunggah dokumen pendukung di akhir pengisian.${catatanTransisi}`;
-          ban.style.display = 'block';
-        }
+      if (ban) {
+        ban.className = "kbli-filter-banner kbli-filter-banner-nontkbi";
+        ban.innerHTML = `<i class="bi bi-info-circle-fill me-1"></i><strong>Sektor: Others (Kode ${kode2025}):</strong> Kode ini tidak termasuk dalam <strong>Mapping TKBI v.3</strong>, sehingga nasabah <strong>HANYA mengisi Data Emisi</strong> (tidak lanjut ke Survei TKBI), lalu dapat mengunduh PDF Data Emisi dan mengunggah dokumen pendukung di akhir pengisian.`;
+        ban.style.display = 'block';
       }
 
       document.getElementById('labelKBLITerpilih').innerText = labelTeks;
@@ -1924,23 +1883,11 @@ function toggleRencanaTransisiRadio(val) {
       if (!dd) return;
       let isOpening = (dd.style.display !== 'block');
       if (isOpening) {
-        let tMaster = document.getElementById('tabKbliMaster');
-        let tV3 = document.getElementById('tabKbliV3');
-        if (tMaster) tMaster.className = "kbli-tab-btn" + (state.sumberPilihanKBLI === 'MASTER_2025' ? ' active' : '');
-        if (tV3) tV3.className = "kbli-tab-btn" + (state.sumberPilihanKBLI === 'POHON_V3' ? ' active' : '');
-
-        if (state.sumberPilihanKBLI === 'MASTER_2025' && typeof MASTER_LIST_KBLI_2025 !== 'undefined') {
-          muatMasterListKBLI2025(document.getElementById('cariInputKBLI')?.value || "");
-        } else {
-          let selVal = document.getElementById('selectSektor').value;
-          if (selVal && selVal !== NON_TKBI_SEKTOR_LABEL) muatPohonKBLIBySektorOnly(selVal);
-          else muatSemuaKBLI();
-        }
+        let q = document.getElementById('cariInputKBLI')?.value || "";
+        renderDropdownKBLI(q);
         dd.style.display = 'block';
         let inp = document.getElementById('cariInputKBLI');
-        if (inp) {
-          setTimeout(() => inp.focus(), 100);
-        }
+        if (inp) setTimeout(() => inp.focus(), 100);
       } else {
         dd.style.display = 'none';
       }
@@ -1954,59 +1901,8 @@ function toggleRencanaTransisiRadio(val) {
       }
     });
 
-    function muatSemuaKBLI() {
-      let area = document.getElementById('kontainerNodeKBLI');
-      if (!area) return;
-      if (typeof parseRawKBLI === 'undefined') {
-        area.innerHTML = "<div class='p-3 text-secondary small'>Data KBLI sedang dimuat...</div>";
-        return;
-      }
-
-      let html = "";
-      DAFTAR_8_SEKTOR_MASTER.forEach(sektorName => {
-        let list = parseRawKBLI(sektorName);
-        if (list && list.length > 0) {
-          html += `<div class="kbli-sector-group-header p-2 bg-light fw-bold text-danger border-bottom small"><i class="bi bi-folder2-open me-1"></i>Sektor: ${sektorName}</div>`;
-          let curParent5 = "";
-          list.forEach(item => {
-            if (item.level === 4) {
-              let m5 = item.text.trim().match(/^(\d{5})/);
-              curParent5 = m5 ? m5[1] : "";
-            } else if (item.level < 4) {
-              curParent5 = "";
-            }
-            let pAttr = (item.level === 5 && curParent5) ? ` data-parent-kbli="${curParent5}"` : '';
-            let arrow = (item.level < 5) ? '<span class="tree-node-arrow">▾</span> ' : '';
-            html += `<div class="tree-node tree-lvl-${item.level}" data-kbli="${encodeURIComponent(item.text)}" data-sektor="${encodeURIComponent(sektorName)}"${pAttr} onclick="handleKBLIClick(this)">${arrow}${item.text}</div>`;
-          });
-        }
-      });
-      area.innerHTML = html;
-    }
-
-    function muatPohonKBLIBySektorOnly(sektorName) {
-      let area = document.getElementById('kontainerNodeKBLI');
-      if (!area) return;
-      if (typeof parseRawKBLI === 'undefined') {
-        area.innerHTML = "<div class='p-3 text-secondary small'>Data KBLI sedang dimuat...</div>";
-        return;
-      }
-      let list = parseRawKBLI(sektorName);
-      let html = "";
-      let curParent5 = "";
-      list.forEach(item => {
-        if (item.level === 4) {
-          let m5 = item.text.trim().match(/^(\d{5})/);
-          curParent5 = m5 ? m5[1] : "";
-        } else if (item.level < 4) {
-          curParent5 = "";
-        }
-        let pAttr = (item.level === 5 && curParent5) ? ` data-parent-kbli="${curParent5}"` : '';
-        let arrow = (item.level < 5) ? '<span class="tree-node-arrow">▾</span> ' : '';
-        html += `<div class="tree-node tree-lvl-${item.level}" data-kbli="${encodeURIComponent(item.text)}" data-sektor="${encodeURIComponent(sektorName)}"${pAttr} onclick="handleKBLIClick(this)">${arrow}${item.text}</div>`;
-      });
-      area.innerHTML = html;
-    }
+    function muatSemuaKBLI() { renderDropdownKBLI(""); }
+    function muatPohonKBLIBySektorOnly() { renderDropdownKBLI(""); }
 
     function muatPohonKBLISektor() {
       let valSektor = document.getElementById('selectSektor').value;
@@ -2014,47 +1910,46 @@ function toggleRencanaTransisiRadio(val) {
       document.getElementById('labelKBLITerpilih').innerText = "Pilih KBLI";
       document.getElementById('labelKBLITerpilih').className = "text-muted";
       document.getElementById('inputDeskripsiKBLI').value = "";
+      let inpCari = document.getElementById('cariInputKBLI');
+      if (inpCari) inpCari.value = "";
+
       state.kodeKBLI = "";
       state.kodeKBLIInduk = "";
       state.namaKBLI = "";
-      state.masukMappingTKBI = true;
-      state.jalurPengisian = "EMISI_DAN_TKBI";
 
-      let ban = document.getElementById('bannerStatusFilterKBLI'); if (ban) ban.style.display = 'none';
-      let wrapEO = document.getElementById('wrapTujuanLingkungan'); if (wrapEO) wrapEO.style.display = 'block';
-      let skipEO = document.getElementById('infoSkipEO'); if (skipEO) skipEO.style.display = 'none';
-      let btnEm = document.getElementById('btnSubmitEmisi'); if (btnEm) btnEm.innerHTML = 'Simpan & Masuk Layar Selesai <i class="bi bi-arrow-right ms-2"></i>';
+      let ban = document.getElementById('bannerStatusFilterKBLI');
+      let wrapEO = document.getElementById('wrapTujuanLingkungan');
+      let skipEO = document.getElementById('infoSkipEO');
+      let btnEm = document.getElementById('btnSubmitEmisi');
 
-      perbaruiOpsiTujuanLingkungan();
-
-      if (!state.sektor || state.sektor === NON_TKBI_SEKTOR_LABEL) {
-        state.sumberPilihanKBLI = 'MASTER_2025';
-        muatMasterListKBLI2025("");
-        return;
+      if (valSektor === NON_TKBI_SEKTOR_LABEL) {
+        state.masukMappingTKBI = false;
+        state.jalurPengisian = "NON_TKBI_EMISI_ONLY";
+        state.tujuanLingkungan = "-";
+        if (wrapEO) wrapEO.style.display = 'none';
+        if (skipEO) skipEO.style.display = 'block';
+        if (btnEm) btnEm.innerHTML = 'Simpan & Lihat Ringkasan Emisi (Selesai) <i class="bi bi-arrow-right ms-2"></i>';
+        if (ban) {
+          ban.className = "kbli-filter-banner kbli-filter-banner-nontkbi";
+          ban.innerHTML = `<i class="bi bi-info-circle-fill me-1"></i><strong>Sektor: Others (KBLI 2025 Non-TKBI):</strong> Silakan pilih aktivitas KBLI di bawah. Nasabah <strong>HANYA mengisi Data Emisi</strong> (tanpa Survei TKBI).`;
+          ban.style.display = 'block';
+        }
+      } else {
+        state.masukMappingTKBI = true;
+        state.jalurPengisian = "EMISI_DAN_TKBI";
+        if (wrapEO) wrapEO.style.display = 'block';
+        if (skipEO) skipEO.style.display = 'none';
+        if (btnEm) btnEm.innerHTML = 'Simpan & Masuk Layar Selesai <i class="bi bi-arrow-right ms-2"></i>';
+        if (ban) ban.style.display = 'none';
+        perbaruiOpsiTujuanLingkungan();
       }
 
-      state.sumberPilihanKBLI = 'POHON_V3';
-      let tMaster = document.getElementById('tabKbliMaster');
-      let tV3 = document.getElementById('tabKbliV3');
-      if (tMaster) tMaster.className = "kbli-tab-btn";
-      if (tV3) tV3.className = "kbli-tab-btn active";
-      muatPohonKBLIBySektorOnly(state.sektor);
+      renderDropdownKBLI("");
     }
 
     function filterPohonKBLI() {
-      let q = document.getElementById('cariInputKBLI').value.toLowerCase().trim();
-      if (state.sumberPilihanKBLI === 'MASTER_2025' && typeof MASTER_LIST_KBLI_2025 !== 'undefined') {
-        muatMasterListKBLI2025(q);
-        return;
-      }
-      let nodes = document.querySelectorAll('#kontainerNodeKBLI .tree-node');
-      nodes.forEach(n => {
-        n.style.display = n.innerText.toLowerCase().includes(q) ? 'block' : 'none';
-      });
-      let headers = document.querySelectorAll('#kontainerNodeKBLI .kbli-sector-group-header');
-      headers.forEach(h => {
-        h.style.display = (q === '') ? 'block' : 'none';
-      });
+      let q = document.getElementById('cariInputKBLI').value || "";
+      renderDropdownKBLI(q);
     }
 
     function handleKBLIClick(el) {
@@ -2065,21 +1960,16 @@ function toggleRencanaTransisiRadio(val) {
     }
 
     function pilihItemKBLI(teks, sektorPilihan, parentKBLIOpsional) {
-      state.sumberPilihanKBLI = 'POHON_V3';
       state.kodeKBLI = teks;
       state.kodeKBLIInduk = parentKBLIOpsional || "";
       state.masukMappingTKBI = true;
       state.jalurPengisian = "EMISI_DAN_TKBI";
 
       let sel = document.getElementById('selectSektor');
-      let oldOpt = sel ? sel.querySelector('option[data-nontkbi="1"]') : null;
-      if (oldOpt) oldOpt.remove();
-
       let sektorFinal = sektorPilihan || (sel ? sel.value : "");
       if (!sektorFinal || sektorFinal === NON_TKBI_SEKTOR_LABEL) {
         sektorFinal = cariSektorDariKBLI(teks);
       }
-
       if (sektorFinal) {
         state.sektor = sektorFinal;
         if (sel) sel.value = sektorFinal;
@@ -2103,17 +1993,22 @@ function toggleRencanaTransisiRadio(val) {
 
       let ban = document.getElementById('bannerStatusFilterKBLI');
       if (ban) {
+        let activeCode = getActiveKBLICodeKey();
         if (isKPRKonsumtif()) {
           ban.className = "kbli-filter-banner kbli-filter-banner-special";
-          ban.innerHTML = `<i class="bi bi-house-check-fill me-1"></i><strong>Alur Khusus KPR Konsumtif (00112/112):</strong> Penilaian langsung <strong>TSC → Hasil Penilaian</strong> (tanpa DNSH, RMT, &amp; Aspek Sosial). <em>Catatan: belum tersedia di Web Simulator OJK v.2, mengacu pada Mapping TKBI v.3 &amp; Lampiran 8 Buku TKBI v.3.</em>`;
+          ban.innerHTML = `<i class="bi bi-house-check-fill me-1"></i><strong>Alur Khusus Rumah Tangga Properti (${activeCode === '112' ? '00112/112' : activeCode}):</strong> Penilaian langsung <strong>TSC → Hasil Penilaian</strong> (tanpa DNSH, RMT, &amp; Aspek Sosial) mengikuti template KPR 00112 / Lampiran 8 Buku TKBI v.3.`;
           ban.style.display = 'block';
         } else if (isEnablingKBLI()) {
           ban.className = "kbli-filter-banner kbli-filter-banner-special";
-          ban.innerHTML = `<i class="bi bi-diagram-3-fill me-1"></i><strong>Alur Khusus Sektor Enabling (${getActiveKBLICodeKey()} — Terverifikasi Web OJK):</strong> Tetap melewati <strong>DNSH</strong> dan <strong>tanpa RMT/Transisi</strong> (UMKM: <em>1 SDT → 2 DNSH → 6 Aspek Sosial → 7 Hasil</em>; Non-UMKM: <em>1 TSC Hijau → 2 DNSH → 11 Aspek Sosial → 12 Hasil</em>).`;
+          ban.innerHTML = `<i class="bi bi-diagram-3-fill me-1"></i><strong>Alur Khusus Sektor Enabling (${activeCode} — Terverifikasi Web OJK):</strong> Tetap melewati <strong>DNSH</strong> dan <strong>tanpa RMT/Transisi</strong> (UMKM: <em>1 SDT → 2 DNSH → 6 Aspek Sosial → 7 Hasil</em>; Non-UMKM: <em>1 TSC Hijau → 2 DNSH → 11 Aspek Sosial → 12 Hasil</em>).`;
+          ban.style.display = 'block';
+        } else if (state.sektor === "Rumah Tangga") {
+          ban.className = "kbli-filter-banner kbli-filter-banner-tkbi";
+          ban.innerHTML = `<i class="bi bi-check-circle-fill me-1"></i><strong>Sektor Rumah Tangga (${activeCode || 'SLIK'}):</strong> Nasabah mengisi <strong>Data Emisi + Survei TKBI</strong>.`;
           ban.style.display = 'block';
         } else {
           ban.className = "kbli-filter-banner kbli-filter-banner-tkbi";
-          ban.innerHTML = `<i class="bi bi-check-circle-fill me-1"></i><strong>Aktivitas TKBI v.3:</strong> Nasabah mengisi <strong>Data Emisi + Survei TKBI</strong>.`;
+          ban.innerHTML = `<i class="bi bi-check-circle-fill me-1"></i><strong>Aktivitas TKBI v.3 (${state.sektor}):</strong> Nasabah mengisi <strong>Data Emisi + Survei TKBI</strong>.`;
           ban.style.display = 'block';
         }
       }
@@ -2144,7 +2039,15 @@ function toggleRencanaTransisiRadio(val) {
 
     function isKPRKonsumtif() {
       let k = getActiveKBLICodeKey();
-      return (k === "112" || k === "00112");
+      return KODE_RT_PROPERTI_LIST.includes(k);
+    }
+
+    function getLabelSkalaUsaha() {
+      if (isKPRKonsumtif()) {
+        let k = getActiveKBLICodeKey();
+        return (k === "112" || k === "00112") ? "Consumptive (KPR 00112)" : `Consumptive (Properti ${k})`;
+      }
+      return state.skala;
     }
 
     function isEnablingKBLI() {
@@ -2559,7 +2462,7 @@ function toggleRencanaTransisiRadio(val) {
       ['', 'Hasil'].forEach(prefix => {
         document.getElementById(`rev${prefix}Nama`).innerText = state.namaInstitusi;
         document.getElementById(`rev${prefix}Tanggal`).innerText = tglFmt;
-        document.getElementById(`rev${prefix}Skala`).innerText = isKPRKonsumtif() ? "Consumptive (KPR 00112)" : state.skala;
+        document.getElementById(`rev${prefix}Skala`).innerText = getLabelSkalaUsaha();
         document.getElementById(`rev${prefix}Sektor`).innerText = state.sektor;
         document.getElementById(`rev${prefix}KBLI`).innerText = infoKBLI.lvl5.replace(/\s*-\s*/, '-');
         document.getElementById(`rev${prefix}SubKBLI`).innerText = infoKBLI.sub || state.namaKBLI || "-";
@@ -3473,7 +3376,7 @@ function toggleRencanaTransisiRadio(val) {
 
       // Ringkasan Aktivitas TKBI
       document.getElementById('resTanggal').innerText = formatTanggalIndonesia(state.tanggal);
-      document.getElementById('resSkala').innerText = state.skala;
+      document.getElementById('resSkala').innerText = getLabelSkalaUsaha();
       document.getElementById('resSektor').innerText = state.sektor;
       document.getElementById('resLvl1').innerText = lvls.lvl1;
       document.getElementById('resLvl2').innerText = lvls.lvl2;
@@ -3553,7 +3456,8 @@ function toggleRencanaTransisiRadio(val) {
       }
 
       if (state.jalurTSC !== "GAGAL_TSC" && isKPRKonsumtif()) {
-        listHtml += `<div class="p-2 px-3 mt-2 rounded bg-light border small text-secondary"><i class="bi bi-info-circle text-primary me-1"></i><strong>Jalur Khusus KPR Konsumtif (00112/112):</strong> Uji tuntas DNSH, RMT, dan Aspek Sosial dilewati sesuai Lampiran 8 Buku TKBI v.3 (catatan: belum tersedia di Web Simulator OJK v.2).</div>`;
+        let kRt = getActiveKBLICodeKey();
+        listHtml += `<div class="p-2 px-3 mt-2 rounded bg-light border small text-secondary"><i class="bi bi-info-circle text-primary me-1"></i><strong>Jalur Khusus Rumah Tangga Properti (${kRt === '112' ? '00112/112' : kRt}):</strong> Uji tuntas DNSH, RMT, dan Aspek Sosial dilewati mengikuti template KPR 00112 / Lampiran 8 Buku TKBI v.3 (catatan: belum tersedia di Web Simulator OJK v.2).</div>`;
       } else if (state.jalurTSC !== "GAGAL_TSC" && isEnablingKBLI()) {
         listHtml += `<div class="p-2 px-3 mt-2 rounded bg-light border small text-secondary"><i class="bi bi-info-circle text-primary me-1"></i><strong>Jalur Khusus Sektor Enabling (${getActiveKBLICodeKey()} — Terverifikasi Web OJK):</strong> Tetap melalui evaluasi DNSH dan tanpa tahapan RMT/Transisi.</div>`;
       }
@@ -3708,7 +3612,7 @@ function toggleRencanaTransisiRadio(val) {
         cif: state.cif,
         pic: state.pic,
         tanggal: state.tanggal,
-        skalaUsaha: isKPRKonsumtif() ? "Consumptive (KPR 00112)" : state.skala,
+        skalaUsaha: getLabelSkalaUsaha(),
         sektor: state.sektor,
         kodeKBLI: lvls.lvl5,
         karyawan: state.karyawan,
@@ -4099,7 +4003,7 @@ function toggleRencanaTransisiRadio(val) {
 
           <div class="pdf-section-title-bar">2. Ringkasan Klasifikasi Aktivitas Usaha (TKBI)</div>
           <table style="width: 100%; font-size: 8.5pt; margin-bottom: 14px; border-collapse: collapse;">
-            <tr><td style="width: 210px; color:#475569; padding: 4px 0; border-bottom:1px solid #f1f5f9;">Skala Usaha / Sektor</td><td style="width: 15px; border-bottom:1px solid #f1f5f9;">:</td><td style="padding: 4px 0; border-bottom:1px solid #f1f5f9;"><strong>${state.skala}</strong> &bull; ${state.sektor}</td></tr>
+            <tr><td style="width: 210px; color:#475569; padding: 4px 0; border-bottom:1px solid #f1f5f9;">Skala Usaha / Sektor</td><td style="width: 15px; border-bottom:1px solid #f1f5f9;">:</td><td style="padding: 4px 0; border-bottom:1px solid #f1f5f9;"><strong>${getLabelSkalaUsaha()}</strong> &bull; ${state.sektor}</td></tr>
             <tr><td style="color:#475569; padding: 4px 0; border-bottom:1px solid #f1f5f9;">KBLI Level 5</td><td style="border-bottom:1px solid #f1f5f9;">:</td><td style="padding: 4px 0; border-bottom:1px solid #f1f5f9;"><strong>${lvls.lvl5}</strong></td></tr>
             <tr><td style="color:#475569; padding: 4px 0; border-bottom:1px solid #f1f5f9;">Tujuan Lingkungan Utama</td><td style="border-bottom:1px solid #f1f5f9;">:</td><td style="padding: 4px 0; border-bottom:1px solid #f1f5f9;"><strong>${document.getElementById('resEO').innerText}</strong></td></tr>
             <tr><td style="color:#475569; padding: 4px 0;">Posisi Penilaian</td><td>:</td><td style="padding: 4px 0;">${formatTanggalIndonesia(state.tanggal)}</td></tr>
@@ -4181,9 +4085,9 @@ function toggleRencanaTransisiRadio(val) {
         summaryScope2: state.summaryScope2,
         summaryScope3: state.summaryScope3,
         totalEmisiOperasional: state.totalEmisiOperasional,
-        hasilPenilaian: "Non-TKBI (Hanya Data Emisi)",
+        hasilPenilaian: "Others (Hanya Data Emisi)",
         evaluasiDetail: "NON_TKBI_EMISI_ONLY",
-        catatan: "Kode KBLI tidak termasuk Mapping TKBI v.3 (Opsi A).",
+        catatan: "Sektor Others: Kode KBLI 2025 tidak termasuk Mapping TKBI v.3.",
         detailJawaban: [],
         clientIP: (typeof clientAuditInfo !== 'undefined') ? clientAuditInfo.ip : 'Direct / Intranet',
         userAgent: (typeof clientAuditInfo !== 'undefined') ? clientAuditInfo.userAgent : navigator.userAgent,
@@ -4230,14 +4134,14 @@ function toggleRencanaTransisiRadio(val) {
             ${logoHtml}
             <div style="text-align: right; font-size: 8.5pt; color: #475569;">
               <div>Dicetak pada : ${tglStr}</div>
-              <div>PT Bank Jago Tbk &bull; Laporan Data Emisi Debitur (Non-TKBI)</div>
+              <div>PT Bank Jago Tbk &bull; Laporan Data Emisi Debitur (Sektor: Others)</div>
             </div>
           </div>
 
           <div class="pdf-penafian-box">
             <div class="pdf-penafian-bar">! PENAFIAN (DISCLAIMER)</div>
             <div class="pdf-penafian-text">
-              Dokumen ini memuat laporan inventarisasi emisi GRK (GHG Protocol Scope 1, 2, dan 3). Kode KBLI debitur tidak termasuk dalam <strong>Mapping TKBI v.3</strong>, sehingga asesmen berhenti pada pengisian Data Emisi tanpa penilaian kriteria TKBI.
+              Dokumen ini memuat laporan inventarisasi emisi GRK (GHG Protocol Scope 1, 2, dan 3). Kode KBLI debitur masuk sektor <strong>Others</strong> (tidak termasuk dalam <strong>Mapping TKBI v.3</strong>), sehingga asesmen berhenti pada pengisian Data Emisi tanpa penilaian kriteria TKBI.
             </div>
           </div>
 
@@ -4247,8 +4151,8 @@ function toggleRencanaTransisiRadio(val) {
             <tr><td style="color:#475569; padding: 4px 0; border-bottom:1px solid #f1f5f9;">Nama Perusahaan / CIF</td><td style="border-bottom:1px solid #f1f5f9;">:</td><td style="padding: 4px 0; border-bottom:1px solid #f1f5f9;"><strong>${state.namaInstitusi}</strong> (${state.cif})</td></tr>
             <tr><td style="color:#475569; padding: 4px 0; border-bottom:1px solid #f1f5f9;">PIC / Jumlah Karyawan</td><td style="border-bottom:1px solid #f1f5f9;">:</td><td style="padding: 4px 0; border-bottom:1px solid #f1f5f9;">${state.pic} / ${state.karyawan} Orang</td></tr>
             <tr><td style="color:#475569; padding: 4px 0; border-bottom:1px solid #f1f5f9;">Skala Usaha / Tanggal Penilaian</td><td style="border-bottom:1px solid #f1f5f9;">:</td><td style="padding: 4px 0; border-bottom:1px solid #f1f5f9;">${state.skala} &bull; ${formatTanggalIndonesia(state.tanggal)}</td></tr>
-            <tr><td style="color:#475569; padding: 4px 0; border-bottom:1px solid #f1f5f9;">Kode KBLI (Master 2025)</td><td style="border-bottom:1px solid #f1f5f9;">:</td><td style="padding: 4px 0; border-bottom:1px solid #f1f5f9;"><strong>${state.kodeKBLI}</strong></td></tr>
-            <tr><td style="color:#475569; padding: 4px 0; border-bottom:1px solid #f1f5f9;">Status Mapping TKBI v.3</td><td style="border-bottom:1px solid #f1f5f9;">:</td><td style="padding: 4px 0; border-bottom:1px solid #f1f5f9; color:#92400e;"><strong>Tidak Termasuk (Jalur Hanya Data Emisi)</strong></td></tr>
+            <tr><td style="color:#475569; padding: 4px 0; border-bottom:1px solid #f1f5f9;">Sektor / Kode KBLI 2025</td><td style="border-bottom:1px solid #f1f5f9;">:</td><td style="padding: 4px 0; border-bottom:1px solid #f1f5f9;"><strong>Others</strong> &bull; <strong>${state.kodeKBLI}</strong></td></tr>
+            <tr><td style="color:#475569; padding: 4px 0; border-bottom:1px solid #f1f5f9;">Status Mapping TKBI v.3</td><td style="border-bottom:1px solid #f1f5f9;">:</td><td style="padding: 4px 0; border-bottom:1px solid #f1f5f9; color:#92400e;"><strong>Tidak Termasuk (Sektor Others &mdash; Hanya Data Emisi)</strong></td></tr>
             <tr><td style="color:#475569; padding: 4px 0; border-bottom:1px solid #f1f5f9;">Laporan ESG / Kebijakan Iklim</td><td style="border-bottom:1px solid #f1f5f9;">:</td><td style="padding: 4px 0; border-bottom:1px solid #f1f5f9;">ESG: ${state.laporanESG} | Kebijakan Iklim: ${state.kebijakanGRK}</td></tr>
             <tr><td style="color:#475569; padding: 4px 0;">Rencana Transisi & Investasi</td><td>:</td><td style="padding: 4px 0;">${state.rencanaTransisi === 'Ya' ? (formatRupiahDisplay(state.nilaiInvestasi) + ' | ' + state.waktuInvestasi + ' — ' + (state.strategiTransisi || '-')) : 'Tidak'}</td></tr>
           </table>
@@ -4279,7 +4183,7 @@ function toggleRencanaTransisiRadio(val) {
           <div style="background-color:#4A2511; color:#ffffff; border-radius:8px; padding:14px; text-align:center; margin-top:14px;">
             <div style="font-size:8.5pt; opacity:0.9;">Total Emisi Operasional (Scope 1 + Scope 2 + Scope 3):</div>
             <div style="font-size:15pt; font-weight:800; color:#FEAE27; margin-top:3px;">${state.totalEmisiOperasional} tCO2e / tahun</div>
-            <div style="font-size:7.5pt; opacity:0.85; margin-top:4px;">Status: Non-TKBI (Hanya Data Emisi) &mdash; Tidak Lanjut Survei TKBI v.3</div>
+            <div style="font-size:7.5pt; opacity:0.85; margin-top:4px;">Sektor: Others (Hanya Data Emisi) &mdash; Tidak Lanjut Survei TKBI v.3</div>
           </div>
         </div>
       `;
@@ -4362,7 +4266,7 @@ function toggleRencanaTransisiRadio(val) {
         idSesi: state.idSesi || buatIdSesiWIB(),
         namaInstitusi: state.namaInstitusi || "Debitur",
         cif: state.cif || "TANPA_CIF",
-        skalaUsaha: isKPRKonsumtif() ? "Consumptive (KPR 00112)" : state.skala,
+        skalaUsaha: getLabelSkalaUsaha(),
         kodeKBLI: state.kodeKBLI || "-",
         jalurPengisian: state.jalurPengisian || (ctx === 'nonTkbi' ? 'NON_TKBI_EMISI_ONLY' : 'EMISI_DAN_TKBI'),
         fileName: fileName,
@@ -4510,7 +4414,7 @@ function toggleRencanaTransisiRadio(val) {
           </table>
           <div class="pdf-section-title-bar">2. Ringkasan Klasifikasi Aktivitas Usaha (TKBI)</div>
           <table style="width: 100%; font-size: 8.5pt; margin-bottom: 14px; border-collapse: collapse;">
-            <tr><td style="width: 210px; color:#475569; padding: 4px 0; border-bottom:1px solid #f1f5f9;">Skala Usaha / Sektor</td><td style="width: 15px; border-bottom:1px solid #f1f5f9;">:</td><td style="padding: 4px 0; border-bottom:1px solid #f1f5f9;"><strong>${isKPRKonsumtif() ? 'Consumptive (KPR 00112)' : state.skala}</strong> &bull; ${state.sektor}</td></tr>
+            <tr><td style="width: 210px; color:#475569; padding: 4px 0; border-bottom:1px solid #f1f5f9;">Skala Usaha / Sektor</td><td style="width: 15px; border-bottom:1px solid #f1f5f9;">:</td><td style="padding: 4px 0; border-bottom:1px solid #f1f5f9;"><strong>${getLabelSkalaUsaha()}</strong> &bull; ${state.sektor}</td></tr>
             <tr><td style="color:#475569; padding: 4px 0; border-bottom:1px solid #f1f5f9;">KBLI Level 5</td><td style="border-bottom:1px solid #f1f5f9;">:</td><td style="padding: 4px 0; border-bottom:1px solid #f1f5f9;"><strong>${lvls.lvl5}</strong></td></tr>
             <tr><td style="color:#475569; padding: 4px 0; border-bottom:1px solid #f1f5f9;">Tujuan Lingkungan Utama</td><td style="border-bottom:1px solid #f1f5f9;">:</td><td style="padding: 4px 0; border-bottom:1px solid #f1f5f9;"><strong>${document.getElementById('resEO').innerText}</strong></td></tr>
             <tr><td style="color:#475569; padding: 4px 0;">Posisi Penilaian</td><td>:</td><td style="padding: 4px 0;">${formatTanggalIndonesia(state.tanggal)}</td></tr>
