@@ -291,11 +291,14 @@
               <option value="EO3">EO3: Perlindungan Ekosistem dan Keanekaragaman Hayati</option>
               <option value="EO4">EO4: Ketahanan Sumber Daya dan Transisi menuju Ekonomi Sirkular</option>
             </select>
+            <div id="statusLoadingKriteria" class="small text-secondary mt-1" style="display:none;">
+              <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>Memuat kriteria...
+            </div>
           </div>
           <div class="col-12" id="infoSkipEO" style="display:none;">
             <div class="p-2 px-3 bg-light border rounded text-secondary small">
               <i class="bi bi-skip-forward-fill text-warning me-1"></i>
-              <strong>Tujuan Lingkungan Utama (TKBI) tidak diperlukan</strong> karena kode KBLI pilihan masuk sektor <strong>Others</strong> (di luar Mapping TKBI v.3 — hanya mengisi Data Emisi).
+              <strong>Tujuan Lingkungan Utama (TKBI) tidak diperlukan.</strong> Nasabah hanya mengisi Data Emisi.
             </div>
           </div>
         </div>
@@ -634,7 +637,7 @@
 
         <div class="d-flex justify-content-center gap-3 mt-4">
           <button class="btn btn-back px-4" onclick="navigasiStep(3)"><i class="bi bi-pencil me-1"></i> Edit Data Emisi</button>
-          <button class="btn btn-next px-4" onclick="mulaiKuesionerSurvei()"><i class="bi bi-play-circle me-1"></i> Mulai Kuesioner TKBI OJK <i class="bi bi-arrow-right ms-2"></i></button>
+          <button class="btn btn-next px-4" id="btnMulaiSurveiTKBI" onclick="mulaiKuesionerSurvei()"><i class="bi bi-play-circle me-1"></i> Mulai Kuesioner TKBI OJK <i class="bi bi-arrow-right ms-2"></i></button>
         </div>
       </div>
 
@@ -645,7 +648,7 @@
           <div><span class="emisi-only-badge"><i class="bi bi-info-circle-fill"></i> Sektor: Others &bull; Hanya Data Emisi</span></div>
           <h3 class="fw-bold text-dark mb-2">Pengisian Data Emisi Selesai!</h3>
           <p class="text-secondary mb-0 mx-auto" style="max-width:680px;">
-            Kode KBLI yang Anda pilih masuk ke sektor <strong>Others</strong> (tidak termasuk dalam <strong>Mapping TKBI v.3</strong>), sehingga proses berhenti pada tahap ini dan <strong>tidak perlu melanjutkan ke Survei TKBI</strong>. Data emisi telah dikirim ke Google Sheets. Anda dapat mengunduh laporan PDF Data Emisi dan mengunggah dokumen pendukung di bawah ini.
+            Data emisi Anda telah tersimpan. Nasabah hanya mengisi Data Emisi. Anda dapat mengunduh laporan PDF dan mengunggah dokumen pendukung di bawah ini.
           </p>
         </div>
 
@@ -676,11 +679,11 @@
         <!-- PANEL UPLOAD DOKUMEN (JALUR NON-TKBI) -->
         <div class="upload-panel-card" id="widgetUpload_nonTkbi">
           <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
-            <div class="fw-bold text-dark"><i class="bi bi-cloud-arrow-up-fill text-danger me-2"></i>Upload Dokumen Pendukung ke Google Drive</div>
+            <div class="fw-bold text-dark"><i class="bi bi-cloud-arrow-up-fill text-danger me-2"></i>Upload Dokumen Pendukung</div>
             <span class="badge bg-light text-secondary border">Maks. 5 file &bull; 10 MB/file</span>
           </div>
           <p class="small text-secondary mb-3">
-            Unggah bukti pendukung (tagihan PLN/BBM, bukti pembelian, laporan internal, atau PDF hasil simulasi). File akan dikirim melalui Google Apps Script dan dicatat di tab <code>Upload_Dokumen_Log</code> (tujuan folder: <code>Upload_Dokumen_TKBI_Emisi_BankJago</code> / <code>aux-rakhamantonius.mosse@tech.jago.com</code>).
+            Unggah bukti pendukung (tagihan PLN/BBM, bukti pembelian, laporan internal, atau PDF hasil simulasi).
           </p>
           <div class="mb-2">
             <input type="file" class="form-control form-control-sm" id="fileInput_nonTkbi" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.png,.jpg,.jpeg,.zip" onchange="tambahFileUpload('nonTkbi', this)">
@@ -691,7 +694,7 @@
               <i class="bi bi-cloud-upload me-1"></i> Upload Dokumen Terpilih
             </button>
             <button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-3 py-2 fw-bold" id="btnUploadPdfAuto_nonTkbi" onclick="kirimPdfOtomatisKeDrive('EMISI_ONLY', 'nonTkbi')">
-              <i class="bi bi-file-earmark-pdf me-1"></i> Kirim PDF Data Emisi ke Drive
+              <i class="bi bi-file-earmark-pdf me-1"></i> Kirim PDF Data Emisi
             </button>
           </div>
           <div id="uploadStatus_nonTkbi" class="small mt-2"></div>
@@ -889,11 +892,11 @@
           <!-- PANEL UPLOAD DOKUMEN (JALUR EMISI + TKBI) -->
           <div class="upload-panel-card mb-4" id="widgetUpload_tkbi">
             <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
-              <div class="fw-bold text-dark"><i class="bi bi-cloud-arrow-up-fill text-danger me-2"></i>Upload Dokumen Pendukung ke Google Drive</div>
+              <div class="fw-bold text-dark"><i class="bi bi-cloud-arrow-up-fill text-danger me-2"></i>Upload Dokumen Pendukung</div>
               <span class="badge bg-light text-secondary border">Maks. 5 file &bull; 10 MB/file</span>
             </div>
             <p class="small text-secondary mb-3">
-              Unggah bukti pendukung pemenuhan TKBI (PBG/SLF/BGH/PROPER/AMDAL/tagihan PLN/BBM/dll.) atau kirim PDF laporan hasil simulasi. File akan dikirim melalui Google Apps Script dan dicatat di tab <code>Upload_Dokumen_Log</code> (tujuan folder: <code>Upload_Dokumen_TKBI_Emisi_BankJago</code> / <code>aux-rakhamantonius.mosse@tech.jago.com</code>).
+              Unggah bukti pendukung pemenuhan TKBI (PBG/SLF/BGH/PROPER/AMDAL/tagihan PLN/BBM/dll.) atau kirim PDF laporan hasil simulasi.
             </p>
             <div class="mb-2">
               <input type="file" class="form-control form-control-sm" id="fileInput_tkbi" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.png,.jpg,.jpeg,.zip" onchange="tambahFileUpload('tkbi', this)">
@@ -904,7 +907,7 @@
                 <i class="bi bi-cloud-upload me-1"></i> Upload Dokumen Terpilih
               </button>
               <button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-3 py-2 fw-bold" id="btnUploadPdfAuto_tkbi" onclick="kirimPdfOtomatisKeDrive('FULL_TKBI', 'tkbi')">
-                <i class="bi bi-file-earmark-pdf me-1"></i> Kirim PDF Laporan TKBI ke Drive
+                <i class="bi bi-file-earmark-pdf me-1"></i> Kirim PDF Laporan TKBI
               </button>
             </div>
             <div id="uploadStatus_tkbi" class="small mt-2"></div>
@@ -1055,7 +1058,11 @@
       langkahTerakhirSebelumHasil: "SOSIAL",
       jawaban: {},
       catatan: {},
-      nonUmkmDataSheet: null
+      nonUmkmDataSheet: null,
+      nonUmkmFetchPromise: null,
+      nonUmkmFetchSeq: 0,
+      nonUmkmLastLoadedKey: "",
+      nonUmkmAbortController: null
     };
 
     const BANK_SDT_UMKM = {
@@ -1719,7 +1726,8 @@ function toggleRencanaTransisiRadio(val) {
       state.statusHasil = "Hijau";
       state.jawaban = {};
       state.catatan = {};
-      state.nonUmkmDataSheet = null;
+      if (typeof resetCacheNonUMKM_ === 'function') resetCacheNonUMKM_();
+      else { state.nonUmkmDataSheet = null; state.nonUmkmFetchPromise = null; state.nonUmkmLastLoadedKey = ""; }
 
       let inpNama = document.getElementById('inputNamaInstitusi'); if (inpNama) inpNama.value = "";
       let inpCIF = document.getElementById('inputCIF'); if (inpCIF) inpCIF.value = "";
@@ -1979,6 +1987,7 @@ function toggleRencanaTransisiRadio(val) {
       state.jalurPengisian = "NON_TKBI_EMISI_ONLY";
       state.tujuanLingkungan = "-";
       state.deskripsiKBLI = desk;
+      resetCacheNonUMKM_();
 
       let sel = document.getElementById('selectSektor');
       if (sel) sel.value = NON_TKBI_SEKTOR_LABEL;
@@ -1991,7 +2000,7 @@ function toggleRencanaTransisiRadio(val) {
       let ban = document.getElementById('bannerStatusFilterKBLI');
       if (ban) {
         ban.className = "kbli-filter-banner kbli-filter-banner-nontkbi";
-        ban.innerHTML = `<i class="bi bi-info-circle-fill me-1"></i><strong>Sektor: Others (Kode ${kode2025}):</strong> Kode ini tidak termasuk dalam <strong>Mapping TKBI v.3</strong>, sehingga nasabah <strong>HANYA mengisi Data Emisi</strong> (tidak lanjut ke Survei TKBI), lalu dapat mengunduh PDF Data Emisi dan mengunggah dokumen pendukung di akhir pengisian.`;
+        ban.innerHTML = `<i class="bi bi-info-circle-fill me-1"></i>Nasabah hanya mengisi <strong>Data Emisi</strong>.`;
         ban.style.display = 'block';
       }
 
@@ -2039,6 +2048,7 @@ function toggleRencanaTransisiRadio(val) {
       state.kodeKBLI = "";
       state.kodeKBLIInduk = "";
       state.namaKBLI = "";
+      resetCacheNonUMKM_();
 
       let ban = document.getElementById('bannerStatusFilterKBLI');
       let wrapEO = document.getElementById('wrapTujuanLingkungan');
@@ -2054,7 +2064,7 @@ function toggleRencanaTransisiRadio(val) {
         if (btnEm) btnEm.innerHTML = 'Simpan & Lihat Ringkasan Emisi (Selesai) <i class="bi bi-arrow-right ms-2"></i>';
         if (ban) {
           ban.className = "kbli-filter-banner kbli-filter-banner-nontkbi";
-          ban.innerHTML = `<i class="bi bi-info-circle-fill me-1"></i><strong>Sektor: Others (KBLI 2025 Non-TKBI):</strong> Silakan pilih aktivitas KBLI di bawah. Nasabah <strong>HANYA mengisi Data Emisi</strong> (tanpa Survei TKBI).`;
+          ban.innerHTML = `<i class="bi bi-info-circle-fill me-1"></i>Nasabah hanya mengisi <strong>Data Emisi</strong>.`;
           ban.style.display = 'block';
         }
       } else {
@@ -2083,6 +2093,7 @@ function toggleRencanaTransisiRadio(val) {
     }
 
     function pilihItemKBLI(teks, sektorPilihan, parentKBLIOpsional) {
+      resetCacheNonUMKM_();
       state.kodeKBLI = teks;
       let mPInduk = (parentKBLIOpsional || "").toString().match(/\b\d{5}\b/) || (parentKBLIOpsional || "").toString().match(/\b112\b/);
       state.kodeKBLIInduk = mPInduk ? mPInduk[0] : "";
@@ -2118,23 +2129,9 @@ function toggleRencanaTransisiRadio(val) {
       let ban = document.getElementById('bannerStatusFilterKBLI');
       if (ban) {
         let activeCode = getActiveKBLICodeKey();
-        if (isKPRKonsumtif()) {
-          ban.className = "kbli-filter-banner kbli-filter-banner-special";
-          ban.innerHTML = `<i class="bi bi-house-check-fill me-1"></i><strong>Alur Khusus Rumah Tangga Properti (${activeCode === '112' ? '00112/112' : activeCode}):</strong> Penilaian langsung <strong>TSC → Hasil Penilaian</strong> (tanpa DNSH, RMT, &amp; Aspek Sosial) mengikuti template KPR 00112 / Lampiran 8 Buku TKBI v.3.`;
-          ban.style.display = 'block';
-        } else if (isEnablingKBLI()) {
-          ban.className = "kbli-filter-banner kbli-filter-banner-special";
-          ban.innerHTML = `<i class="bi bi-diagram-3-fill me-1"></i><strong>Alur Khusus Sektor Enabling (${activeCode} — Terverifikasi Web OJK):</strong> Tetap melewati <strong>DNSH</strong> dan <strong>tanpa RMT/Transisi</strong> (UMKM: <em>1 SDT → 2 DNSH → 6 Aspek Sosial → 7 Hasil</em>; Non-UMKM: <em>1 TSC Hijau → 2 DNSH → 11 Aspek Sosial → 12 Hasil</em>).`;
-          ban.style.display = 'block';
-        } else if (state.sektor === "Rumah Tangga") {
-          ban.className = "kbli-filter-banner kbli-filter-banner-tkbi";
-          ban.innerHTML = `<i class="bi bi-check-circle-fill me-1"></i><strong>Sektor Rumah Tangga (${activeCode || 'SLIK'}):</strong> Nasabah mengisi <strong>Data Emisi + Survei TKBI</strong>.`;
-          ban.style.display = 'block';
-        } else {
-          ban.className = "kbli-filter-banner kbli-filter-banner-tkbi";
-          ban.innerHTML = `<i class="bi bi-check-circle-fill me-1"></i><strong>Aktivitas TKBI v.3 (${state.sektor}):</strong> Nasabah mengisi <strong>Data Emisi + Survei TKBI</strong>.`;
-          ban.style.display = 'block';
-        }
+        ban.className = "kbli-filter-banner kbli-filter-banner-tkbi";
+        ban.innerHTML = `<i class="bi bi-check-circle-fill me-1"></i>Nasabah mengisi <strong>Data Emisi dan TKBI</strong>.`;
+        ban.style.display = 'block';
       }
 
       perbaruiOpsiTujuanLingkungan();
@@ -2246,46 +2243,118 @@ function toggleRencanaTransisiRadio(val) {
       selEO.value = state.tujuanLingkungan;
     }
 
+    function isKodePrioritasNonUMKM() {
+      let k = getActiveKBLICodeKey();
+      return !!(k && typeof TSC_PRIORITAS_KBLI !== 'undefined' && TSC_PRIORITAS_KBLI[k]);
+    }
+
+    function setStatusLoadingKriteria_(isLoading) {
+      let el = document.getElementById('statusLoadingKriteria');
+      if (el) el.style.display = isLoading ? 'block' : 'none';
+    }
+
+    function resetCacheNonUMKM_() {
+      state.nonUmkmFetchSeq = (state.nonUmkmFetchSeq || 0) + 1;
+      if (state.nonUmkmAbortController) {
+        try { state.nonUmkmAbortController.abort(); } catch (e) {}
+        state.nonUmkmAbortController = null;
+      }
+      state.nonUmkmDataSheet = null;
+      state.nonUmkmFetchPromise = null;
+      state.nonUmkmLastLoadedKey = "";
+      setStatusLoadingKriteria_(false);
+    }
+
     function onEOChanged() {
       state.tujuanLingkungan = document.getElementById('selectEO').value;
-      if (state.skala === 'Non UMKM') {
+      resetCacheNonUMKM_();
+      if (state.skala === 'Non UMKM' && !isKPRKonsumtif()) {
         ambilKriteriaNonUMKMFrontend();
       }
     }
 
     function ambilKriteriaNonUMKMFrontend() {
-      if (state.skala === 'Non UMKM' && state.kodeKBLI) {
-        if (APPS_SCRIPT_URL && !APPS_SCRIPT_URL.includes("AKfycb...")) {
-          fetch(APPS_SCRIPT_URL + "?action=ambilKriteriaNonUMKM&kodeKBLI=" + encodeURIComponent(state.kodeKBLI) + "&eo=" + encodeURIComponent(state.tujuanLingkungan))
-            .then(res => res.json())
-            .then(json => {
-              if (json && json.status === "success" && json.data) {
-                state.nonUmkmDataSheet = json.data;
-                let codeKey = getActiveKBLICodeKey();
-                let isPrioritas = (codeKey && typeof TSC_PRIORITAS_KBLI !== 'undefined' && TSC_PRIORITAS_KBLI[codeKey]);
-                if (!isPrioritas && json.data.eoSupport && json.data.eoSupport.length > 0) {
-                  let selEO = document.getElementById('selectEO');
-                  const masterEO = [
-                    { id: "EO1", label: "EO1: Mitigasi Perubahan Iklim" },
-                    { id: "EO2", label: "EO2: Adaptasi Perubahan Iklim" },
-                    { id: "EO3", label: "EO3: Perlindungan Ekosistem dan Keanekaragaman Hayati" },
-                    { id: "EO4", label: "EO4: Ketahanan Sumber Daya dan Transisi menuju Ekonomi Sirkular" }
-                  ];
-                  selEO.innerHTML = "";
-                  json.data.eoSupport.forEach(eoId => {
-                    let found = masterEO.find(m => m.id === eoId);
-                    if (found) selEO.innerHTML += `<option value="${found.id}">${found.label}</option>`;
-                  });
-                  if (!json.data.eoSupport.includes(state.tujuanLingkungan)) {
-                    state.tujuanLingkungan = json.data.eoSupport[0];
-                  }
-                  selEO.value = state.tujuanLingkungan;
-                }
-              }
-            })
-            .catch(err => console.log("Info API Kriteria Non UMKM:", err));
-        }
+      if (state.skala !== 'Non UMKM' || !state.kodeKBLI || !state.masukMappingTKBI || isKPRKonsumtif()) {
+        return Promise.resolve(null);
       }
+      if (isKodePrioritasNonUMKM()) {
+        return Promise.resolve(null);
+      }
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("AKfycb...")) {
+        return Promise.resolve(null);
+      }
+
+      if (state.nonUmkmAbortController) {
+        try { state.nonUmkmAbortController.abort(); } catch (e) {}
+        state.nonUmkmAbortController = null;
+      }
+
+      const reqSeq = ++state.nonUmkmFetchSeq;
+      const reqKode = state.kodeKBLI;
+      const reqEO = state.tujuanLingkungan;
+      const controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      state.nonUmkmAbortController = controller;
+      const timerId = controller ? setTimeout(() => { try { controller.abort(); } catch (e) {} }, 10000) : null;
+
+      setStatusLoadingKriteria_(true);
+      const queryKode = (state.kodeKBLIInduk && !/\b\d{5}\b/.test(reqKode))
+        ? (state.kodeKBLIInduk + "-" + reqKode)
+        : reqKode;
+      const url = APPS_SCRIPT_URL + "?action=ambilKriteriaNonUMKM&kodeKBLI=" + encodeURIComponent(queryKode) + "&eo=" + encodeURIComponent(reqEO);
+
+      const fetchOpts = controller ? { signal: controller.signal } : {};
+      const promise = fetch(url, fetchOpts)
+        .then(res => res.json())
+        .then(json => {
+          if (reqSeq !== state.nonUmkmFetchSeq) return null;
+          if (json && json.status === "success" && json.data) {
+            state.nonUmkmDataSheet = json.data;
+            if (!isKodePrioritasNonUMKM() && json.data.eoSupport && json.data.eoSupport.length > 0) {
+              let selEO = document.getElementById('selectEO');
+              const masterEO = [
+                { id: "EO1", label: "EO1: Mitigasi Perubahan Iklim" },
+                { id: "EO2", label: "EO2: Adaptasi Perubahan Iklim" },
+                { id: "EO3", label: "EO3: Perlindungan Ekosistem dan Keanekaragaman Hayati" },
+                { id: "EO4", label: "EO4: Ketahanan Sumber Daya dan Transisi menuju Ekonomi Sirkular" }
+              ];
+              if (selEO) {
+                selEO.innerHTML = "";
+                json.data.eoSupport.forEach(eoId => {
+                  let found = masterEO.find(m => m.id === eoId);
+                  if (found) selEO.innerHTML += `<option value="${found.id}">${found.label}</option>`;
+                });
+              }
+              if (!json.data.eoSupport.includes(state.tujuanLingkungan)) {
+                state.tujuanLingkungan = (json.data.eoAct && json.data.eoSupport.includes(json.data.eoAct))
+                  ? json.data.eoAct
+                  : json.data.eoSupport[0];
+              }
+              if (selEO) selEO.value = state.tujuanLingkungan;
+            }
+            state.nonUmkmLastLoadedKey = reqKode + "__" + state.tujuanLingkungan;
+            return json.data;
+          }
+          state.nonUmkmLastLoadedKey = reqKode + "__" + reqEO;
+          return null;
+        })
+        .catch(err => {
+          if (reqSeq !== state.nonUmkmFetchSeq) return null;
+          if (!err || err.name !== 'AbortError') {
+            console.log("Info pemuatan kriteria:", err);
+          }
+          return null;
+        })
+        .finally(() => {
+          if (timerId) clearTimeout(timerId);
+          if (reqSeq === state.nonUmkmFetchSeq) {
+            state.nonUmkmAbortController = null;
+            state.nonUmkmFetchPromise = null;
+            setStatusLoadingKriteria_(false);
+          }
+        });
+
+      state.nonUmkmFetchPromise = promise;
+      return promise;
     }
 
     function formatTanggalIndonesia(tglString) {
@@ -2572,7 +2641,31 @@ function toggleRencanaTransisiRadio(val) {
       }
     }
 
-    function mulaiKuesionerSurvei() {
+    async function mulaiKuesionerSurvei() {
+      const btnStart = document.getElementById('btnMulaiSurveiTKBI');
+      const prevBtnHtml = btnStart ? btnStart.innerHTML : "";
+      if (state.skala === 'Non UMKM' && !isKPRKonsumtif() && !isKodePrioritasNonUMKM() && state.masukMappingTKBI) {
+        const expectedKey = state.kodeKBLI + "__" + state.tujuanLingkungan;
+        let waitPromise = state.nonUmkmFetchPromise;
+        if (!waitPromise && !state.nonUmkmDataSheet && state.nonUmkmLastLoadedKey !== expectedKey) {
+          waitPromise = ambilKriteriaNonUMKMFrontend();
+        }
+        if (waitPromise) {
+          if (btnStart) {
+            btnStart.disabled = true;
+            btnStart.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Memuat kriteria...';
+          }
+          try {
+            await waitPromise;
+          } finally {
+            if (btnStart) {
+              btnStart.disabled = false;
+              btnStart.innerHTML = prevBtnHtml;
+            }
+          }
+        }
+      }
+
       const eoMap = {
         "EO1": "Mitigasi Perubahan Iklim",
         "EO2": "Adaptasi Perubahan Iklim",
@@ -3619,9 +3712,9 @@ function toggleRencanaTransisiRadio(val) {
 
       if (state.jalurTSC !== "GAGAL_TSC" && isKPRKonsumtif()) {
         let kRt = getActiveKBLICodeKey();
-        listHtml += `<div class="p-2 px-3 mt-2 rounded bg-light border small text-secondary"><i class="bi bi-info-circle text-primary me-1"></i><strong>Jalur Khusus Rumah Tangga Properti (${kRt === '112' ? '00112/112' : kRt}):</strong> Uji tuntas DNSH, RMT, dan Aspek Sosial dilewati mengikuti template KPR 00112 / Lampiran 8 Buku TKBI v.3 (catatan: belum tersedia di Web Simulator OJK v.2).</div>`;
+        listHtml += `<div class="p-2 px-3 mt-2 rounded bg-light border small text-secondary"><i class="bi bi-info-circle text-primary me-1"></i>Penilaian langsung mengacu pada kriteria teknis properti (tanpa DNSH, RMT, dan Aspek Sosial).</div>`;
       } else if (state.jalurTSC !== "GAGAL_TSC" && isEnablingKBLI()) {
-        listHtml += `<div class="p-2 px-3 mt-2 rounded bg-light border small text-secondary"><i class="bi bi-info-circle text-primary me-1"></i><strong>Jalur Khusus Sektor Enabling (${getActiveKBLICodeKey()} — Terverifikasi Web OJK):</strong> Tetap melalui evaluasi DNSH dan tanpa tahapan RMT/Transisi.</div>`;
+        listHtml += `<div class="p-2 px-3 mt-2 rounded bg-light border small text-secondary"><i class="bi bi-info-circle text-primary me-1"></i>Aktivitas ini melalui evaluasi DNSH tanpa tahapan RMT/Transisi.</div>`;
       }
 
       if (state.jalurTSC !== "GAGAL_TSC" && !isKPRKonsumtif()) {
@@ -4521,7 +4614,7 @@ function toggleRencanaTransisiRadio(val) {
         return;
       }
       if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("AKfycb...")) {
-        alert("URL Apps Script belum dikonfigurasi.");
+        alert("Layanan unggah dokumen belum tersedia saat ini.");
         return;
       }
       if (btn) btn.disabled = true;
@@ -4548,7 +4641,7 @@ function toggleRencanaTransisiRadio(val) {
       }
       if (statusEl) {
         statusEl.innerHTML = gagal === 0
-          ? `<span class="text-success fw-semibold"><i class="bi bi-check-circle-fill me-1"></i>${berhasil} file berhasil dikirim ke Google Apps Script. Cek folder Drive &amp; tab <code>Upload_Dokumen_Log</code> untuk memastikan tautan file tercatat.</span>`
+          ? `<span class="text-success fw-semibold"><i class="bi bi-check-circle-fill me-1"></i>${berhasil} file berhasil dikirim.</span>`
           : `<span class="text-warning fw-semibold">${berhasil} file terkirim, ${gagal} file gagal dibaca/dikirim.</span>`;
       }
     }
@@ -4561,7 +4654,7 @@ function toggleRencanaTransisiRadio(val) {
         return;
       }
       if (btn) btn.disabled = true;
-      if (statusEl) statusEl.innerHTML = `<span class="text-primary"><i class="bi bi-hourglass-split me-1"></i>Membuat &amp; mengirim PDF laporan ke Google Drive...</span>`;
+      if (statusEl) statusEl.innerHTML = `<span class="text-primary"><i class="bi bi-hourglass-split me-1"></i>Membuat &amp; mengirim PDF laporan...</span>`;
 
       let overlayPDF = document.getElementById('pdfOverlayContainer');
       let prevDisplay = overlayPDF ? overlayPDF.style.display : "";
@@ -4599,7 +4692,7 @@ function toggleRencanaTransisiRadio(val) {
         await kirimSatuPayloadFile(fileName, "application/pdf", b64, ctx);
 
         if (statusEl) {
-          statusEl.innerHTML = `<span class="text-success fw-semibold"><i class="bi bi-check-circle-fill me-1"></i>PDF <strong>${fileName}</strong> (${(pdfBlob.size/1024).toFixed(1)} KB) berhasil dikirim ke Google Drive. Cek tab <code>Upload_Dokumen_Log</code> untuk tautannya.</span>`;
+          statusEl.innerHTML = `<span class="text-success fw-semibold"><i class="bi bi-check-circle-fill me-1"></i>PDF <strong>${fileName}</strong> (${(pdfBlob.size/1024).toFixed(1)} KB) berhasil dikirim.</span>`;
         }
       } catch (err) {
         console.error("Gagal kirim PDF otomatis:", err);
