@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="style.css">
   <script src="data-kbli.js?v=20261218-8"></script>
   <script src="data-master-kbli2025.js?v=20261218-8"></script>
-  <script src="data-tsc.js?v=20261218-8"></script>
+  <script src="data-tsc.js?v=20261220-11"></script>
   <style>
     .input-wajib-error {
       border: 2px solid #dc2626 !important;
@@ -1943,12 +1943,15 @@ function toggleRencanaTransisiRadio(val) {
           } else if (item.level < 4) {
             curParent5 = "";
           }
-          if (q && item.text.toLowerCase().indexOf(q) === -1) return;
+          let matchText = (!q || item.text.toLowerCase().indexOf(q) !== -1);
+          let matchParentCode = (q && item.level === 5 && curParent5 && curParent5.indexOf(q) !== -1);
+          if (!matchText && !matchParentCode) return;
           matchCountInSektor++;
           totalTreeShown++;
           let pAttr = (item.level === 5 && curParent5) ? ` data-parent-kbli="${curParent5}"` : '';
           let arrow = (item.level < 5) ? '<span class="tree-node-arrow">▾</span> ' : '';
-          sektorHtml += `<div class="tree-node tree-lvl-${item.level}" data-kbli="${encodeURIComponent(item.text)}" data-sektor="${encodeURIComponent(sektorName)}"${pAttr} onclick="handleKBLIClick(this)">${arrow}${item.text}</div>`;
+          let parentHint = (q && item.level === 5 && curParent5) ? ` <span class="text-muted small">(${curParent5})</span>` : '';
+          sektorHtml += `<div class="tree-node tree-lvl-${item.level}" data-kbli="${encodeURIComponent(item.text)}" data-sektor="${encodeURIComponent(sektorName)}"${pAttr} onclick="handleKBLIClick(this)">${arrow}${item.text}${parentHint}</div>`;
         });
         if (matchCountInSektor > 0) {
           let badgeSektor = (sektorName === "Rumah Tangga")
@@ -2099,6 +2102,7 @@ function toggleRencanaTransisiRadio(val) {
       state.kodeKBLIInduk = mPInduk ? mPInduk[0] : "";
       state.masukMappingTKBI = true;
       state.jalurPengisian = "EMISI_DAN_TKBI";
+      state.tujuanLingkungan = "EO1";
 
       let sel = document.getElementById('selectSektor');
       let sektorFinal = sektorPilihan || (sel ? sel.value : "");
@@ -2246,6 +2250,14 @@ function toggleRencanaTransisiRadio(val) {
     function isKodePrioritasNonUMKM() {
       let k = getActiveKBLICodeKey();
       return !!(k && typeof TSC_PRIORITAS_KBLI !== 'undefined' && TSC_PRIORITAS_KBLI[k]);
+    }
+
+    function isTransisiOnlyTSC() {
+      if (state.skala !== "Non UMKM" || isKPRKonsumtif()) return false;
+      let dataTSC = dapatkanTSCNonUMKM(state.sektor, state.kodeKBLI, state.nonUmkmDataSheet, state.tujuanLingkungan, state.kodeKBLIInduk);
+      let hasHijau = !!(dataTSC && dataTSC.pertanyaanHijau && dataTSC.pertanyaanHijau.length > 0);
+      let hasTransisi = !!(dataTSC && dataTSC.pertanyaanTransisi && dataTSC.pertanyaanTransisi.length > 0);
+      return (!hasHijau && hasTransisi);
     }
 
     function setStatusLoadingKriteria_(isLoading) {
@@ -2632,7 +2644,8 @@ function toggleRencanaTransisiRadio(val) {
         if (panelEmisi) panelEmisi.style.display = 'none';
 
         document.getElementById('transfNamaCIF').innerText = `${state.namaInstitusi} (${state.cif})`;
-        document.getElementById('transfSektorKBLI').innerText = `${state.sektor} - ${state.kodeKBLI}`;
+        let labelKBLIStep4 = (state.kodeKBLIInduk && !/\b\d{5}\b/.test(state.kodeKBLI)) ? `${state.kodeKBLIInduk} - ${state.kodeKBLI}` : state.kodeKBLI;
+        document.getElementById('transfSektorKBLI').innerText = `${state.sektor} - ${labelKBLIStep4}`;
         document.getElementById('transfScope1').innerText = s1Teks;
         document.getElementById('transfScope2').innerText = s2Teks;
         document.getElementById('transfScope3').innerText = s3RingkasanTeks;
@@ -2691,9 +2704,10 @@ function toggleRencanaTransisiRadio(val) {
         document.getElementById(`rev${prefix}Definisi`).innerText = infoKBLI.deskripsi || state.deskripsiKBLI || "-";
       });
 
-      state.subStep = (isKPRKonsumtif()) ? "TSC_HIJAU" : ((state.skala === "UMKM") ? "SDT" : "TSC_HIJAU");
-      state.jalurTSC = "HIJAU";
-      state.pernahMasukTSCTransisi = false;
+      let hanyaTransisi = isTransisiOnlyTSC();
+      state.subStep = (isKPRKonsumtif()) ? "TSC_HIJAU" : ((state.skala === "UMKM") ? "SDT" : (hanyaTransisi ? "TSC_TRANSISI" : "TSC_HIJAU"));
+      state.jalurTSC = hanyaTransisi ? "TRANSISI" : "HIJAU";
+      state.pernahMasukTSCTransisi = hanyaTransisi;
       state.jalurRMT = "LOLOS_DNSH";
       state.jawaban = {};
       state.catatan = {};
@@ -2737,7 +2751,9 @@ function toggleRencanaTransisiRadio(val) {
           pills.push({ num: "7", label: "Hasil", color: colRes });
         }
       } else {
-        pills.push({ num: "1", label: "TSC\nHijau", color: "green" });
+        if (!isTransisiOnlyTSC()) {
+          pills.push({ num: "1", label: "TSC\nHijau", color: "green" });
+        }
 
         if (isTransisiPath) {
           if (["TSC_TRANSISI", "DNSH", "RMT_2a", "RMT_2b", "RMT_2c", "SOSIAL"].includes(state.subStep) || sedangDiHasil) {
@@ -3421,8 +3437,12 @@ function toggleRencanaTransisiRadio(val) {
       if (state.subStep === "SDT" || state.subStep === "TSC_HIJAU") {
         navigasiStep(4);
       } else if (state.subStep === "TSC_TRANSISI") {
-        state.subStep = "TSC_HIJAU";
-        renderSubStepForm();
+        if (isTransisiOnlyTSC()) {
+          navigasiStep(4);
+        } else {
+          state.subStep = "TSC_HIJAU";
+          renderSubStepForm();
+        }
       } else if (state.subStep === "DNSH") {
         if (state.skala === "UMKM") state.subStep = "SDT";
         else state.subStep = (state.jalurTSC === "TRANSISI") ? "TSC_TRANSISI" : "TSC_HIJAU";
@@ -3528,8 +3548,10 @@ function toggleRencanaTransisiRadio(val) {
         }
       } else {
         let dataTSC = dapatkanTSCNonUMKM(state.sektor, state.kodeKBLI, state.nonUmkmDataSheet, state.tujuanLingkungan, state.kodeKBLIInduk);
-        let catH = (state.catatan['cat_tsc_h'] || "").trim();
-        extractFromMekanisme(dataTSC.pertanyaanHijau, "tsc_h", "TSC Hijau", "Tujuan Lingkungan Utama - Hijau", catH);
+        if (!isTransisiOnlyTSC()) {
+          let catH = (state.catatan['cat_tsc_h'] || "").trim();
+          extractFromMekanisme(dataTSC.pertanyaanHijau, "tsc_h", "TSC Hijau", "Tujuan Lingkungan Utama - Hijau", catH);
+        }
 
         if (state.pernahMasukTSCTransisi || state.jalurTSC === "TRANSISI") {
           let catT = (state.catatan['cat_tsc_t'] || "").trim();
@@ -3681,18 +3703,20 @@ function toggleRencanaTransisiRadio(val) {
           </div>
         `;
       } else {
-        let hOk = cekLolosTSCHijau();
-        let badgeH = hOk ? '<span class="fw-bold text-success">Terpenuhi</span>' : '<span class="fw-bold text-danger">Tidak Terpenuhi</span>';
-        listHtml += `
-          <div class="result-group-header">
-            <span>- TSC Hijau</span>
-            ${badgeH}
-          </div>
-          <div class="result-sub-card ms-3">
-            <div class="result-sub-card-text">Tujuan Lingkungan Utama - Klasifikasi Hijau</div>
-            ${badgeH}
-          </div>
-        `;
+        if (!isTransisiOnlyTSC()) {
+          let hOk = cekLolosTSCHijau();
+          let badgeH = hOk ? '<span class="fw-bold text-success">Terpenuhi</span>' : '<span class="fw-bold text-danger">Tidak Terpenuhi</span>';
+          listHtml += `
+            <div class="result-group-header">
+              <span>- TSC Hijau</span>
+              ${badgeH}
+            </div>
+            <div class="result-sub-card ms-3">
+              <div class="result-sub-card-text">Tujuan Lingkungan Utama - Klasifikasi Hijau</div>
+              ${badgeH}
+            </div>
+          `;
+        }
 
         if (state.pernahMasukTSCTransisi || state.jalurTSC === "TRANSISI") {
           let tOk = cekLolosTSCTransisi();
@@ -4054,21 +4078,23 @@ function toggleRencanaTransisiRadio(val) {
         `;
       } else {
         let sdtData = dapatkanTSCNonUMKM(state.sektor, state.kodeKBLI, state.nonUmkmDataSheet, state.tujuanLingkungan, state.kodeKBLIInduk);
-        html += `
-          <div class="sdt-form-container">
-            <div class="sdt-card-title">Tujuan Lingkungan Utama - Klasifikasi Hijau</div>
-            <hr class="my-3" style="border-color:#e2e8f0;">
-            ${renderDetailMekanismeBlocksHTML(sdtData.pertanyaanHijau, "tsc_h")}
-            <div class="info-block-box">
-              <div class="info-block-label">Referensi</div>
-              <div class="info-block-desc">${sdtData.referensi || "-"}</div>
-              <div class="info-block-label">Keterangan</div>
-              <div class="info-block-desc">${sdtData.keterangan || "-"}</div>
-              <div class="info-block-label">Catatan</div>
-              <div class="text-secondary small fst-italic">${state.catatan['cat_tsc_h'] || "-"}</div>
+        if (!isTransisiOnlyTSC()) {
+          html += `
+            <div class="sdt-form-container">
+              <div class="sdt-card-title">Tujuan Lingkungan Utama - Klasifikasi Hijau</div>
+              <hr class="my-3" style="border-color:#e2e8f0;">
+              ${renderDetailMekanismeBlocksHTML(sdtData.pertanyaanHijau, "tsc_h")}
+              <div class="info-block-box">
+                <div class="info-block-label">Referensi</div>
+                <div class="info-block-desc">${sdtData.referensi || "-"}</div>
+                <div class="info-block-label">Keterangan</div>
+                <div class="info-block-desc">${sdtData.keterangan || "-"}</div>
+                <div class="info-block-label">Catatan</div>
+                <div class="text-secondary small fst-italic">${state.catatan['cat_tsc_h'] || "-"}</div>
+              </div>
             </div>
-          </div>
-        `;
+          `;
+        }
 
         if (state.pernahMasukTSCTransisi || state.jalurTSC === "TRANSISI") {
           html += `
