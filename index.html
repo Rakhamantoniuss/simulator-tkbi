@@ -128,6 +128,276 @@
       font-weight: 700;
       margin-bottom: 10px;
     }
+
+    /* === NOTIFIKASI & KONFIRMASI KUSTOM NUANSA ORANYE (BANK JAGO) === */
+    .jago-notif-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10050;
+      background: rgba(30, 18, 10, 0.45);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+    .jago-notif-backdrop.is-open {
+      display: flex;
+      opacity: 1;
+    }
+    .jago-notif-card {
+      position: relative;
+      background: #ffffff;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 460px;
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #fed7aa;
+      box-shadow: 0 24px 60px rgba(74, 37, 17, 0.24), 0 6px 20px rgba(245, 130, 32, 0.16);
+      transform: translateY(14px) scale(0.96);
+      opacity: 0;
+      animation: jagoNotifPop 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .jago-notif-card.is-wide {
+      max-width: 520px;
+    }
+    @keyframes jagoNotifPop {
+      to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+    }
+    .jago-notif-accent {
+      height: 6px;
+      width: 100%;
+      background: linear-gradient(90deg, #f58220 0%, #feae27 52%, #ea580c 100%);
+      flex-shrink: 0;
+    }
+    .jago-notif-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid #fed7aa;
+      background: #fff7ed;
+      color: #c2410c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .jago-notif-close:hover {
+      background: #ffedd5;
+      transform: scale(1.06);
+    }
+    .jago-notif-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 22px 52px 8px 24px;
+      flex-shrink: 0;
+    }
+    .jago-notif-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+      border: 1.5px solid #fdba74;
+      color: #ea580c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(245, 130, 32, 0.16);
+    }
+    .jago-notif-icon.is-info {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fcd34d;
+      color: #d97706;
+    }
+    .jago-notif-header-text {
+      flex: 1;
+      min-width: 0;
+    }
+    .jago-notif-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #ea580c;
+      margin-bottom: 2px;
+    }
+    .jago-notif-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #4a2511;
+      line-height: 1.3;
+      margin: 0;
+    }
+    .jago-notif-body {
+      padding: 8px 24px 18px 24px;
+      overflow-y: auto;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: #475569;
+    }
+    .jago-notif-body::-webkit-scrollbar {
+      width: 6px;
+    }
+    .jago-notif-body::-webkit-scrollbar-thumb {
+      background: #fdba74;
+      border-radius: 999px;
+    }
+    .jago-notif-msg {
+      margin: 0;
+      color: #334155;
+      white-space: pre-line;
+    }
+    .jago-notif-list {
+      list-style: none;
+      margin: 12px 0 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .jago-notif-list li {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-left: 3.5px solid #f58220;
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #7c2d12;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.4;
+    }
+    .jago-notif-list li .jago-notif-dot {
+      color: #ea580c;
+      font-size: 0.9rem;
+      line-height: 1.35;
+      flex-shrink: 0;
+    }
+    .jago-notif-list.is-numbered {
+      counter-reset: jago-step;
+    }
+    .jago-notif-list.is-numbered li {
+      font-weight: 500;
+      color: #334155;
+      background: #fffaf5;
+    }
+    .jago-notif-list.is-numbered li::before {
+      counter-increment: jago-step;
+      content: counter(jago-step);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f58220 0%, #ea580c 100%);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .jago-notif-note {
+      margin-top: 12px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      font-size: 0.81rem;
+      color: #78350f;
+      line-height: 1.5;
+    }
+    .jago-notif-note-title {
+      font-weight: 700;
+      color: #b45309;
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .jago-notif-note ul {
+      margin: 0;
+      padding-left: 16px;
+    }
+    .jago-notif-note li + li {
+      margin-top: 2px;
+    }
+    .jago-notif-footer {
+      padding: 14px 24px 20px 24px;
+      background: #fffaf5;
+      border-top: 1px solid #ffedd5;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .jago-notif-btn-primary {
+      background: linear-gradient(135deg, #f58220 0%, #ea580c 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 26px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.28);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+    }
+    .jago-notif-btn-primary:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.34);
+    }
+    .jago-notif-btn-primary:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 0.22rem rgba(245, 130, 32, 0.42), 0 6px 16px rgba(234, 88, 12, 0.28);
+    }
+    .jago-notif-btn-secondary {
+      background: #ffffff;
+      color: #7c2d12;
+      border: 1.5px solid #fdba74;
+      border-radius: 999px;
+      padding: 8px 22px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+    .jago-notif-btn-secondary:hover {
+      background: #fff7ed;
+      border-color: #f58220;
+    }
+    .jago-notif-btn-secondary:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 0.2rem rgba(245, 130, 32, 0.3);
+    }
+    @media (max-width: 480px) {
+      .jago-notif-header { padding: 18px 46px 8px 18px; }
+      .jago-notif-body { padding: 8px 18px 14px 18px; }
+      .jago-notif-footer { padding: 12px 18px 18px 18px; flex-direction: column-reverse; }
+      .jago-notif-btn-primary, .jago-notif-btn-secondary { width: 100%; }
+    }
   </style>
 </head>
 <body>
@@ -956,6 +1226,33 @@
     </div>
   </div>
 
+  <!-- POP-UP MODAL 3: NOTIFIKASI & KONFIRMASI KUSTOM NUANSA ORANYE -->
+  <div id="jagoNotifBackdrop" class="jago-notif-backdrop" role="dialog" aria-modal="true" aria-labelledby="jagoNotifTitle" onclick="handleBackdropJagoNotif(event)">
+    <div id="jagoNotifCard" class="jago-notif-card">
+      <div class="jago-notif-accent"></div>
+      <button type="button" class="jago-notif-close" aria-label="Tutup" onclick="tutupJagoNotif(false)">&times;</button>
+      <div class="jago-notif-header">
+        <div id="jagoNotifIcon" class="jago-notif-icon"><i class="bi bi-exclamation-triangle-fill"></i></div>
+        <div class="jago-notif-header-text">
+          <div id="jagoNotifEyebrow" class="jago-notif-eyebrow">Perhatian</div>
+          <h5 id="jagoNotifTitle" class="jago-notif-title">Notifikasi</h5>
+        </div>
+      </div>
+      <div class="jago-notif-body">
+        <p id="jagoNotifMsg" class="jago-notif-msg"></p>
+        <ul id="jagoNotifList" class="jago-notif-list" style="display:none;"></ul>
+        <div id="jagoNotifNote" class="jago-notif-note" style="display:none;">
+          <div class="jago-notif-note-title"><i class="bi bi-lightbulb-fill"></i><span>Catatan</span></div>
+          <ul id="jagoNotifNoteList"></ul>
+        </div>
+      </div>
+      <div class="jago-notif-footer">
+        <button type="button" id="jagoNotifBtnCancel" class="jago-notif-btn-secondary" style="display:none;" onclick="tutupJagoNotif(false)">Batal</button>
+        <button type="button" id="jagoNotifBtnOk" class="jago-notif-btn-primary" onclick="tutupJagoNotif(true)">Mengerti</button>
+      </div>
+    </div>
+  </div>
+
   <!-- OVERLAY PRATINJAU & EKSPOR DOKUMEN PDF -->
   <div id="pdfOverlayContainer">
     <div id="pdfFloatingToolbar" class="d-flex justify-content-between align-items-center bg-white px-4 py-3 mb-3 mx-auto rounded shadow" style="width:794px;">
@@ -1256,6 +1553,149 @@
       return BANK_RMT[rmtKey];
     }
 
+    // =========================================================================
+    // NOTIFIKASI & KONFIRMASI KUSTOM (NUANSA ORANYE BANK JAGO)
+    // =========================================================================
+    let jagoNotifState = { onConfirm: null, onClose: null };
+
+    function escapeHtmlNotif_(str) {
+      return (str || "").toString()
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function tampilkanNotifikasi(opts) {
+      const cfg = (typeof opts === "string") ? { pesan: opts } : (opts || {});
+      const backdrop = document.getElementById('jagoNotifBackdrop');
+      const card = document.getElementById('jagoNotifCard');
+      const iconWrap = document.getElementById('jagoNotifIcon');
+      const eyebrow = document.getElementById('jagoNotifEyebrow');
+      const titleEl = document.getElementById('jagoNotifTitle');
+      const msgEl = document.getElementById('jagoNotifMsg');
+      const listEl = document.getElementById('jagoNotifList');
+      const noteWrap = document.getElementById('jagoNotifNote');
+      const noteListEl = document.getElementById('jagoNotifNoteList');
+      const btnCancel = document.getElementById('jagoNotifBtnCancel');
+      const btnOk = document.getElementById('jagoNotifBtnOk');
+
+      if (!backdrop || !card) return;
+
+      const tipe = cfg.tipe || "warning";
+      let iconCls = "bi-exclamation-triangle-fill";
+      let eyebrowTxt = cfg.label || "Perhatian";
+      let isInfoStyle = false;
+      if (tipe === "info") {
+        iconCls = cfg.ikon || "bi-info-circle-fill";
+        eyebrowTxt = cfg.label || "Informasi";
+        isInfoStyle = true;
+      } else if (tipe === "file") {
+        iconCls = cfg.ikon || "bi-file-earmark-exclamation-fill";
+        eyebrowTxt = cfg.label || "Unggah Dokumen";
+      } else if (tipe === "confirm") {
+        iconCls = cfg.ikon || "bi-question-lg";
+        eyebrowTxt = cfg.label || "Konfirmasi";
+      } else if (tipe === "translate") {
+        iconCls = cfg.ikon || "bi-translate";
+        eyebrowTxt = cfg.label || "Bahasa";
+        isInfoStyle = true;
+      }
+
+      iconWrap.className = isInfoStyle ? "jago-notif-icon is-info" : "jago-notif-icon";
+      iconWrap.innerHTML = `<i class="bi ${iconCls}"></i>`;
+      eyebrow.innerText = eyebrowTxt;
+      titleEl.innerText = cfg.judul || (tipe === "confirm" ? "Konfirmasi Tindakan" : "Periksa Kembali");
+
+      const pesan = (cfg.pesan || "").toString().trim();
+      if (pesan) {
+        msgEl.innerText = pesan;
+        msgEl.style.display = "block";
+      } else {
+        msgEl.innerText = "";
+        msgEl.style.display = "none";
+      }
+
+      const daftar = Array.isArray(cfg.daftar) ? cfg.daftar.filter(Boolean) : [];
+      if (daftar.length > 0) {
+        const numbered = !!cfg.bernomor;
+        listEl.className = numbered ? "jago-notif-list is-numbered" : "jago-notif-list";
+        listEl.innerHTML = daftar.map(item => {
+          const cleanText = escapeHtmlNotif_(item.toString().replace(/^\s*[•\-]\s*/, '').trim());
+          return numbered
+            ? `<li><span>${cleanText}</span></li>`
+            : `<li><i class="bi bi-dot jago-notif-dot"></i><span>${cleanText}</span></li>`;
+        }).join('');
+        listEl.style.display = "flex";
+      } else {
+        listEl.innerHTML = "";
+        listEl.style.display = "none";
+      }
+
+      const catatanArr = Array.isArray(cfg.catatan) ? cfg.catatan.filter(Boolean) : (cfg.catatan ? [cfg.catatan] : []);
+      if (catatanArr.length > 0) {
+        noteListEl.innerHTML = catatanArr.map(c => `<li>${escapeHtmlNotif_(c)}</li>`).join('');
+        noteWrap.style.display = "block";
+      } else {
+        noteListEl.innerHTML = "";
+        noteWrap.style.display = "none";
+      }
+
+      card.className = (daftar.length >= 3 || cfg.lebar) ? "jago-notif-card is-wide" : "jago-notif-card";
+      // Restart pop animation cleanly on consecutive notifications
+      card.style.animation = "none";
+      void card.offsetWidth;
+      card.style.animation = "";
+
+      if (tipe === "confirm") {
+        btnCancel.style.display = "inline-block";
+        btnCancel.innerText = cfg.teksBatal || "Batal";
+        btnOk.innerText = cfg.teksYa || "Ya, Lanjutkan";
+      } else {
+        btnCancel.style.display = "none";
+        btnOk.innerText = cfg.tombolTeks || "Mengerti";
+      }
+
+      jagoNotifState.onConfirm = (typeof cfg.onConfirm === "function") ? cfg.onConfirm : null;
+      jagoNotifState.onClose = (typeof cfg.onClose === "function") ? cfg.onClose : null;
+
+      backdrop.classList.add('is-open');
+      setTimeout(() => { try { btnOk.focus(); } catch (e) {} }, 40);
+    }
+
+    function tampilkanKonfirmasi(opts) {
+      const cfg = (typeof opts === "string") ? { pesan: opts } : (opts || {});
+      tampilkanNotifikasi(Object.assign({}, cfg, { tipe: "confirm" }));
+    }
+
+    function tutupJagoNotif(dikonfirmasi) {
+      const backdrop = document.getElementById('jagoNotifBackdrop');
+      if (backdrop) backdrop.classList.remove('is-open');
+      const cbConfirm = jagoNotifState.onConfirm;
+      const cbClose = jagoNotifState.onClose;
+      jagoNotifState.onConfirm = null;
+      jagoNotifState.onClose = null;
+      if (dikonfirmasi && cbConfirm) cbConfirm();
+      else if (cbClose) cbClose();
+    }
+
+    function handleBackdropJagoNotif(e) {
+      const backdrop = document.getElementById('jagoNotifBackdrop');
+      if (e && backdrop && e.target === backdrop) {
+        tutupJagoNotif(false);
+      }
+    }
+
+    document.addEventListener('keydown', function(e) {
+      const backdrop = document.getElementById('jagoNotifBackdrop');
+      if (!backdrop || !backdrop.classList.contains('is-open')) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        tutupJagoNotif(false);
+      }
+    });
+
     window.addEventListener('DOMContentLoaded', function() {
       const inpTgl = document.getElementById('inputTanggal');
       if (inpTgl) inpTgl.valueAsDate = new Date();
@@ -1265,6 +1705,12 @@
       }
       toggleRencanaTransisiRadio('Tidak');
       toggleLembagaVerifikasiRadio('Tidak');
+      ['inputNamaInstitusi', 'inputCIF', 'inputPIC', 'inputKaryawan'].forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', function() { hapusHighlightMerah(el); });
+      });
+      const elSelSektor = document.getElementById('selectSektor');
+      if (elSelSektor) elSelSektor.addEventListener('change', function() { hapusHighlightMerah(elSelSektor); });
     });
 
     const DAFTAR_9_SEKTOR_TKBI = [
@@ -1729,6 +2175,7 @@ function toggleRencanaTransisiRadio(val) {
       if (typeof resetCacheNonUMKM_ === 'function') resetCacheNonUMKM_();
       else { state.nonUmkmDataSheet = null; state.nonUmkmFetchPromise = null; state.nonUmkmLastLoadedKey = ""; }
 
+      ['inputNamaInstitusi', 'inputCIF', 'inputPIC', 'inputKaryawan', 'selectSektor', 'boxKBLIDisplay'].forEach(id => hapusHighlightMerah(document.getElementById(id)));
       let inpNama = document.getElementById('inputNamaInstitusi'); if (inpNama) inpNama.value = "";
       let inpCIF = document.getElementById('inputCIF'); if (inpCIF) inpCIF.value = "";
       let inpPIC = document.getElementById('inputPIC'); if (inpPIC) inpPIC.value = "";
@@ -1819,10 +2266,16 @@ function toggleRencanaTransisiRadio(val) {
     }
 
     function resetKeMenuAwal() {
-      if (confirm("Kembali ke menu pemilihan skala usaha? Seluruh data simulasi akan dikosongkan.")) {
-        bersihkanSemuaDataFormulir();
-        navigasiStep(0);
-      }
+      tampilkanKonfirmasi({
+        judul: "Kembali ke Menu Awal?",
+        pesan: "Seluruh data simulasi yang telah diisi akan dikosongkan.",
+        teksBatal: "Batal",
+        teksYa: "Ya, Kembali",
+        onConfirm: function() {
+          bersihkanSemuaDataFormulir();
+          navigasiStep(0);
+        }
+      });
     }
 
     function pilihSkala(kat) {
@@ -2023,6 +2476,8 @@ function toggleRencanaTransisiRadio(val) {
         ban.style.display = 'block';
       }
 
+      hapusHighlightMerah(document.getElementById('boxKBLIDisplay'));
+      hapusHighlightMerah(document.getElementById('selectSektor'));
       document.getElementById('labelKBLITerpilih').innerText = labelTeks;
       document.getElementById('labelKBLITerpilih').className = "text-dark fw-bold";
       document.getElementById('inputDeskripsiKBLI').value = state.deskripsiKBLI;
@@ -2137,6 +2592,8 @@ function toggleRencanaTransisiRadio(val) {
       state.namaKBLI = infoKBLI.sub || teks.replace(/^\d{3,5}\s*[-–:]\s*/, '').trim();
       state.deskripsiKBLI = infoKBLI.deskripsi;
 
+      hapusHighlightMerah(document.getElementById('boxKBLIDisplay'));
+      hapusHighlightMerah(document.getElementById('selectSektor'));
       document.getElementById('labelKBLITerpilih').innerText = teks;
       document.getElementById('labelKBLITerpilih').className = "text-dark fw-bold";
       document.getElementById('inputDeskripsiKBLI').value = state.deskripsiKBLI;
@@ -2412,7 +2869,19 @@ function toggleRencanaTransisiRadio(val) {
     }
 
     function bukaPetunjuk() {
-      alert("Petunjuk Pengisian:\n1. Jawab setiap pertanyaan kriteria dengan mencentang kotak di sebelah kanan.\n2. Perhatikan kata sambung 'dan' atau 'atau' di antara setiap butir maupun blok kriteria.\n3. Bilah status di bawah kartu menunjukkan secara otomatis apakah tahapan telah Terpenuhi atau Tidak Terpenuhi.");
+      tampilkanNotifikasi({
+        tipe: "info",
+        label: "Panduan",
+        judul: "Petunjuk Pengisian",
+        pesan: "Ikuti langkah berikut saat mengisi kuesioner:",
+        bernomor: true,
+        daftar: [
+          "Jawab setiap pertanyaan kriteria dengan mencentang kotak di sebelah kanan.",
+          "Perhatikan kata sambung 'dan' atau 'atau' di antara setiap butir maupun blok kriteria.",
+          "Bilah status di bawah kartu menunjukkan secara otomatis apakah tahapan telah Terpenuhi atau Tidak Terpenuhi."
+        ],
+        tombolTeks: "Mengerti"
+      });
     }
 
     // =========================================================================
@@ -2437,12 +2906,50 @@ function toggleRencanaTransisiRadio(val) {
         }
       }
 
-      if (!nama) { alert("Nama Perusahaan / Institusi wajib diisi!"); return; }
-      if (!cif) { alert("Nomor CIF wajib diisi!"); return; }
-      if (!pic) { alert("Nama PIC & Jabatan wajib diisi!"); return; }
-      if (!state.kodeKBLI) { alert("Pilih aktivitas KBLI terlebih dahulu!"); return; }
-      if (!sektor) { alert("Pilih Sektor KBLI terlebih dahulu!"); return; }
-      if (isNaN(karyawan) || karyawan < 1) { alert("Jumlah Karyawan Tetap wajib diisi angka positif!"); return; }
+      const fieldKurang = [];
+      let elFokusPertama = null;
+      const cekWajib = function(kondisi, elId, label) {
+        const el = document.getElementById(elId);
+        if (el) hapusHighlightMerah(el);
+        if (kondisi) {
+          if (el) beriHighlightMerah(el);
+          fieldKurang.push(label);
+          if (!elFokusPertama && el) elFokusPertama = el;
+        }
+      };
+
+      cekWajib(!nama, 'inputNamaInstitusi', 'Nama Perusahaan / Institusi wajib diisi');
+      cekWajib(!cif, 'inputCIF', 'Nomor CIF wajib diisi');
+      cekWajib(!pic, 'inputPIC', 'Nama PIC & Jabatan wajib diisi');
+      cekWajib(!sektor, 'selectSektor', 'Pilih Sektor Usaha (KBLI) terlebih dahulu');
+      cekWajib(!state.kodeKBLI, 'boxKBLIDisplay', 'Pilih aktivitas KBLI terlebih dahulu');
+      cekWajib((isNaN(karyawan) || karyawan < 1), 'inputKaryawan', 'Jumlah Karyawan Tetap wajib diisi angka positif (minimal 1)');
+
+      if (fieldKurang.length > 0) {
+        if (elFokusPertama) elFokusPertama.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const focusTarget = elFokusPertama;
+        if (fieldKurang.length === 1) {
+          tampilkanNotifikasi({
+            tipe: "warning",
+            label: "Data Wajib",
+            judul: "Data Belum Lengkap",
+            pesan: fieldKurang[0] + ".",
+            tombolTeks: "Mengerti",
+            onClose: function() { if (focusTarget && typeof focusTarget.focus === 'function') focusTarget.focus(); }
+          });
+        } else {
+          tampilkanNotifikasi({
+            tipe: "warning",
+            label: "Data Wajib",
+            judul: "Mohon Lengkapi Informasi Berikut",
+            pesan: "Beberapa kolom wajib belum diisi:",
+            daftar: fieldKurang,
+            tombolTeks: "Saya Lengkapi",
+            onClose: function() { if (focusTarget && typeof focusTarget.focus === 'function') focusTarget.focus(); }
+          });
+        }
+        return;
+      }
 
       state.namaInstitusi = nama;
       state.cif = cif;
@@ -2524,15 +3031,24 @@ function toggleRencanaTransisiRadio(val) {
       if (pesanErrorValidasi.length > 0) {
         if (elemenErrorPertama) {
           elemenErrorPertama.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          if (typeof elemenErrorPertama.focus === 'function') elemenErrorPertama.focus();
         }
-        alert(
-          "Mohon lengkapi data emisi berikut sebelum melanjutkan:\n\n" +
-          pesanErrorValidasi.join("\n") +
-          "\n\nCatatan:\n" +
-          "- Pada Scope 1 & 2, kedua kotak pada masing-masing komponen wajib diisi (ketik angka 0 jika belum ada data / tidak menggunakan).\n" +
-          "- Pada Scope 3, wajib mencentang kotak pernyataan jika belum ada perjalanan dinas."
-        );
+        const focusEmisi = elemenErrorPertama;
+        tampilkanNotifikasi({
+          tipe: "warning",
+          label: "Data Wajib Emisi",
+          judul: "Lengkapi Data Emisi Terlebih Dahulu",
+          pesan: "Beberapa kolom berikut wajib diisi sebelum melanjutkan:",
+          daftar: pesanErrorValidasi,
+          catatan: [
+            "Pada Scope 1 & 2, kedua kotak pada masing-masing komponen wajib diisi (ketik angka 0 jika belum ada data / tidak menggunakan).",
+            "Pada Scope 3, wajib mencentang kotak pernyataan jika belum ada perjalanan dinas."
+          ],
+          lebar: true,
+          tombolTeks: "Saya Lengkapi",
+          onClose: function() {
+            if (focusEmisi && typeof focusEmisi.focus === 'function') focusEmisi.focus();
+          }
+        });
         return;
       }
 
@@ -4617,17 +5133,31 @@ function toggleRencanaTransisiRadio(val) {
       let queue = uploadQueues[ctx];
       let statusEl = document.getElementById('uploadStatus_' + ctx);
 
+      let batasTerpenuhi = false;
+      const fileKebesaran = [];
       for (let i = 0; i < files.length; i++) {
         let f = files[i];
         if (queue.length >= MAX_UPLOAD_FILES) {
-          alert(`Maksimal ${MAX_UPLOAD_FILES} file yang dapat diunggah sekaligus.`);
+          batasTerpenuhi = true;
           break;
         }
         if (f.size > MAX_UPLOAD_SIZE_BYTES) {
-          alert(`File "${f.name}" melebihi batas 10 MB dan dilewati.`);
+          fileKebesaran.push(`${f.name} (${(f.size / (1024 * 1024)).toFixed(1)} MB)`);
           continue;
         }
         queue.push(f);
+      }
+      if (batasTerpenuhi || fileKebesaran.length > 0) {
+        const daftarPesan = [];
+        if (batasTerpenuhi) daftarPesan.push(`Maksimal ${MAX_UPLOAD_FILES} file yang dapat diunggah sekaligus.`);
+        fileKebesaran.forEach(nm => daftarPesan.push(`File "${nm}" melebihi batas 10 MB dan dilewati.`));
+        tampilkanNotifikasi({
+          tipe: "file",
+          judul: "Sebagian File Tidak Ditambahkan",
+          pesan: "Periksa ketentuan ukuran dan jumlah file berikut:",
+          daftar: daftarPesan,
+          tombolTeks: "Mengerti"
+        });
       }
       inputEl.value = "";
       if (statusEl) statusEl.innerHTML = "";
@@ -4693,11 +5223,21 @@ function toggleRencanaTransisiRadio(val) {
       let statusEl = document.getElementById('uploadStatus_' + ctx);
       let btn = document.getElementById('btnUpload_' + ctx);
       if (!q || q.length === 0) {
-        alert("Pilih minimal 1 file dokumen terlebih dahulu.");
+        tampilkanNotifikasi({
+          tipe: "file",
+          judul: "Belum Ada Dokumen Dipilih",
+          pesan: "Pilih minimal 1 file dokumen pendukung terlebih dahulu sebelum mengunggah.",
+          tombolTeks: "Mengerti"
+        });
         return;
       }
       if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("AKfycb...")) {
-        alert("Layanan unggah dokumen belum tersedia saat ini.");
+        tampilkanNotifikasi({
+          tipe: "warning",
+          judul: "Layanan Belum Tersedia",
+          pesan: "Layanan unggah dokumen belum tersedia saat ini. Silakan coba beberapa saat lagi.",
+          tombolTeks: "Mengerti"
+        });
         return;
       }
       if (btn) btn.disabled = true;
@@ -4733,7 +5273,12 @@ function toggleRencanaTransisiRadio(val) {
       let statusEl = document.getElementById('uploadStatus_' + ctx);
       let btn = document.getElementById('btnUploadPdfAuto_' + ctx);
       if (typeof html2pdf === 'undefined') {
-        alert("Pustaka PDF belum siap. Silakan gunakan tombol Unduh PDF lalu unggah manual.");
+        tampilkanNotifikasi({
+          tipe: "file",
+          judul: "Pustaka PDF Belum Siap",
+          pesan: "Silakan gunakan tombol Unduh PDF terlebih dahulu, lalu unggah file PDF tersebut secara manual.",
+          tombolTeks: "Mengerti"
+        });
         return;
       }
       if (btn) btn.disabled = true;
@@ -4912,7 +5457,12 @@ function toggleRencanaTransisiRadio(val) {
     function ubahBahasa(kodeBahasa) {
       var selectElem = document.querySelector(".goog-te-combo");
       if (!selectElem) {
-        alert("Layanan penerjemah sedang dimuat, silakan klik kembali dalam beberapa detik.");
+        tampilkanNotifikasi({
+          tipe: "translate",
+          judul: "Penerjemah Sedang Dimuat",
+          pesan: "Layanan penerjemah bahasa sedang disiapkan. Silakan klik kembali dalam beberapa detik.",
+          tombolTeks: "Mengerti"
+        });
         return;
       }
 
