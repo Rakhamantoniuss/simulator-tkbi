@@ -2214,7 +2214,10 @@
       }
     }
 
-    if (!selectedRes && dataSheet && dataSheet.pertanyaanHijau && dataSheet.pertanyaanHijau.length > 0) {
+    if (!selectedRes && dataSheet && (
+      (dataSheet.pertanyaanHijau && dataSheet.pertanyaanHijau.length > 0) ||
+      (dataSheet.pertanyaanTransisi && dataSheet.pertanyaanTransisi.length > 0)
+    )) {
       selectedRes = dataSheet;
     }
 
@@ -2227,8 +2230,8 @@
     return {
       judul: `Technical Screening Criteria: ${kbliTeks || sektor}`,
       subJudul: "Memenuhi kriteria teknis kontribusi substansial:",
-      referensi: "-",
-      keterangan: "-",
+      referensi: (dataSheet && dataSheet.referensi) ? formatReferensiOJK(dataSheet.referensi) : "-",
+      keterangan: (dataSheet && dataSheet.keterangan) ? dataSheet.keterangan : "-",
       pertanyaanHijau: [
         {
           text: "Memenuhi kriteria berikut:",
