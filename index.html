@@ -398,6 +398,21 @@
       .jago-notif-footer { padding: 12px 18px 18px 18px; flex-direction: column-reverse; }
       .jago-notif-btn-primary, .jago-notif-btn-secondary { width: 100%; }
     }
+
+    .step4-eo-box {
+      margin-top: 16px;
+      border: 1.5px solid #fdba74 !important;
+      background: #fffaf5 !important;
+      text-align: left;
+    }
+    .step4-eo-box .form-select {
+      background-color: #ffffff;
+      border-color: #fdba74;
+    }
+    .step4-eo-box .form-select:focus {
+      border-color: #f58220;
+      box-shadow: 0 0 0 0.2rem rgba(245, 130, 32, 0.22);
+    }
   </style>
 </head>
 <body>
@@ -553,24 +568,6 @@
             </select>
           </div>
 
-          <div class="col-12" id="wrapTujuanLingkungan">
-            <label class="form-label fw-bold">Pilih Tujuan Lingkungan Utama (TKBI) <span class="text-danger">*</span></label>
-            <select class="form-select" id="selectEO" onchange="onEOChanged()">
-              <option value="EO1">EO1: Mitigasi Perubahan Iklim</option>
-              <option value="EO2">EO2: Adaptasi Perubahan Iklim</option>
-              <option value="EO3">EO3: Perlindungan Ekosistem dan Keanekaragaman Hayati</option>
-              <option value="EO4">EO4: Ketahanan Sumber Daya dan Transisi menuju Ekonomi Sirkular</option>
-            </select>
-            <div id="statusLoadingKriteria" class="small text-secondary mt-1" style="display:none;">
-              <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>Memuat kriteria...
-            </div>
-          </div>
-          <div class="col-12" id="infoSkipEO" style="display:none;">
-            <div class="p-2 px-3 bg-light border rounded text-secondary small">
-              <i class="bi bi-skip-forward-fill text-warning me-1"></i>
-              <strong>Tujuan Lingkungan Utama (TKBI) tidak diperlukan.</strong> Nasabah hanya mengisi Data Emisi.
-            </div>
-          </div>
         </div>
 
         <div class="d-flex justify-content-between mt-4">
@@ -902,6 +899,24 @@
           <div class="transition-stat-item">
             <span class="text-secondary">Rute Perjalanan Dinas (Scope 3):</span>
             <span class="fw-bold text-dark" id="transfScope3">-</span>
+          </div>
+        </div>
+
+        <div class="transition-stats-box step4-eo-box" id="wrapTujuanLingkungan">
+          <label class="form-label fw-bold text-dark mb-1" for="selectEO">
+            <i class="bi bi-tree-fill text-danger me-1"></i>Pilih Tujuan Lingkungan Utama (TKBI) <span class="text-danger">*</span>
+          </label>
+          <div class="small text-secondary mb-2">
+            Pilih tujuan lingkungan sebelum memulai kuesioner TKBI OJK. Pilihan disesuaikan dengan sektor dan kode KBLI yang dipilih.
+          </div>
+          <select class="form-select" id="selectEO" onchange="onEOChanged()">
+            <option value="EO1">EO1: Mitigasi Perubahan Iklim</option>
+            <option value="EO2">EO2: Adaptasi Perubahan Iklim</option>
+            <option value="EO3">EO3: Perlindungan Ekosistem dan Keanekaragaman Hayati</option>
+            <option value="EO4">EO4: Ketahanan Sumber Daya dan Transisi menuju Ekonomi Sirkular</option>
+          </select>
+          <div id="statusLoadingKriteria" class="small text-secondary mt-2" style="display:none;">
+            <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>Memuat kriteria...
           </div>
         </div>
 
@@ -2163,7 +2178,6 @@ function toggleRencanaTransisiRadio(val) {
       });
       let ban = document.getElementById('bannerStatusFilterKBLI'); if (ban) { ban.style.display = 'none'; ban.innerHTML = ''; }
       let wrapEO = document.getElementById('wrapTujuanLingkungan'); if (wrapEO) wrapEO.style.display = 'block';
-      let skipEO = document.getElementById('infoSkipEO'); if (skipEO) skipEO.style.display = 'none';
       let btnEm = document.getElementById('btnSubmitEmisi'); if (btnEm) btnEm.innerHTML = 'Simpan & Masuk Layar Selesai <i class="bi bi-arrow-right ms-2"></i>';
       // 'Others' dan 'Rumah Tangga' kini menjadi pilihan permanen di selectSektor
       state.jalurTSC = "HIJAU";
@@ -2465,7 +2479,6 @@ function toggleRencanaTransisiRadio(val) {
       if (sel) sel.value = NON_TKBI_SEKTOR_LABEL;
 
       let wrapEO = document.getElementById('wrapTujuanLingkungan'); if (wrapEO) wrapEO.style.display = 'none';
-      let skipEO = document.getElementById('infoSkipEO'); if (skipEO) skipEO.style.display = 'block';
       let btnEm = document.getElementById('btnSubmitEmisi');
       if (btnEm) btnEm.innerHTML = 'Simpan & Lihat Ringkasan Emisi (Selesai) <i class="bi bi-arrow-right ms-2"></i>';
 
@@ -2526,7 +2539,6 @@ function toggleRencanaTransisiRadio(val) {
 
       let ban = document.getElementById('bannerStatusFilterKBLI');
       let wrapEO = document.getElementById('wrapTujuanLingkungan');
-      let skipEO = document.getElementById('infoSkipEO');
       let btnEm = document.getElementById('btnSubmitEmisi');
 
       if (valSektor === NON_TKBI_SEKTOR_LABEL) {
@@ -2534,7 +2546,6 @@ function toggleRencanaTransisiRadio(val) {
         state.jalurPengisian = "NON_TKBI_EMISI_ONLY";
         state.tujuanLingkungan = "-";
         if (wrapEO) wrapEO.style.display = 'none';
-        if (skipEO) skipEO.style.display = 'block';
         if (btnEm) btnEm.innerHTML = 'Simpan & Lihat Ringkasan Emisi (Selesai) <i class="bi bi-arrow-right ms-2"></i>';
         if (ban) {
           ban.className = "kbli-filter-banner kbli-filter-banner-nontkbi";
@@ -2545,7 +2556,6 @@ function toggleRencanaTransisiRadio(val) {
         state.masukMappingTKBI = true;
         state.jalurPengisian = "EMISI_DAN_TKBI";
         if (wrapEO) wrapEO.style.display = 'block';
-        if (skipEO) skipEO.style.display = 'none';
         if (btnEm) btnEm.innerHTML = 'Simpan & Masuk Layar Selesai <i class="bi bi-arrow-right ms-2"></i>';
         if (ban) ban.style.display = 'none';
         perbaruiOpsiTujuanLingkungan();
@@ -2602,7 +2612,6 @@ function toggleRencanaTransisiRadio(val) {
       let activeCode = getActiveKBLICodeKey();
       let isEmisiOnly = cekKodeEmisiOnly(activeCode, state.skala);
       let wrapEO = document.getElementById('wrapTujuanLingkungan');
-      let skipEO = document.getElementById('infoSkipEO');
       let btnEm = document.getElementById('btnSubmitEmisi');
       let ban = document.getElementById('bannerStatusFilterKBLI');
 
@@ -2611,7 +2620,6 @@ function toggleRencanaTransisiRadio(val) {
         state.jalurPengisian = "NON_TKBI_EMISI_ONLY";
         state.tujuanLingkungan = "-";
         if (wrapEO) wrapEO.style.display = 'none';
-        if (skipEO) skipEO.style.display = 'block';
         if (btnEm) btnEm.innerHTML = 'Simpan & Lihat Ringkasan Emisi (Selesai) <i class="bi bi-arrow-right ms-2"></i>';
         if (ban) {
           ban.className = "kbli-filter-banner kbli-filter-banner-nontkbi";
@@ -2622,7 +2630,6 @@ function toggleRencanaTransisiRadio(val) {
         state.masukMappingTKBI = true;
         state.jalurPengisian = "EMISI_DAN_TKBI";
         if (wrapEO) wrapEO.style.display = 'block';
-        if (skipEO) skipEO.style.display = 'none';
         if (btnEm) btnEm.innerHTML = 'Simpan & Masuk Layar Selesai <i class="bi bi-arrow-right ms-2"></i>';
         if (ban) {
           ban.className = "kbli-filter-banner kbli-filter-banner-tkbi";
@@ -2721,6 +2728,8 @@ function toggleRencanaTransisiRadio(val) {
           else allowedEOs = ["EO2"];
         } else if (typeof TSC_PRIORITAS_KBLI !== 'undefined' && TSC_PRIORITAS_KBLI[codeKey] && TSC_PRIORITAS_KBLI[codeKey].eoSupport && TSC_PRIORITAS_KBLI[codeKey].eoSupport.length > 0) {
           allowedEOs = TSC_PRIORITAS_KBLI[codeKey].eoSupport;
+        } else if (state.nonUmkmDataSheet && Array.isArray(state.nonUmkmDataSheet.eoSupport) && state.nonUmkmDataSheet.eoSupport.length > 0) {
+          allowedEOs = state.nonUmkmDataSheet.eoSupport;
         }
       }
 
@@ -2958,7 +2967,7 @@ function toggleRencanaTransisiRadio(val) {
       state.sektor = sektor;
       state.karyawan = karyawan;
       state.laporanESG = document.getElementById('selectESG').value;
-      state.tujuanLingkungan = state.masukMappingTKBI ? document.getElementById('selectEO').value : "-";
+      state.tujuanLingkungan = state.masukMappingTKBI ? (document.getElementById('selectEO')?.value || state.tujuanLingkungan || "EO1") : "-";
 
       let btnEm = document.getElementById('btnSubmitEmisi');
       if (btnEm) {
@@ -3211,11 +3220,37 @@ function toggleRencanaTransisiRadio(val) {
         document.getElementById('transfScope2').innerText = s2Teks;
         document.getElementById('transfScope3').innerText = s3RingkasanTeks;
 
+        let wrapEOStep4 = document.getElementById('wrapTujuanLingkungan');
+        if (wrapEOStep4) wrapEOStep4.style.display = 'block';
+        if (!state.tujuanLingkungan || state.tujuanLingkungan === '-') state.tujuanLingkungan = 'EO1';
+        perbaruiOpsiTujuanLingkungan();
+        if (state.skala === 'Non UMKM' && !isKPRKonsumtif() && !isKodePrioritasNonUMKM()) {
+          const expectedKey4 = state.kodeKBLI + '__' + state.tujuanLingkungan;
+          if (!state.nonUmkmFetchPromise && state.nonUmkmLastLoadedKey !== expectedKey4) {
+            ambilKriteriaNonUMKMFrontend();
+          }
+        }
+
         navigasiStep(4);
       }
     }
 
     async function mulaiKuesionerSurvei() {
+      const selEOAktif = document.getElementById('selectEO');
+      if (selEOAktif && selEOAktif.value) {
+        state.tujuanLingkungan = selEOAktif.value;
+      }
+      if (!state.tujuanLingkungan || state.tujuanLingkungan === '-') {
+        tampilkanNotifikasi({
+          tipe: 'warning',
+          label: 'Data Wajib',
+          judul: 'Tujuan Lingkungan Belum Dipilih',
+          pesan: 'Pilih Tujuan Lingkungan Utama (TKBI) terlebih dahulu sebelum memulai kuesioner OJK.',
+          tombolTeks: 'Mengerti',
+          onClose: function() { if (selEOAktif) selEOAktif.focus(); }
+        });
+        return;
+      }
       const btnStart = document.getElementById('btnMulaiSurveiTKBI');
       const prevBtnHtml = btnStart ? btnStart.innerHTML : "";
       if (state.skala === 'Non UMKM' && !isKPRKonsumtif() && !isKodePrioritasNonUMKM() && state.masukMappingTKBI) {
